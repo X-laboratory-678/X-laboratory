@@ -7,8 +7,6 @@ media:
   rename: safe
   extensions: [jpg, jpeg, png, webp]
 
-settings:
-  content: true
 content:
   - name: people
     label: 人员
