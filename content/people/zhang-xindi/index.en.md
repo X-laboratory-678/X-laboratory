@@ -10,8 +10,7 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoCropAnchor: Left
-photoAlt: Portrait of Xindi Zhang
+photoAlt: Xindi Zhang shaking hands in a group photo
 researchInterests:
   - Fault diagnosis
 researchInterestsDescription: >-

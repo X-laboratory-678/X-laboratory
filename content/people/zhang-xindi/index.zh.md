@@ -10,8 +10,7 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoCropAnchor: Left
-photoAlt: 张鑫迪的头像
+photoAlt: 张鑫迪与他人握手的合影
 researchInterests:
   - 故障诊断
 researchInterestsDescription: >-
