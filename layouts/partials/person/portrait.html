@@ -16,7 +16,8 @@
     {{- if eq $photo.MediaType.SubType "svg" -}}
       <img src="{{ $photo.RelPermalink }}" width="480" height="600" loading="lazy" alt="{{ $page.Params.photoAlt }}">
     {{- else -}}
-      {{- $portrait := $photo.Fill "480x600 Center webp q82" -}}
+      {{- $anchor := $page.Params.photoCropAnchor | default "Center" -}}
+      {{- $portrait := $photo.Fill (printf "480x600 %s webp q82" $anchor) -}}
       <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" loading="lazy" alt="{{ $page.Params.photoAlt }}">
     {{- end -}}
   {{- else -}}

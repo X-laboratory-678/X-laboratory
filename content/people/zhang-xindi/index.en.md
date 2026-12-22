@@ -10,6 +10,7 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
+photoCropAnchor: Left
 photoAlt: Portrait of Xindi Zhang
 researchInterests:
   - Fault diagnosis

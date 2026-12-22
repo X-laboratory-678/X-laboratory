@@ -10,6 +10,7 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
+photoCropAnchor: Left
 photoAlt: 张鑫迪的头像
 researchInterests:
   - 故障诊断
