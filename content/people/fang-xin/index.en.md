@@ -24,7 +24,7 @@ left: ''
 alumniNext: ''
 weight: 20
 draft: false
-cmsTitle: "【English】Xin Fang"
+cmsTitle: "【英文】Xin Fang"
 ---
 
 Master's student in Year 2. Research direction: large language models.

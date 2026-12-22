@@ -18,7 +18,7 @@ researchInterestsDescription: >-
   He is also interested in the robustness of object detection models under adversarial attacks and in defenses that can improve it.
 weight: 24
 draft: false
-cmsTitle: "【English】Xindi Zhang"
+cmsTitle: "【英文】Xindi Zhang"
 ---
 
 Master's student in Year 2. Research direction: fault diagnosis.

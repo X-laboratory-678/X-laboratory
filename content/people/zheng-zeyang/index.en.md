@@ -15,7 +15,7 @@ researchInterests:
   - Quantum computing
 weight: 25
 draft: false
-cmsTitle: "【English】Zeyang Zheng"
+cmsTitle: "【英文】Zeyang Zheng"
 ---
 
 Master's student in Year 2. Research direction: quantum computing.

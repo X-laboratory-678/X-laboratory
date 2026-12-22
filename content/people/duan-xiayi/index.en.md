@@ -13,7 +13,7 @@ researchInterests:
   - Power electronics
 weight: 44
 draft: false
-cmsTitle: "【English】Xiayi Duan"
+cmsTitle: "【英文】Xiayi Duan"
 ---
 
 Year 3 master's student. Research direction: power electronics.

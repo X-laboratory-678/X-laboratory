@@ -16,6 +16,6 @@ researchInterests:
   - Computing–power coordination
 weight: 23
 draft: false
-cmsTitle: "【English】Wentao Sun"
+cmsTitle: "【英文】Wentao Sun"
 ---
 Master's student in Year 2. Research direction: computing–power coordination.He is good at playing basketball.

@@ -15,7 +15,7 @@ researchInterests:
   - Data Centers
 weight: 21
 draft: false
-cmsTitle: "【English】Shen Li"
+cmsTitle: "【英文】Shen Li"
 ---
 
 Master's student in Year 2. Research direction: data centers.

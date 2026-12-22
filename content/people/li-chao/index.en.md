@@ -13,7 +13,7 @@ researchInterests:
   - Fully automated optimization based on large language models
 weight: 31
 draft: false
-cmsTitle: "【English】Chao Li"
+cmsTitle: "【英文】Chao Li"
 ---
 
 Year 1 master's student. Research direction: fully automated optimization based on large language models.

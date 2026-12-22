@@ -15,7 +15,7 @@ researchInterests:
   - Meta-learning optimization
 weight: 22
 draft: false
-cmsTitle: "【English】Guangyi Yan"
+cmsTitle: "【英文】Guangyi Yan"
 ---
 
 Master's student in Year 2. Research direction: meta-learning optimization.

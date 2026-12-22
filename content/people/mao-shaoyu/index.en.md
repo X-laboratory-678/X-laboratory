@@ -13,7 +13,7 @@ researchInterests:
   - Forecasting
 weight: 40
 draft: false
-cmsTitle: "【English】Shaoyu Mao"
+cmsTitle: "【英文】Shaoyu Mao"
 ---
 
 Year 3 master's student. Research direction: forecasting.

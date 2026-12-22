@@ -13,7 +13,7 @@ researchInterests:
   - Reinforcement learning and heavy-duty trucks
 weight: 42
 draft: false
-cmsTitle: "【English】Xinliang Shui"
+cmsTitle: "【英文】Xinliang Shui"
 ---
 
 Year 3 master's student. Research direction: reinforcement learning and heavy-duty trucks.

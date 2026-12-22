@@ -13,7 +13,7 @@ researchInterests:
   - Wideband oscillation
 weight: 43
 draft: false
-cmsTitle: "【English】Yujie Zhang"
+cmsTitle: "【英文】Yujie Zhang"
 ---
 
 Year 3 master's student. Research direction: wideband oscillation.

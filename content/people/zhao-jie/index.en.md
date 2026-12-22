@@ -15,7 +15,7 @@ researchInterests:
   - Energy islands
 weight: 26
 draft: false
-cmsTitle: "【English】Jie Zhao"
+cmsTitle: "【英文】Jie Zhao"
 ---
 
 Year 2 master's student. Research direction: energy islands.

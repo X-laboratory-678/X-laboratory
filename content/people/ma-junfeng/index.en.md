@@ -13,7 +13,7 @@ researchInterests:
   - Transfer-learning-based adaptive forecasting
 weight: 30
 draft: false
-cmsTitle: "【English】Junfeng Ma"
+cmsTitle: "【英文】Junfeng Ma"
 ---
 
 Year 1 master's student. Research direction: transfer-learning-based adaptive forecasting.

@@ -13,7 +13,7 @@ researchInterests:
   - Computing–power coordination with deep and quantum reinforcement learning
 weight: 33
 draft: false
-cmsTitle: "【English】Tingting Yu"
+cmsTitle: "【英文】Tingting Yu"
 ---
 
 Year 1 master's student. Research direction: computing–power coordination with deep and quantum reinforcement learning.

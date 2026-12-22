@@ -13,7 +13,7 @@ researchInterests:
   - Fault diagnosis
 weight: 41
 draft: false
-cmsTitle: "【English】Jiaqi Zhong"
+cmsTitle: "【英文】Jiaqi Zhong"
 ---
 
 Year 3 master's student. Research direction: fault diagnosis.

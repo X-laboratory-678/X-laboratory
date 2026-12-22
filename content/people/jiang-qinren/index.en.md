@@ -13,7 +13,7 @@ researchInterests:
   - Inspection image recognition against adversarial attacks
 weight: 32
 draft: false
-cmsTitle: "【English】Qinren Jiang"
+cmsTitle: "【英文】Qinren Jiang"
 ---
 
 Year 1 master's student. Research direction: inspection image recognition against adversarial attacks.

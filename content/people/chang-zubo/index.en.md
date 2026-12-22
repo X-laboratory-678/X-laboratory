@@ -13,7 +13,7 @@ researchInterests:
   - Joint thermal–electric–computing modeling and computing–power coordination
 weight: 34
 draft: false
-cmsTitle: "【English】Zubo Chang"
+cmsTitle: "【英文】Zubo Chang"
 ---
 
 Year 1 master's student. Research direction: joint thermal–electric–computing modeling and computing–power coordination.
