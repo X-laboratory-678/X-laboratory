@@ -1,6 +1,6 @@
 ---
-title: 马俊峰
-description: Ma Junfeng is a Year 1 master's student researching transfer-learning-based adaptive forecasting at X-Laboratory.
+title: Junfeng Ma
+description: Junfeng Ma is a Year 1 master's student researching transfer-learning-based adaptive forecasting at X-Laboratory.
 id: ma-junfeng
 translationKey: people-ma-junfeng
 aliases:
@@ -13,7 +13,7 @@ researchInterests:
   - Transfer-learning-based adaptive forecasting
 weight: 30
 draft: false
-cmsTitle: "【英文】马俊峰"
+cmsTitle: "【English】Junfeng Ma"
 ---
 
 Year 1 master's student. Research direction: transfer-learning-based adaptive forecasting.

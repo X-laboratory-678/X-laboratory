@@ -1,6 +1,6 @@
 ---
-title: 毛绍宇
-description: Mao Shaoyu is a Year 3 master's student researching forecasting at X-Laboratory.
+title: Shaoyu Mao
+description: Shaoyu Mao is a Year 3 master's student researching forecasting at X-Laboratory.
 id: mao-shaoyu
 translationKey: people-mao-shaoyu
 aliases:
@@ -13,7 +13,7 @@ researchInterests:
   - Forecasting
 weight: 40
 draft: false
-cmsTitle: "【英文】毛绍宇"
+cmsTitle: "【English】Shaoyu Mao"
 ---
 
 Year 3 master's student. Research direction: forecasting.

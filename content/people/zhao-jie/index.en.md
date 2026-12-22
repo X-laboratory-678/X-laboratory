@@ -1,6 +1,6 @@
 ---
-title: 赵杰
-description: Zhao Jie is a Year 2 master's student researching energy islands at X-Laboratory.
+title: Jie Zhao
+description: Jie Zhao is a Year 2 master's student researching energy islands at X-Laboratory.
 id: zhao-jie
 translationKey: people-zhao-jie
 aliases:
@@ -10,12 +10,12 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Zhao Jie
+photoAlt: Portrait of Jie Zhao
 researchInterests:
   - Energy islands
 weight: 26
 draft: false
-cmsTitle: "【英文】赵杰"
+cmsTitle: "【English】Jie Zhao"
 ---
 
 Year 2 master's student. Research direction: energy islands.

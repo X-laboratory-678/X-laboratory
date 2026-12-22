@@ -1,6 +1,6 @@
 ---
-title: 张钰杰
-description: Zhang Yujie is a Year 3 master's student researching wideband oscillation at X-Laboratory.
+title: Yujie Zhang
+description: Yujie Zhang is a Year 3 master's student researching wideband oscillation at X-Laboratory.
 id: zhang-yujie
 translationKey: people-zhang-yujie
 aliases:
@@ -13,7 +13,7 @@ researchInterests:
   - Wideband oscillation
 weight: 43
 draft: false
-cmsTitle: "【英文】张钰杰"
+cmsTitle: "【English】Yujie Zhang"
 ---
 
 Year 3 master's student. Research direction: wideband oscillation.

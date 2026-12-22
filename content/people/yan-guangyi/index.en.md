@@ -1,6 +1,6 @@
 ---
-title: 燕广义
-description: Yan Guangyi is a Year 2 master's student researching meta-learning optimization at X-Laboratory.
+title: Guangyi Yan
+description: Guangyi Yan is a Year 2 master's student researching meta-learning optimization at X-Laboratory.
 id: yan-guangyi
 translationKey: people-yan-guangyi
 aliases:
@@ -10,12 +10,12 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Yan Guangyi
+photoAlt: Portrait of Guangyi Yan
 researchInterests:
   - Meta-learning optimization
 weight: 22
 draft: false
-cmsTitle: "【英文】燕广义"
+cmsTitle: "【English】Guangyi Yan"
 ---
 
 Master's student in Year 2. Research direction: meta-learning optimization.

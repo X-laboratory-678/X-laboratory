@@ -1,6 +1,6 @@
 ---
-title: 郑泽阳
-description: Zheng Zeyang is a Year 2 master's student researching quantum computing at X-Laboratory.
+title: Zeyang Zheng
+description: Zeyang Zheng is a Year 2 master's student researching quantum computing at X-Laboratory.
 id: zheng-zeyang
 translationKey: people-zheng-zeyang
 aliases:
@@ -10,12 +10,12 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Zheng Zeyang
+photoAlt: Portrait of Zeyang Zheng
 researchInterests:
   - Quantum computing
 weight: 25
 draft: false
-cmsTitle: "【英文】郑泽阳"
+cmsTitle: "【English】Zeyang Zheng"
 ---
 
 Master's student in Year 2. Research direction: quantum computing.

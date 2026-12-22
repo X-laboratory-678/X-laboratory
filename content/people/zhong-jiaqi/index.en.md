@@ -1,6 +1,6 @@
 ---
-title: 仲家祺
-description: Zhong Jiaqi is a Year 3 master's student researching fault diagnosis at X-Laboratory.
+title: Jiaqi Zhong
+description: Jiaqi Zhong is a Year 3 master's student researching fault diagnosis at X-Laboratory.
 id: zhong-jiaqi
 translationKey: people-zhong-jiaqi
 aliases:
@@ -13,7 +13,7 @@ researchInterests:
   - Fault diagnosis
 weight: 41
 draft: false
-cmsTitle: "【英文】仲家祺"
+cmsTitle: "【English】Jiaqi Zhong"
 ---
 
 Year 3 master's student. Research direction: fault diagnosis.

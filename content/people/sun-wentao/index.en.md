@@ -1,6 +1,6 @@
 ---
-title: 孙闻涛
-description: Sun Wentao is a Year 2 master's student researching computing–power
+title: Wentao Sun
+description: Wentao Sun is a Year 2 master's student researching computing–power
   coordination at X-Laboratory.
 id: sun-wentao
 translationKey: people-sun-wentao
@@ -9,13 +9,13 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Sun Wentao
+photoAlt: Portrait of Wentao Sun
 aliases:
   - /people/sun-wentao/
 researchInterests:
   - Computing–power coordination
 weight: 23
 draft: false
-cmsTitle: "【英文】孙闻涛"
+cmsTitle: "【English】Wentao Sun"
 ---
 Master's student in Year 2. Research direction: computing–power coordination.He is good at playing basketball.

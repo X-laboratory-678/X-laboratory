@@ -1,6 +1,6 @@
 ---
 translationKey: people-fang-xin
-title: 方鑫
+title: Xin Fang
 description: Fang Xin is a Year 2 master's student researching large language models at X-Laboratory.
 id: fang-xin
 role: Master Student (Year 2)
@@ -24,7 +24,7 @@ left: ''
 alumniNext: ''
 weight: 20
 draft: false
-cmsTitle: "【英文】方鑫"
+cmsTitle: "【English】Xin Fang"
 ---
 
 Master's student in Year 2. Research direction: large language models.

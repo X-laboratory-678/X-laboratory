@@ -1,6 +1,6 @@
 ---
-title: 李深
-description: Li Shen is a Year 2 master's student researching data centers at X-Laboratory.
+title: Shen Li
+description: Shen Li is a Year 2 master's student researching data centers at X-Laboratory.
 id: li-shen
 translationKey: people-li-shen
 aliases:
@@ -10,12 +10,12 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Li Shen
+photoAlt: Portrait of Shen Li
 researchInterests:
   - Data Centers
 weight: 21
 draft: false
-cmsTitle: "【英文】李深"
+cmsTitle: "【English】Shen Li"
 ---
 
 Master's student in Year 2. Research direction: data centers.

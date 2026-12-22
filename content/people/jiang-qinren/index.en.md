@@ -1,6 +1,6 @@
 ---
-title: 姜钦仁
-description: Jiang Qinren is a Year 1 master's student researching inspection image recognition against adversarial attacks at X-Laboratory.
+title: Qinren Jiang
+description: Qinren Jiang is a Year 1 master's student researching inspection image recognition against adversarial attacks at X-Laboratory.
 id: jiang-qinren
 translationKey: people-jiang-qinren
 aliases:
@@ -13,7 +13,7 @@ researchInterests:
   - Inspection image recognition against adversarial attacks
 weight: 32
 draft: false
-cmsTitle: "【英文】姜钦仁"
+cmsTitle: "【English】Qinren Jiang"
 ---
 
 Year 1 master's student. Research direction: inspection image recognition against adversarial attacks.
