@@ -30,6 +30,7 @@ The Markdown body stores the biography.
 | `googleScholar` | No | URL | Google Scholar profile. |
 | `orcid` | No | string/URL | ORCID identifier or profile URL. |
 | `researchInterests` | No | string array | Short research-interest labels. |
+| `researchInterestsDescription` | No | string | Localized paragraph below the research-interest labels on the profile. |
 | `joined` | No | date/year | Date or year the member joined. |
 | `left` | No | date/year | Date or year the member left. |
 | `alumniNext` | No | string | Publicly approved next position or destination. |

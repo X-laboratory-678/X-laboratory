@@ -298,6 +298,10 @@
   color: var(--color-foreground);
 }
 
+.person-interests--profile + .prose {
+  margin-top: var(--space-3);
+}
+
 @media (min-width: 40rem) {
   .alumni-row {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);

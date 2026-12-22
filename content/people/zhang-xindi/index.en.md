@@ -13,6 +13,9 @@ photo: portrait.jpg
 photoAlt: Portrait of Zhang Xindi
 researchInterests:
   - Fault diagnosis
+researchInterestsDescription: >-
+  Zhang Xindi is interested in applying computer vision to fault diagnosis in power systems, with a focus on using deep learning to detect defects.
+  He is also interested in the robustness of object detection models under adversarial attacks and in defenses that can improve it.
 weight: 24
 draft: false
 cmsTitle: "【英文】张鑫迪"

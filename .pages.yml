@@ -168,6 +168,10 @@ content:
         required: false
         type: string
         list: true
+      - name: researchInterestsDescription
+        label: 研究兴趣说明
+        required: false
+        type: text
       - name: joined
         label: 加入时间
         required: false

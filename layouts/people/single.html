@@ -49,6 +49,9 @@
             <ul class="person-interests person-interests--profile">
               {{- range . }}<li>{{ . }}</li>{{ end }}
             </ul>
+            {{- with $.Params.researchInterestsDescription }}
+              <div class="prose"><p>{{ . }}</p></div>
+            {{- end }}
           </section>
         {{- end }}
 
