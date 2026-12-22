@@ -13,6 +13,9 @@ photo: portrait.jpg
 photoAlt: 张鑫迪的头像
 researchInterests:
   - 故障诊断
+researchInterestsDescription: >-
+  张鑫迪对将计算机视觉应用于电力系统故障诊断感兴趣，重点关注利用深度学习检测缺陷。
+  他也关注目标检测模型在对抗攻击下的鲁棒性，以及能够提升模型鲁棒性的防御方法。
 weight: 24
 draft: false
 cmsTitle: "【中文】张鑫迪"
