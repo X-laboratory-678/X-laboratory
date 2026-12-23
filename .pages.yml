@@ -207,12 +207,23 @@ content:
         type: text
       - name: joined
         label: 加入时间
+        description: 毕业生填写入学年份，例如 2023。请在中英文条目中填写相同的年份。
         required: false
         type: string
       - name: left
         label: 离开时间
+        description: 毕业生填写毕业年份，例如 2026。校友按毕业年份从近到远排列，同届按排序权重排列。
         required: false
         type: string
+      - name: alumniPath
+        label: 校友去向类型
+        description: 按毕业后的第一段经历选择。留空时页面使用通用去向标签。
+        type: select
+        required: false
+        options:
+          values:
+            - { value: career, label: 工作去向 }
+            - { value: study, label: 继续深造 }
       - name: alumniNext
         label: 后续去向
         description: 填写毕业后的工作单位或深造院系。中英文分别填写，成员列表和个人主页共用此字段。

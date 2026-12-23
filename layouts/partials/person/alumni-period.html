@@ -1,7 +1,15 @@
-{{- if and .Params.joined .Params.left -}}
-  {{ .Params.joined }}–{{ .Params.left }}
-{{- else if .Params.left -}}
-  {{ i18n "person_left" }} {{ .Params.left }}
-{{- else if .Params.joined -}}
-  {{ i18n "person_joined" }} {{ .Params.joined }}
+{{- $start := .Params.joined -}}
+{{- $end := .Params.left -}}
+{{- $graduate := in (slice "master" "phd") (.Params.alumniGroup | default "") -}}
+{{- if and $start $end -}}
+  <span class="alumni-years">{{ $start }}–{{ $end }}</span>
+{{- else if $end -}}
+  {{ i18n "person_left" }} {{ $end }}
+{{- else if $start -}}
+  {{ i18n "person_joined" }} {{ $start }}
+{{- end -}}
+{{- if $graduate -}}
+  {{- with site.Params.universityName -}}
+    {{- if or $start $end }} · {{ end }}{{ . }}
+  {{- end -}}
 {{- end -}}

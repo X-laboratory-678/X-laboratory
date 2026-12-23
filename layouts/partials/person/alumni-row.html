@@ -1,7 +1,7 @@
 <article class="alumni-row members-alumni__row">
   <header>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    {{- with partial "person/alumni-period.html" . }}<span class="alumni-row__tenure">{{ . }}</span>{{ end }}
+    {{- with partial "person/alumni-period.html" . }}<p class="alumni-row__tenure">{{ . }}</p>{{ end }}
   </header>
   {{- if not (in (slice "master" "phd") (.Params.alumniGroup | default "")) }}
     <p class="alumni-row__role">{{ .Params.role }}</p>

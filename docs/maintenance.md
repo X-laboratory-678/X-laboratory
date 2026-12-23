@@ -61,7 +61,9 @@ alumniGroup: master
 
 In Pages CMS, choose 校友 for 成员类别, 已离开 for 状态 and 硕士毕业生 for 校友分组. Clear 硕士年级 and update the localized role. Enter the destination separately in each language under 后续去向. A master's graduate who starts a PhD elsewhere remains in the master's group. Use `phd` for a doctorate completed in the lab and `other` for other alumni. Omit unknown dates or destinations.
 
-Check `#people-group-alumni` in both member directories and open the person's name to verify the same destination on the profile.
+Fill in 加入时间 (`joined`) and 离开时间 (`left`) with the admission and graduation years when known. Choose 工作去向 (`career`) or 继续深造 (`study`) under 校友去向类型 (`alumniPath`). Keep the years and type identical across both languages. The most recent graduation year appears first. Use the sorting weight to order people within each year.
+
+Check `#people-group-alumni` in both member directories and open the person's name to verify that the years, university and destination match the profile.
 
 ## Add a Publication
 

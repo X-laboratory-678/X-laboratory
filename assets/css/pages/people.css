@@ -183,8 +183,13 @@
   font-size: 0.95rem;
 }
 
+.members-section--alumni {
+  --alumni-accent: #126b79;
+  --alumni-rule: color-mix(in srgb, var(--color-border) 75%, var(--color-border-strong));
+}
+
 .members-section--alumni .people-group__icon {
-  color: var(--color-accent);
+  color: var(--alumni-accent);
 }
 
 #people-group-alumni {
@@ -192,39 +197,35 @@
 }
 
 .alumni-group {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--alumni-rule);
 }
 
 .alumni-group summary {
-  padding-block: 0.7rem;
+  padding-block: 0.65rem;
   cursor: pointer;
-  font-size: var(--font-size-lg);
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
 .alumni-group summary::marker,
 .alumni-group summary:hover {
-  color: var(--color-accent);
+  color: var(--alumni-accent);
 }
 
 .alumni-group__count {
   color: var(--color-muted);
   font-size: var(--font-size-base);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .alumni-row {
   display: grid;
-  gap: var(--space-1);
-  padding-block: 0.75rem;
-  border-top: 1px solid var(--color-border);
+  gap: var(--space-2);
+  padding-block: 0.85rem;
 }
 
-.alumni-row header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
+.alumni-row + .alumni-row {
+  border-top: 1px solid var(--alumni-rule);
 }
 
 .alumni-row h3,
@@ -243,26 +244,39 @@
 }
 
 .alumni-row h3 a:is(:hover, :focus-visible) {
-  color: var(--color-accent);
+  color: var(--alumni-accent);
   text-decoration: underline;
 }
 
-.alumni-row__tenure,
-.alumni-row__role,
-.alumni-outcome dt {
+.alumni-row .alumni-row__tenure,
+.alumni-row__role {
+  margin-top: var(--space-1);
   color: var(--color-muted);
-  font-size: var(--font-size-sm);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.alumni-years {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .alumni-outcome {
   display: grid;
   align-items: baseline;
+  gap: var(--space-1) var(--space-3);
   margin: 0;
+}
+
+.alumni-outcome dt {
+  font-weight: 400;
 }
 
 .alumni-outcome dd {
   margin: 0;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .person-profile__identity .alumni-outcome {
@@ -349,16 +363,31 @@
 
 @media (min-width: 34rem) {
   .alumni-group__entries {
-    padding-inline-start: var(--space-6);
+    padding-inline-start: 1.1rem;
   }
 
   .alumni-outcome {
     grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: var(--space-3);
   }
 
   .alumni-outcome:lang(zh) {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 33.99rem) {
+  .alumni-outcome dt {
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .alumni-outcome:lang(zh) {
+    grid-template-columns: 4.25em minmax(0, 1fr);
+    column-gap: var(--space-1);
+  }
+
+  .alumni-outcome:lang(zh) dd {
+    text-wrap: balance;
   }
 }
 

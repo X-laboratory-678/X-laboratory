@@ -354,6 +354,10 @@
   translation: 其他校友
 - id: person_after_graduation
   translation: 毕业去向
+- id: person_alumni_career
+  translation: 工作去向
+- id: person_alumni_study
+  translation: 继续深造
 - id: person_next_position
   translation: 后续去向
 - id: person_joined

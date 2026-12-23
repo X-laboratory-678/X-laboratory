@@ -354,6 +354,10 @@
   translation: Other Alumni
 - id: person_after_graduation
   translation: After graduation
+- id: person_alumni_career
+  translation: Career
+- id: person_alumni_study
+  translation: Further study
 - id: person_next_position
   translation: Next position
 - id: person_joined

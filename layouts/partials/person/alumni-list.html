@@ -12,9 +12,9 @@
     {{- $count := len .members -}}
     {{- if $count }}
       <details class="alumni-group"{{ if eq $count $total }} open{{ end }}>
-        <summary>{{ i18n .label }} <span class="alumni-group__count">({{ $count }})</span></summary>
+        <summary>{{ i18n .label }} <span class="alumni-group__count">{{ $count }}</span></summary>
         <div class="alumni-group__entries">
-          {{- range .members }}{{ partial "person/alumni-row.html" . }}{{ end }}
+          {{- range sort .members "Params.left" "desc" }}{{ partial "person/alumni-row.html" . }}{{ end }}
         </div>
       </details>
     {{- end }}

@@ -98,6 +98,11 @@
         {{- errorf "content validation: %s has unknown alumni group %q" $page.File.Path . -}}
       {{- end -}}
     {{- end -}}
+    {{- with $page.Params.alumniPath -}}
+      {{- if not (in (slice "career" "study") .) -}}
+        {{- errorf "content validation: %s has unknown alumni path %q" $page.File.Path . -}}
+      {{- end -}}
+    {{- end -}}
     {{- with $page.Params.photo -}}
       {{- if not ($page.Resources.GetMatch .) -}}
         {{- errorf "content validation: %s references missing bundle resource %q" $page.File.Path . -}}

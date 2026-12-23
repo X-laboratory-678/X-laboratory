@@ -213,19 +213,29 @@ def test_native_alumni_creation
     input = {
       "newMemberId" => "sample-record", "title" => "示例校友", "role" => "硕士毕业生",
       "category" => "alumni", "status" => "alumni", "draft" => true,
-      "alumniGroup" => "master", "alumniNext" => "示例供电公司"
+      "alumniGroup" => "master", "alumniNext" => "示例供电公司",
+      "joined" => "2023", "left" => "2026", "alumniPath" => "career"
     }
     File.write(zh, YAML.dump(input) + "---\n", encoding: "UTF-8")
     output, status = run_action(directory, "prepare-people", {})
     assert(status.success?, output)
     english = read_metadata(en)
     assert(english["alumniGroup"] == "master" && !english.key?("alumniNext"), "bad alumni draft localization")
+    %w[joined left alumniPath].each do |key|
+      assert(english[key] == input[key], "alumni draft missing #{key}")
+    end
     event = repository_event("publish-bilingual", { "type" => "entry", "path" => "content/people/sample-record/index.zh.md" })
     english.merge!("title" => "Sample Graduate", "role" => "Master's graduate", "alumniNext" => "Sample utility")
     File.write(en, YAML.dump(english.merge("alumniGroup" => "phd")) + "---\n", encoding: "UTF-8")
     output, status = run_action(directory, "publish", event)
     assert(!status.success? && output.include?("same alumni group"), "mismatched alumni pair accepted")
     assert(read_metadata(zh)["draft"] && read_metadata(en)["draft"], "rejected alumni pair was published")
+    { "left" => "2025", "joined" => "2022", "alumniPath" => "study" }.each do |key, other|
+      File.write(en, YAML.dump(english.merge(key => other)) + "---\n", encoding: "UTF-8")
+      output, status = run_action(directory, "publish", event)
+      assert(!status.success? && output.include?("same #{key}"), "mismatched alumni #{key} accepted")
+      assert(read_metadata(zh)["draft"] && read_metadata(en)["draft"], "mismatched pair was published")
+    end
     File.write(en, YAML.dump(english) + "---\n", encoding: "UTF-8")
     output, status = run_action(directory, "publish", event)
     assert(status.success?, output)
