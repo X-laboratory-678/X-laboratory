@@ -212,12 +212,12 @@ content:
         type: string
       - name: left
         label: 离开时间
-        description: 毕业生填写毕业年份，例如 2026。校友按毕业年份从近到远排列，同届按排序权重排列。
+        description: 毕业生填写毕业年份，例如 2026。除置顶校友外，按毕业年份从近到远排列。
         required: false
         type: string
       - name: alumniPath
         label: 校友去向类型
-        description: 按毕业后的第一段经历选择。留空时页面使用通用去向标签。
+        description: 按毕业后的第一段经历选择个人页标签，校友名单统一显示“毕业去向”。
         type: select
         required: false
         options:
@@ -226,11 +226,12 @@ content:
             - { value: study, label: 继续深造 }
       - name: alumniNext
         label: 后续去向
-        description: 填写毕业后的工作单位或深造院系。中英文分别填写，成员列表和个人主页共用此字段。
+        description: 填写工作单位或深造院系。多段已确认的经历用“ → ”按时间先后连接。中英文分别填写。
         required: false
         type: string
       - name: weight
         label: 排序权重
+        description: 同届按数值从小到大排列。负数可将校友置顶，请保持中英文权重一致。
         required: false
         type: number
       - name: body

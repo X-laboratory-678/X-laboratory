@@ -352,6 +352,8 @@
   translation: PhD Graduates
 - id: people_alumni_other
   translation: Other Alumni
+- id: people_alumni_destination
+  translation: Career
 - id: person_after_graduation
   translation: After graduation
 - id: person_alumni_career

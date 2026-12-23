@@ -10,6 +10,6 @@
 {{- end -}}
 {{- if $graduate -}}
   {{- with site.Params.universityName -}}
-    {{- if or $start $end }} · {{ end }}{{ . }}
+    {{- if or $start $end }} <span class="alumni-separator">·</span> {{ end }}<span>{{ . }}</span>
   {{- end -}}
 {{- end -}}

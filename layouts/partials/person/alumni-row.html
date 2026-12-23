@@ -6,5 +6,5 @@
   {{- if not (in (slice "master" "phd") (.Params.alumniGroup | default "")) }}
     <p class="alumni-row__role">{{ .Params.role }}</p>
   {{- end }}
-  {{ partial "person/alumni-outcome.html" . }}
+  {{ partial "person/alumni-outcome.html" (dict "person" . "directory" true) }}
 </article>

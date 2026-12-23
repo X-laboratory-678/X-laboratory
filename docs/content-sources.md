@@ -37,7 +37,7 @@ The expanded public research dossier is maintained at [`docs/jiangjiao-xu-resear
 - The maintainer supplied the study periods on 2026-12-23. Ting Zheng and Yibing Dang studied from 2022 to 2025. The other six graduates studied from 2023 to 2026. The university name comes from the bilingual site settings.
 - The five State Grid destinations reflect the supplied city or province. No district or employment title was provided. English company names are descriptive translations.
 - Organization references include [Zhuhai](https://www.bidding.csg.cn/zbgg/1200454527.jhtml), [Maoming](https://www.bidding.csg.cn/zbhxrgs/1200454362.jhtml) and [the Manchester department](https://www.se.manchester.ac.uk/eee/). The roster supplies the personal destinations.
-- The directory preserves roster order within each graduation year. Publication relationships require separate author identification.
+- The maintainer requested that Yibing Dang appear first in both languages. Remaining entries preserve roster order within each graduation year. Publication relationships require separate author identification.
 
 ## Remaining Development Fixtures
 

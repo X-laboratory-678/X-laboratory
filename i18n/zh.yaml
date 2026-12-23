@@ -352,6 +352,8 @@
   translation: 博士毕业生
 - id: people_alumni_other
   translation: 其他校友
+- id: people_alumni_destination
+  translation: 毕业去向
 - id: person_after_graduation
   translation: 毕业去向
 - id: person_alumni_career

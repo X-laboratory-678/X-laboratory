@@ -36,7 +36,7 @@
               </p>
             {{- end }}
           </div>
-          {{- if $alumnus }}{{ partial "person/alumni-outcome.html" . }}{{ end }}
+          {{- if $alumnus }}{{ partial "person/alumni-outcome.html" (dict "person" .) }}{{ end }}
           {{ partial "person/links.html" (dict "page" .) }}
         </div>
       </header>

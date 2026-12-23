@@ -1,13 +1,32 @@
-{{- $graduate := in (slice "master" "phd") (.Params.alumniGroup | default "") -}}
+{{- $person := .person -}}
+{{- $graduate := in (slice "master" "phd") ($person.Params.alumniGroup | default "") -}}
 {{- $label := cond $graduate "person_after_graduation" "person_next_position" -}}
-{{- if eq .Params.alumniPath "career" -}}
+{{- if .directory -}}
+  {{- $label = "people_alumni_destination" -}}
+{{- else if eq $person.Params.alumniPath "career" -}}
   {{- $label = "person_alumni_career" -}}
-{{- else if eq .Params.alumniPath "study" -}}
+{{- else if eq $person.Params.alumniPath "study" -}}
   {{- $label = "person_alumni_study" -}}
 {{- end -}}
-{{- with .Params.alumniNext }}
+{{- $steps := slice -}}
+{{- range split ($person.Params.alumniNext | default "") "→" -}}
+  {{- with strings.TrimSpace . }}{{ $steps = $steps | append . }}{{ end -}}
+{{- end -}}
+{{- if $steps }}
   <dl class="alumni-outcome">
     <dt>{{ i18n $label }}</dt>
-    <dd>{{ . }}</dd>
+    <dd>
+      {{- if eq (len $steps) 1 -}}
+        {{- index $steps 0 -}}
+      {{- else -}}
+        {{- range $i, $step := $steps -}}
+          <span>{{ $step }}
+            {{- if lt (add $i 1) (len $steps) -}}
+              <span class="alumni-outcome__arrow"> → </span>
+            {{- end -}}
+          </span>
+        {{- end -}}
+      {{- end -}}
+    </dd>
   </dl>
 {{- end -}}
