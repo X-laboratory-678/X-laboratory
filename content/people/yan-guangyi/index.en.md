@@ -16,7 +16,6 @@ aliases:
   - /people/yan-guangyi/
 researchInterests:
   - Meta-learning optimization
-  - ins
 weight: 22
 draft: false
 ---
