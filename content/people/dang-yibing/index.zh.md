@@ -1,0 +1,13 @@
+---
+title: 党怡冰
+id: dang-yibing
+translationKey: people-dang-yibing
+role: 硕士毕业生
+category: alumni
+status: alumni
+alumniGroup: master
+alumniNext: 赴曼彻斯特大学电气与电子工程系攻读博士学位
+weight: 80
+draft: false
+cmsTitle: "【中文】党怡冰"
+---

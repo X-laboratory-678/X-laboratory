@@ -346,6 +346,20 @@
   translation: 访问成员
 - id: people_category_alumni
   translation: 校友
+- id: people_alumni_master
+  translation: 硕士毕业生
+- id: people_alumni_phd
+  translation: 博士毕业生
+- id: people_alumni_other
+  translation: 其他校友
+- id: person_after_graduation
+  translation: 毕业去向
+- id: person_next_position
+  translation: 后续去向
+- id: person_joined
+  translation: 加入时间
+- id: person_left
+  translation: 离开时间
 - id: project
   translation: 科研项目
 - id: project_period

@@ -1,0 +1,7 @@
+{{- if and .Params.joined .Params.left -}}
+  {{ .Params.joined }}–{{ .Params.left }}
+{{- else if .Params.left -}}
+  {{ i18n "person_left" }} {{ .Params.left }}
+{{- else if .Params.joined -}}
+  {{ i18n "person_joined" }} {{ .Params.joined }}
+{{- end -}}

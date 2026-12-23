@@ -1,9 +1,9 @@
 ---
 title: Members
-description: Meet the researchers and students of X-Laboratory.
+description: Meet the researchers, students and alumni of X-Laboratory.
 translationKey: section-people
 aliases:
   - /people/
 ---
 
-Meet the researchers and students of X-Laboratory.
+Meet the researchers, students and [alumni](#people-group-alumni) of X-Laboratory.

@@ -93,6 +93,11 @@
     {{- if ne (eq $page.Params.category "alumni") (eq $page.Params.status "alumni") -}}
       {{- errorf "content validation: %s must use category %q and status %q together" $page.File.Path "alumni" "alumni" -}}
     {{- end -}}
+    {{- with $page.Params.alumniGroup -}}
+      {{- if not (in (slice "master" "phd" "other") .) -}}
+        {{- errorf "content validation: %s has unknown alumni group %q" $page.File.Path . -}}
+      {{- end -}}
+    {{- end -}}
     {{- with $page.Params.photo -}}
       {{- if not ($page.Resources.GetMatch .) -}}
         {{- errorf "content validation: %s references missing bundle resource %q" $page.File.Path . -}}

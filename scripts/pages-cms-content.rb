@@ -153,7 +153,7 @@ def prepare_people
     validate_required_fields("people", zh, body, zh_path)
 
     # Language-specific text must be written by the editor before publication.
-    en = zh.slice(*%w[id translationKey category cohort status weight photoUpload email
+    en = zh.slice(*%w[id translationKey category cohort status alumniGroup weight photoUpload email
                       homepage github googleScholar orcid joined left draft])
     en["cmsTitle"] = "【英文】#{zh.fetch('title')}（待填写）"
     en["title"] = ""
@@ -258,6 +258,9 @@ def validate_pair(context)
   end
   if collection == "people" && (en_data["id"] != slug || en_key != "people-#{slug}")
     fail_with("the person ID and translation key must match the bundle path")
+  end
+  if collection == "people" && en_data["alumniGroup"].to_s != zh_data["alumniGroup"].to_s
+    fail_with("both language files must have the same alumni group")
   end
 
   unless en_data["cmsTitle"].to_s.start_with?("【英文】") && zh_data["cmsTitle"].to_s.start_with?("【中文】")

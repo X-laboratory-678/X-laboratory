@@ -183,19 +183,48 @@
   font-size: 0.95rem;
 }
 
-.alumni-list {
+.members-section--alumni .people-group__icon {
+  color: var(--color-accent);
+}
+
+#people-group-alumni {
+  scroll-margin-block-start: var(--space-4);
+}
+
+.alumni-group {
   border-bottom: 1px solid var(--color-border);
+}
+
+.alumni-group summary {
+  padding-block: 0.7rem;
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.alumni-group summary::marker,
+.alumni-group summary:hover {
+  color: var(--color-accent);
+}
+
+.alumni-group__count {
+  color: var(--color-muted);
+  font-size: var(--font-size-base);
+  font-weight: 400;
 }
 
 .alumni-row {
   display: grid;
-  gap: var(--space-2);
-  padding: 0.85rem 0.2rem;
+  gap: var(--space-1);
+  padding-block: 0.75rem;
   border-top: 1px solid var(--color-border);
 }
 
-.alumni-row:first-child {
-  border-top: 0;
+.alumni-row header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
 }
 
 .alumni-row h3,
@@ -204,24 +233,40 @@
 }
 
 .alumni-row h3 {
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 1.06rem;
+  font-weight: 700;
   line-height: 1.35;
+}
+
+.alumni-row h3 a {
+  color: var(--color-foreground);
+}
+
+.alumni-row h3 a:is(:hover, :focus-visible) {
+  color: var(--color-accent);
+  text-decoration: underline;
 }
 
 .alumni-row__tenure,
 .alumni-row__role,
-.alumni-row__outcome {
+.alumni-outcome dt {
   color: var(--color-muted);
+  font-size: var(--font-size-sm);
 }
 
-.alumni-row__tenure {
-  margin-top: 0.15rem;
-  font-size: 0.9rem;
+.alumni-outcome {
+  display: grid;
+  align-items: baseline;
+  margin: 0;
 }
 
-.alumni-row__outcome {
+.alumni-outcome dd {
+  margin: 0;
   overflow-wrap: anywhere;
+}
+
+.person-profile__identity .alumni-outcome {
+  max-width: var(--content-narrow);
 }
 
 .person-profile {
@@ -302,18 +347,26 @@
   margin-top: var(--space-3);
 }
 
-@media (min-width: 40rem) {
-  .alumni-row {
-    grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);
-    align-items: baseline;
+@media (min-width: 34rem) {
+  .alumni-group__entries {
+    padding-inline-start: var(--space-6);
   }
 
-  .alumni-row__outcome {
-    text-align: right;
+  .alumni-outcome {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .alumni-outcome:lang(zh) {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
   }
 }
 
 @media (max-width: 55.99rem) {
+  #people-group-alumni {
+    scroll-margin-block-start: var(--space-20);
+  }
+
   .people-grid {
     grid-template-columns: minmax(0, 1fr);
   }

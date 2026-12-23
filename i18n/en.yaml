@@ -346,6 +346,20 @@
   translation: Visitors
 - id: people_category_alumni
   translation: Alumni
+- id: people_alumni_master
+  translation: Master's Graduates
+- id: people_alumni_phd
+  translation: PhD Graduates
+- id: people_alumni_other
+  translation: Other Alumni
+- id: person_after_graduation
+  translation: After graduation
+- id: person_next_position
+  translation: Next position
+- id: person_joined
+  translation: Joined
+- id: person_left
+  translation: Left
 - id: project
   translation: Project
 - id: project_period

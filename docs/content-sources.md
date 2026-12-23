@@ -31,6 +31,13 @@ The expanded public research dossier is maintained at [`docs/jiangjiao-xu-resear
 - The profile image was not copied because publication rights and a suitable local asset have not been confirmed. The site uses its neutral no-photo presentation.
 - Affiliation and education remain in the Markdown biography for now. No person-specific schema fields were added before the formal People milestone.
 
+## Master's graduates
+
+- Reviewed 2026-12-23 against the laboratory maintainer's eight-person roster. The maintainer confirmed the degree group, the Zhuhai and Maoming bureaus of Guangdong Power Grid, Chen'ao Li's spelling and Yibing Dang's doctoral studies in Manchester.
+- The five State Grid destinations reflect the supplied city or province. No district, job title or graduation year was provided. English company names are descriptive translations.
+- Organization references include [Zhuhai](https://www.bidding.csg.cn/zbgg/1200454527.jhtml), [Maoming](https://www.bidding.csg.cn/zbhxrgs/1200454362.jhtml) and [the Manchester department](https://www.se.manchester.ac.uk/eee/). The roster supplies the personal destinations.
+- Profiles preserve roster order. Publication relationships require separate author identification.
+
 ## Remaining Development Fixtures
 
 - People: Example Student and Example Alumnus

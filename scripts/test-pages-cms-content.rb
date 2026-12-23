@@ -203,7 +203,38 @@ def test_native_person_creation
   end
 end
 
+def test_native_alumni_creation
+  Dir.mktmpdir("cms-alumni-") do |directory|
+    FileUtils.cp(File.join(ROOT, ".pages.yml"), directory)
+    bundle = File.join(directory, "content/people/sample-record")
+    FileUtils.mkdir_p(bundle)
+    zh = File.join(bundle, "index.zh.md")
+    en = File.join(bundle, "index.en.md")
+    input = {
+      "newMemberId" => "sample-record", "title" => "示例校友", "role" => "硕士毕业生",
+      "category" => "alumni", "status" => "alumni", "draft" => true,
+      "alumniGroup" => "master", "alumniNext" => "示例供电公司"
+    }
+    File.write(zh, YAML.dump(input) + "---\n", encoding: "UTF-8")
+    output, status = run_action(directory, "prepare-people", {})
+    assert(status.success?, output)
+    english = read_metadata(en)
+    assert(english["alumniGroup"] == "master" && !english.key?("alumniNext"), "bad alumni draft localization")
+    event = repository_event("publish-bilingual", { "type" => "entry", "path" => "content/people/sample-record/index.zh.md" })
+    english.merge!("title" => "Sample Graduate", "role" => "Master's graduate", "alumniNext" => "Sample utility")
+    File.write(en, YAML.dump(english.merge("alumniGroup" => "phd")) + "---\n", encoding: "UTF-8")
+    output, status = run_action(directory, "publish", event)
+    assert(!status.success? && output.include?("same alumni group"), "mismatched alumni pair accepted")
+    assert(read_metadata(zh)["draft"] && read_metadata(en)["draft"], "rejected alumni pair was published")
+    File.write(en, YAML.dump(english) + "---\n", encoding: "UTF-8")
+    output, status = run_action(directory, "publish", event)
+    assert(status.success?, output)
+    assert(read_metadata(en)["alumniNext"] == "Sample utility" && read_metadata(zh)["alumniNext"] == input["alumniNext"], "alumni destinations changed")
+  end
+end
+
 test_native_person_creation
+test_native_alumni_creation
 test_publish_success_and_rejections
 test_create_all_nine_collections
 puts "Pages CMS action tests passed (native People drafts, 9 draft actions, publish and safe rejections)."

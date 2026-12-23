@@ -51,23 +51,25 @@
                 {{- else if eq $group.id "phd-students" -}}
                   <path d="m3 9 9-5 9 5-9 5-9-5Z" />
                   <path d="M7 11v5c2.6 2 7.4 2 10 0v-5M21 9v6" />
+                {{- else if eq $group.id "alumni" -}}
+                  <path d="M12 2v2m0 5v3m0 5v5M4 4h14l3 2.5L18 9H4zM20 12H6l-3 2.5L6 17h14z" />
                 {{- else -}}
                   <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
                 {{- end -}}
               </svg>
               <span>{{ i18n $group.labelKey }}</span>
             </h2>
-            <span class="people-group__count members-section__count">
-              {{ $count }}
-              {{- if eq $count 1 }} {{ i18n "people_member_one" }}{{ else }} {{ i18n "people_member_many" }}{{ end -}}
-            </span>
+            {{- if or (ne $group.id "alumni") (not $members) }}
+              <span class="people-group__count members-section__count">
+                {{ $count }}
+                {{- if eq $count 1 }} {{ i18n "people_member_one" }}{{ else }} {{ i18n "people_member_many" }}{{ end -}}
+              </span>
+            {{- end }}
           </header>
 
           {{- if $members -}}
             {{- if eq $group.id "alumni" -}}
-              <div class="alumni-list members-alumni">
-                {{- range $members }}{{ partial "person/alumni-row.html" . }}{{ end -}}
-              </div>
+              {{ partial "person/alumni-list.html" $members }}
             {{- else -}}
               <div class="people-grid members-grid{{ if eq $group.id "faculty" }} people-grid--single{{ end }}">
                 {{- range $members }}

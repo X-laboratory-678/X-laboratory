@@ -1,0 +1,7 @@
+{{- $graduate := in (slice "master" "phd") (.Params.alumniGroup | default "") -}}
+{{- with .Params.alumniNext }}
+  <dl class="alumni-outcome">
+    <dt>{{ i18n (cond $graduate "person_after_graduation" "person_next_position") }}</dt>
+    <dd>{{ . }}</dd>
+  </dl>
+{{- end -}}

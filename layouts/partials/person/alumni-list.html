@@ -1,0 +1,22 @@
+{{- $masters := where . "Params.alumniGroup" "master" -}}
+{{- $phds := where . "Params.alumniGroup" "phd" -}}
+{{- $others := complement $masters $phds . -}}
+{{- $groups := slice
+  (dict "label" "people_alumni_master" "members" $masters)
+  (dict "label" "people_alumni_phd" "members" $phds)
+  (dict "label" "people_alumni_other" "members" $others)
+-}}
+{{- $total := len . -}}
+<div class="alumni-list members-alumni">
+  {{- range $groups }}
+    {{- $count := len .members -}}
+    {{- if $count }}
+      <details class="alumni-group"{{ if eq $count $total }} open{{ end }}>
+        <summary>{{ i18n .label }} <span class="alumni-group__count">({{ $count }})</span></summary>
+        <div class="alumni-group__entries">
+          {{- range .members }}{{ partial "person/alumni-row.html" . }}{{ end }}
+        </div>
+      </details>
+    {{- end }}
+  {{- end }}
+</div>

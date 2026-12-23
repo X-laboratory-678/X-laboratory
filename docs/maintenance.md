@@ -15,11 +15,11 @@ Do not edit Hugo-generated `public/` files or upload them manually.
 
 ## Add or Update Content with Pages CMS
 
-Open `/admin/` or the [Pages CMS production editor](https://app.pagescms.org/x-laboratory-678/x-laboratory/main). Sign in with an authorized GitHub account or use an email invitation from a repository maintainer.
+Open `/admin/` or the [Pages CMS production editor](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main). Sign in with an authorized GitHub account or use an email invitation from a repository maintainer.
 
 The production editor opens `main`; saving writes a commit directly to that branch. GitHub Actions then runs the bilingual audit, strict Hugo build, generated-site audit, and Pages deployment. If any check fails, the content commit remains on `main`, but the public site stays on its last successful deployment. A maintainer must correct or revert the commit and verify the next deployment.
 
-The current CMS setup is for editing existing records. Creating, renaming, and deleting records are disabled. Stable IDs, translation keys, filenames, and existing relationships must stay unchanged. Edit English and Chinese files as separate entries and keep shared fields aligned. Only People portraits support new uploads; preserve other existing image paths. See `pages-cms-media-pilot.md` for details.
+In People, create a new Chinese draft with a unique member ID. Once the workflow prepares the bilingual pair, refresh the collection, complete the English draft and choose “发布中英文版本”. Edit existing English and Chinese records separately and keep shared fields aligned. Preserve stable IDs, translation keys, filenames and relationships. Only People portraits support new uploads. See `pages-cms-media-pilot.md` for details.
 
 - Use only the configured category, status, type, and research-area options. Adding or changing a vocabulary requires a reviewed code change.
 - Projects with `projectType: tool` also appear in Tools; do not create a duplicate Tool record.
@@ -51,15 +51,17 @@ Keep the bundle slug, `id`, and `translationKey` identical. Localize the display
 
 ## Move a Member to Alumni
 
-Keep the existing bundle directory, stable `id`, `translationKey`, and public URL. In both translations set:
+Keep the existing bundle directory, stable `id`, `translationKey` and public URL. For a master's graduate, use the following values in both translations.
 
 ```yaml
 category: alumni
 status: alumni
-left: 2026
+alumniGroup: master
 ```
 
-`left` and `alumniNext` are optional. Omit unknown information rather than adding placeholders.
+In Pages CMS, choose 校友 for 成员类别, 已离开 for 状态 and 硕士毕业生 for 校友分组. Clear 硕士年级 and update the localized role. Enter the destination separately in each language under 后续去向. A master's graduate who starts a PhD elsewhere remains in the master's group. Use `phd` for a doctorate completed in the lab and `other` for other alumni. Omit unknown dates or destinations.
+
+Check `#people-group-alumni` in both member directories and open the person's name to verify the same destination on the profile.
 
 ## Add a Publication
 

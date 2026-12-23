@@ -20,6 +20,10 @@
   {{- $description := .Description | default .Params.summary | default site.Params.description -}}
   {{- if and (eq .Section "people") (not .Description) .Params.role -}}
     {{- $description = printf "%s — %s, %s" .Params.role site.Params.labName site.Params.universityName -}}
+    {{- if eq .Params.category "alumni" -}}
+      {{- $description = printf "%s · %s · %s" .Title .Params.role site.Params.labName -}}
+      {{- with .Params.alumniNext -}}{{- $description = printf "%s — %s" $description . -}}{{- end -}}
+    {{- end -}}
   {{- end -}}
   {{- if and (eq .Section "publications") (not .Description) .Params.year -}}
     {{- $description = printf "%s · %v — %s" (.Params.venue | default (i18n "publication")) .Params.year site.Params.labName -}}

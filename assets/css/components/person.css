@@ -30,9 +30,7 @@
   font-size: clamp(1.15rem, 2vw, 1.35rem);
 }
 
-.person-card__role,
-.alumni-row__role,
-.alumni-row__outcome {
+.person-card__role {
   color: var(--color-muted);
 }
 

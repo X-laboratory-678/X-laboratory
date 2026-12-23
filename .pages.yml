@@ -139,6 +139,16 @@ content:
           values:
             - { value: current, label: 在组 }
             - { value: alumni, label: 已离开 }
+      - name: alumniGroup
+        label: 校友分组
+        description: 仅校友填写。按在本实验室毕业时的身份选择，后续读博仍归入硕士毕业生。未选择的校友归入其他校友。
+        required: false
+        type: select
+        options:
+          values:
+            - { value: master, label: 硕士毕业生 }
+            - { value: phd, label: 博士毕业生 }
+            - { value: other, label: 其他校友 }
       - name: photo
         label: 现有头像文件（页面包）
         required: false
@@ -205,6 +215,7 @@ content:
         type: string
       - name: alumniNext
         label: 后续去向
+        description: 填写毕业后的工作单位或深造院系。中英文分别填写，成员列表和个人主页共用此字段。
         required: false
         type: string
       - name: weight

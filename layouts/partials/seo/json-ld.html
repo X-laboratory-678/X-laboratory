@@ -52,9 +52,13 @@
     "@type" "Person"
     "name" $page.Title
     "url" $page.Permalink
-    "jobTitle" $page.Params.role
-    "affiliation" (dict "@type" "Organization" "name" site.Params.labName "url" site.Home.Permalink "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" site.Params.universityName))
   -}}
+  {{- $lab := dict "@type" "Organization" "name" site.Params.labName "url" site.Home.Permalink "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" site.Params.universityName) -}}
+  {{- if eq $page.Params.category "alumni" -}}
+    {{- $person = merge $person (dict "alumniOf" $lab) -}}
+  {{- else -}}
+    {{- $person = merge $person (dict "jobTitle" $page.Params.role "affiliation" $lab) -}}
+  {{- end -}}
   {{- with $page.Params.email -}}
     {{- $person = merge $person (dict "email" .) -}}
   {{- end -}}

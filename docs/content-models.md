@@ -33,6 +33,7 @@ The Markdown body stores the biography.
 | `researchInterestsDescription` | No | string | Localized paragraph below the research-interest labels on the profile. |
 | `joined` | No | date/year | Date or year the member joined. |
 | `left` | No | date/year | Date or year the member left. |
+| `alumniGroup` | No | string | Group at X-Laboratory graduation, shared across languages. Use `master`, `phd` or `other`. An omitted value belongs to Other Alumni. |
 | `alumniNext` | No | string | Publicly approved next position or destination. |
 | `weight` | No | integer | Explicit ordering within a category; lower values appear first. |
 | `draft` | No | boolean | Whether Hugo should exclude the page from production; the archetype defaults to `true`. |
@@ -43,7 +44,8 @@ The Markdown body stores the biography.
 - `role` is localized, user-facing text maintained independently in each language bundle. Research interests are localized the same way.
 - `category: alumni` and `status: alumni` must always be used together. Every other category uses `status: current`.
 - Directory categories and their ordering come from `data/people_categories.yaml`; empty categories are omitted. Members sort by `weight`, then title as a deterministic fallback.
-- Moving a person to Alumni does not change the bundle slug, stable `id`, translation key, or URL. Update only `category`, `status`, and optional `left` and `alumniNext` values.
+- Moving a person to Alumni preserves the bundle slug, stable `id`, translation key and URL. Update `category`, `status`, localized `role` and any known `alumniGroup`, `left` and `alumniNext` fields. Clear the current student cohort.
+- Only populated alumni groups appear. The directory opens a single group by default and counts published entries in each group. The profile and the directory share the localized destination. A subsequent degree belongs in `alumniNext`.
 - Person pages discover publications through `Publication.labMembers` and projects through `Project.people`. Person Front Matter does not duplicate either relationship.
 
 ### People portrait rules
