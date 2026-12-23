@@ -15,7 +15,8 @@ The expanded public research dossier is maintained at [`docs/jiangjiao-xu-resear
 ### Imported facts
 
 - Chinese and English names
-- Lecturer and master's-supervisor roles
+- Master's-supervisor role
+- Current site title: Associate Professor / 副教授, assigned at the site user's request. The university profile previously reviewed for this register listed Lecturer / 讲师.
 - Electrical Engineering affiliation at Shanghai University of Electric Power
 - Public institutional email
 - Durham University PhD, completed in 2019
@@ -114,7 +115,7 @@ All production News items require a reliable source, a day-precise event or firs
 - Verified date: 2025-10-10
 - Relationship: the post-event report identifies Jiangjiao Xu as the speaker and gives the talk title used in the News body.
 - Review note: the organizer's advance agenda lists Lin Shunfu for the same talk slot, while the post-event report attributes the delivered talk to Jiangjiao Xu. The News item uses the post-event report for actual participation and the organizer page for the exact event date and location. It does not call the presentation a keynote.
-- Faculty-title note: the post-event report calls Jiangjiao Xu an associate professor, conflicting with the current university faculty profile. People content remains `Lecturer / 讲师、硕士生导师`; the News entry uses the conflict-neutral principal-investigator description.
+- Faculty-title note: the post-event report calls Jiangjiao Xu an associate professor. The News entry identifies him as the principal investigator.
 
 ### `2024-12-12-preference-online-rl-published`
 
