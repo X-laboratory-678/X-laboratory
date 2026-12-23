@@ -190,8 +190,9 @@ def validate_pair(context)
   en_body = en_source[en_match.end(0)..].to_s
   zh_body = zh_source[zh_match.end(0)..].to_s
 
-  unless en_data["draft"] == true && zh_data["draft"] == true
-    fail_with("both language files must still be drafts before publishing")
+  draft = en_data["draft"]
+  unless [true, false].include?(draft) && draft == zh_data["draft"]
+    fail_with("both language files must have the same explicit boolean draft status")
   end
 
   fields = collection_config(collection).fetch("fields", [])
@@ -216,6 +217,8 @@ def validate_pair(context)
 
   validate_required_fields(collection, en_data, en_body, en_path)
   validate_required_fields(collection, zh_data, zh_body, zh_path)
+  return [] unless draft
+
   [[en_path, en_source, en_match], [zh_path, zh_source, zh_match]]
 end
 
@@ -287,6 +290,11 @@ end
 
 def publish_pair(context)
   files = validate_pair(context)
+  if files.empty?
+    puts "Both entries are already published. Rebuilding the saved versions."
+    return
+  end
+
   replacements = files.map do |path, source, match|
     updated_yaml = match[1].sub(/^draft:[ \t]*true[ \t]*$/, "draft: false")
     if updated_yaml == match[1]

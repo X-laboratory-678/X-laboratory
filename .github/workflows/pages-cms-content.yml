@@ -72,6 +72,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$ENGLISH_PATH" "$CHINESE_PATH"
+          if [[ "$ACTION_NAME" == "publish-bilingual" ]] && git diff --cached --quiet; then
+            echo "Both versions are already published. No content commit needed."
+            exit 0
+          fi
           git commit -m "$ACTION_NAME: $RECORD_SLUG"
           git push origin "HEAD:$BRANCH_NAME"
 

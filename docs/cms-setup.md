@@ -34,15 +34,17 @@ The two new files start as drafts and do not appear on the public website. IDs c
 
 ## Publish both languages
 
-When both drafts are complete:
+Save each edited entry first. The action reads the files on the selected branch and cannot save pending edits in the browser. Saving a published record on `main` already triggers deployment.
+
+When both drafts are complete or you want to rebuild a published pair:
 
 1. Open either language entry and choose **发布中英文版本**.
 2. Confirm the action.
-3. The workflow checks that both files exist, their IDs and translation keys match, both are drafts, language labels are correct, and required fields are filled.
+3. The workflow checks that both files exist, their IDs and translation keys match, both have the same explicit draft status, language labels are correct, and required fields are filled.
 4. It then runs the bilingual file audit, a strict production Hugo build using the GitHub Pages base path, and the generated-site audit.
-5. Only after all checks pass does it commit both files. On `main`, the workflow deploys the exact site artifact it just verified.
+5. After validation, a draft pair is committed together. A published pair is rebuilt without changing the files or creating an empty commit. On `main`, the workflow deploys the verified site artifact.
 
-If a check fails, no commit or deployment is made, so both files remain drafts. Read the failed GitHub Actions run and ask a maintainer for help.
+If the draft states differ or a check fails, the action stops before committing or deploying. Read the failed GitHub Actions run and ask a maintainer for help.
 
 Use the production `main` branch for changes intended for the live site. Testing on another branch will commit to that branch; publishing there does not deploy to the production website.
 

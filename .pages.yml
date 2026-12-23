@@ -51,7 +51,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -244,7 +244,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -523,7 +523,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -712,7 +712,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -811,7 +811,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -981,7 +981,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -1161,7 +1161,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -1347,7 +1347,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -1560,7 +1560,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
@@ -1745,7 +1745,7 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 两种语言会一起校验、构建并发布。
+          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
           button: 发布
     view:
       layout: tree
