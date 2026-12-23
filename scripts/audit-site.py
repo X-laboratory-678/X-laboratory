@@ -284,7 +284,8 @@ class Audit:
         return urljoin(f"{self.site_origin}{self.base_path}", route)
 
     def local_path(self, url: str, source: Document | None = None) -> tuple[Path | None, str]:
-        base = source.canonical() if source and source.canonical() else f"{self.site_origin}{self.base_path}"
+        # Resolve links on noindex pages such as /admin/ from their actual directory.
+        base = self.expected_url(source) if source else f"{self.site_origin}{self.base_path}"
         absolute = urljoin(base, url)
         parsed = urlparse(absolute)
         if parsed.scheme not in {"http", "https"} or f"{parsed.scheme}://{parsed.netloc}" != self.site_origin:

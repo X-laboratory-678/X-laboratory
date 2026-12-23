@@ -3,9 +3,13 @@
   {{- $groups := slice
     (dict "id" "faculty" "categories" (slice "pi" "faculty") "cohort" "" "labelKey" "people_category_faculty" "variant" "faculty")
     (dict "id" "research-staff" "categories" (slice "postdoc" "ra") "cohort" "" "labelKey" "people_group_research_staff" "variant" "standard")
+    (dict "id" "phd-students" "categories" (slice "phd") "labelKey" "people_category_phd" "variant" "standard" "optional" true)
     (dict "id" "master-year1" "categories" (slice "master") "cohort" "year1" "labelKey" "people_group_master_year1" "variant" "standard")
     (dict "id" "master-year2" "categories" (slice "master") "cohort" "year2" "labelKey" "people_group_master_year2" "variant" "standard")
     (dict "id" "master-year3" "categories" (slice "master") "cohort" "year3" "labelKey" "people_group_master_year3" "variant" "standard")
+    (dict "id" "master-other" "categories" (slice "master") "labelKey" "people_category_master" "variant" "standard" "optional" true)
+    (dict "id" "undergraduates" "categories" (slice "undergraduate") "labelKey" "people_category_undergraduate" "variant" "standard" "optional" true)
+    (dict "id" "visitors" "categories" (slice "visitor") "labelKey" "people_category_visitor" "variant" "standard" "optional" true)
     (dict "id" "alumni" "categories" (slice "alumni") "labelKey" "people_category_alumni" "variant" "alumni")
   -}}
 
@@ -19,13 +23,19 @@
       {{- $group := . -}}
       {{- $members := slice -}}
       {{- range $people -}}
-        {{- if and (in $group.categories .Params.category) (or (eq $group.cohort "") (eq .Params.cohort $group.cohort)) -}}
+        {{- $cohort := .Params.cohort | default "" -}}
+        {{- $matches := or (not $group.cohort) (eq $cohort $group.cohort) -}}
+        {{- if eq $group.id "master-other" -}}
+          {{- $matches = not (in (slice "year1" "year2" "year3") $cohort) -}}
+        {{- end -}}
+        {{- if and (in $group.categories .Params.category) $matches -}}
           {{- $members = $members | append . -}}
         {{- end -}}
       {{- end -}}
       {{- $members = sort $members "Title" "asc" -}}
       {{- $members = sort $members "Params.weight" "asc" -}}
       {{- $count := len $members -}}
+      {{- if and $group.optional (not $count) }}{{ continue }}{{ end -}}
 
       <section class="people-group members-section members-section--{{ $group.id }}" aria-labelledby="people-group-{{ $group.id }}">
         <div class="container">

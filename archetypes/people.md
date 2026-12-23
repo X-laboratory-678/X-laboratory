@@ -19,5 +19,3 @@ alumniNext: ""
 weight: 100
 draft: true
 ---
-
-Add the person's biography here.

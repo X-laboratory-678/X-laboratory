@@ -52,7 +52,8 @@ end
 def run_action(directory, mode, event)
   env = {
     "PAGES_CMS_PAYLOAD" => JSON.generate(event),
-    "GITHUB_REF_NAME" => "test"
+    "GITHUB_REF_NAME" => "test",
+    "GITHUB_OUTPUT" => nil
   }
   Open3.capture2e(env, "ruby", ACTION_SCRIPT, mode, chdir: directory)
 end
@@ -143,8 +144,68 @@ def test_create_all_nine_collections
   end
 end
 
+def test_native_person_creation
+  Dir.mktmpdir("cms-new-person-") do |directory|
+    FileUtils.cp(File.join(ROOT, ".pages.yml"), directory)
+    bundle = File.join(directory, "content/people/sample-record")
+    FileUtils.mkdir_p(bundle)
+    zh = File.join(bundle, "index.zh.md")
+    en = File.join(bundle, "index.en.md")
+    input = {
+      "newMemberId" => "sample-record", "title" => "示例成员", "role" => "硕士研究生",
+      "category" => "master", "cohort" => "year2", "status" => "current", "draft" => true,
+      "researchInterests" => ["研究方向"], "email" => "member@example.org", "weight" => 32
+    }
+    write_input = lambda do |fields|
+      File.write(zh, YAML.dump(fields) + "---\n\n中文简介。\n", encoding: "UTF-8")
+    end
+    [{ "draft" => false }, { "newMemberId" => "other-id" },
+     { "newMemberId" => nil }, { "id" => "sample-record" }].each do |invalid|
+      write_input.call(input.merge(invalid))
+      before = File.binread(zh)
+      output, status = run_action(directory, "prepare-people", {})
+      assert(!status.success? && output.include?("not a new CMS draft"), "unexpected orphan accepted: #{output}")
+      assert(!File.exist?(en) && File.binread(zh) == before, "invalid input was modified")
+    end
+
+    write_input.call(input)
+    output, status = run_action(directory, "prepare-people", {})
+    assert(status.success? && output.include?("prepared=true"), output)
+    chinese = read_metadata(zh)
+    english = read_metadata(en)
+    [chinese, english].each do |record|
+      assert(record["draft"] == true && !record.key?("newMemberId"), "draft or creation marker incorrect")
+      assert(record["id"] == "sample-record" && record["translationKey"] == "people-sample-record", "unstable identity")
+      %w[status category cohort email weight].each do |field|
+        assert(record[field] == input[field], "missing shared #{field}")
+      end
+    end
+    assert(chinese["cmsTitle"] == "【中文】示例成员" && english["cmsTitle"].start_with?("【英文】"), "missing labels")
+    assert(File.read(zh, encoding: "UTF-8").end_with?("中文简介。\n"), "Chinese body changed")
+    assert(!File.read(en, encoding: "UTF-8").include?("中文简介") && !english.key?("researchInterests"), "untranslated copy")
+    before = [File.binread(zh), File.binread(en)]
+    output, status = run_action(directory, "prepare-people", {})
+    assert(status.success? && output.include?("prepared=false"), "repeated preparation was not a no-op")
+    event = repository_event("publish-bilingual", { "type" => "entry", "path" => "content/people/sample-record/index.zh.md" })
+    output, status = run_action(directory, "publish", event)
+    assert(!status.success? && output.include?("missing required field"), "incomplete English entry was publishable")
+    assert(before == [File.binread(zh), File.binread(en)], "failed publication or repeat preparation changed files")
+
+    english.merge!("title" => "Sample Member", "role" => "Graduate Student")
+    File.write(en, YAML.dump(english) + "---\n\nEnglish biography.\n", encoding: "UTF-8")
+    output, status = run_action(directory, "publish", event)
+    assert(status.success?, output)
+    assert(read_metadata(zh)["draft"] == false && read_metadata(en)["draft"] == false, "native pair not published")
+    assert(read_metadata(en)["cmsTitle"] == "【英文】Sample Member", "English label still pending")
+    published = [File.binread(zh), File.binread(en)]
+    output, status = run_action(directory, "publish", event)
+    assert(status.success? && published == [File.binread(zh), File.binread(en)], "republishing changed saved files")
+  end
+end
+
+test_native_person_creation
 test_publish_success_and_rejections
 test_create_all_nine_collections
-puts "Pages CMS action tests passed (9 draft collections, valid publish, and 4 safe rejections)."
+puts "Pages CMS action tests passed (native People drafts, 9 draft actions, publish and safe rejections)."
 
 

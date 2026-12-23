@@ -1,6 +1,7 @@
 # Production Pages CMS configuration for the existing bilingual Hugo records.
 # Existing page-bundle images stay read-only; People portraits support uploads through the separate static field.
-# Edit both language files separately. Create, rename, and delete remain disabled to protect existing bundles.
+# People can start from a Chinese draft. The build pairs it before deployment.
+# All collections keep rename and delete disabled.
 media:
   input: static/uploads
   output: /uploads
@@ -14,22 +15,25 @@ content:
     path: content/people
     format: yaml-frontmatter
     subfolders: true
+    filename: '/{fields.newMemberId}/index.zh.md'
+    create:
+      label: 新增人员（先填中文）
     exclude:
       - _index.en.md
       - _index.zh.md
     operations:
-      create: false
+      create: true
       rename: false
       delete: false
     actions:
       - name: create-bilingual-draft
-        label: 创建双语草稿
+        label: 创建双语草稿（仅填姓名）
         workflow: pages-cms-content.yml
         ref: current
         scope: collection
         confirm:
           title: 创建中英文草稿？
-          message: 将按稳定 ID 和对应 Hugo 模板新建一对草稿。
+          message: 使用此方式可同时指定中英文姓名。创建后分别补充两个版本的资料，无需再点“新增人员”。
           button: 创建草稿
         fields:
           - name: slug
@@ -51,13 +55,14 @@ content:
         scope: entry
         confirm:
           title: 发布中英文版本？
-          message: 请先保存修改。此操作会发布双语草稿，或重新构建已保存的版本。已上线的内容在 main 分支保存后会自动更新。
+          message: 请先分别保存中文和英文资料。两个版本都填好后再发布。已上线的资料保存后自动更新，中文和英文各自独立。
           button: 发布
     view:
       layout: tree
       primary: cmsTitle
       fields:
         - role
+        - draft
     fields:
       - name: cmsTitle
         label: false
@@ -65,8 +70,16 @@ content:
         hidden: true
         readonly: true
         required: false
+      - name: newMemberId
+        label: 新增人员专用 ID（新增必填，编辑留空）
+        type: string
+        description: 新增时填写未使用的姓名拼音，如 zhang-san。先填写中文资料并保存，等网站检查完成后刷新人员列表，补全【英文】草稿，再点“发布中英文版本”。已有人员请留空。
+        pattern:
+          regex: '^(?=.{1,80}$)[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 请使用不超过 80 个字符的小写英文字母、数字和单个连字符。
       - name: title
         label: 中文/英文姓名
+        description: 编辑只会更新当前语言。修改两种语言时，请分别打开【中文】和【英文】条目保存。
         required: true
         type: string
       - name: description
@@ -74,8 +87,8 @@ content:
         required: false
         type: text
       - name: id
-        label: 稳定 ID
-        required: true
+        label: 人员 ID（自动生成）
+        required: false
         type: string
         readonly: true
         pattern:
@@ -83,8 +96,8 @@ content:
           message: 请使用小写英文字母、数字和连字符
       - name: translationKey
         label: 翻译标识
-        required: true
-        description: 通常使用 people-稳定ID
+        required: false
+        hidden: true
         type: string
         readonly: true
       - name: role
@@ -98,27 +111,34 @@ content:
         type: select
         options:
           values:
-            - pi
-            - faculty
-            - postdoc
-            - phd
-            - master
-            - ra
-            - undergraduate
-            - visitor
-            - alumni
+            - { value: pi, label: 负责人 }
+            - { value: faculty, label: 教师 }
+            - { value: postdoc, label: 博士后 }
+            - { value: phd, label: 博士研究生 }
+            - { value: master, label: 硕士研究生 }
+            - { value: ra, label: 研究助理 }
+            - { value: undergraduate, label: 本科生 }
+            - { value: visitor, label: 访问成员 }
+            - { value: alumni, label: 校友 }
       - name: cohort
-        label: 年级/届别
+        label: 硕士年级
         required: false
-        type: string
-      - name: status
-        label: 状态
-        required: true
         type: select
         options:
           values:
-            - current
-            - alumni
+            - { value: year1, label: 研一 }
+            - { value: year2, label: 研二 }
+            - { value: year3, label: 研三 }
+      - name: status
+        label: 状态
+        description: 成员类别为校友时选择“已离开”，其他类别选择“在组”。
+        required: true
+        type: select
+        default: current
+        options:
+          values:
+            - { value: current, label: 在组 }
+            - { value: alumni, label: 已离开 }
       - name: photo
         label: 现有头像文件（页面包）
         required: false
@@ -135,6 +155,7 @@ content:
           extensions: [jpg, jpeg, png, webp]
       - name: photoAlt
         label: 头像说明
+        description: 有头像时必须填写。请分别保存中文和英文说明。
         required: false
         type: string
       - name: email
@@ -165,11 +186,13 @@ content:
         type: string
       - name: researchInterests
         label: 研究兴趣
+        description: 每项单独添加。成员列表显示前三项，个人页显示全部。
         required: false
         type: string
         list: true
       - name: researchInterestsDescription
         label: 研究兴趣说明
+        description: 详细说明显示在个人页。中英文内容需要分别填写。
         required: false
         type: text
       - name: joined
@@ -200,7 +223,7 @@ content:
         type: boolean
         hidden: true
         readonly: true
-        default: false
+        default: true
   - name: publications
     label: 论文
     type: collection

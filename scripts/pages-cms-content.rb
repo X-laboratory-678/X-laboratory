@@ -121,6 +121,52 @@ def record_paths(collection, slug)
   ["#{base}/index.en.md", "#{base}/index.zh.md"]
 end
 
+# Native Pages CMS creation writes one Chinese draft. Only complete a new,
+# explicitly marked record. Never reconstruct a missing published translation.
+def person_document(data, body)
+  YAML.dump(data, line_width: -1) + "---\n" + body
+end
+
+def prepare_people
+  pending = []
+  Dir.glob("content/people/*/index.zh.md").sort.each do |zh_path|
+    directory = File.dirname(zh_path)
+    en_path = File.join(directory, "index.en.md")
+    next if File.file?(en_path)
+
+    slug = File.basename(directory)
+    unless slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/) && slug.length <= 80 &&
+           !File.symlink?(zh_path) && !File.symlink?(en_path) && !File.symlink?(directory)
+      fail_with("unsafe new People bundle path")
+    end
+    source, match, zh = frontmatter(zh_path)
+    unless zh["draft"] == true && zh["newMemberId"] == slug &&
+           %w[id translationKey cmsTitle].all? { |key| zh[key].to_s.empty? }
+      fail_with("#{zh_path} is missing its English translation and is not a new CMS draft")
+    end
+    validate_title(zh["title"].to_s.strip, "Chinese")
+    zh.delete("newMemberId")
+    zh["id"] = slug
+    zh["translationKey"] = "people-#{slug}"
+    zh["cmsTitle"] = "【中文】#{zh.fetch('title')}"
+    body = source[match.end(0)..].to_s
+    validate_required_fields("people", zh, body, zh_path)
+
+    # Language-specific text must be written by the editor before publication.
+    en = zh.slice(*%w[id translationKey category cohort status weight photoUpload email
+                      homepage github googleScholar orcid joined left draft])
+    en["cmsTitle"] = "【英文】#{zh.fetch('title')}（待填写）"
+    en["title"] = ""
+    en["role"] = ""
+    pending << [en_path, person_document(en, "\n"), zh_path, person_document(zh, body)]
+  end
+  pending.each do |en_path, en_source, zh_path, zh_source|
+    File.write(en_path, en_source, mode: "wx:UTF-8")
+    File.write(zh_path, zh_source, mode: "w:UTF-8")
+  end
+  emit_outputs("prepared" => !pending.empty?)
+end
+
 def emit_outputs(context)
   lines = context.map { |key, value| "#{key}=#{value}" }
   if output_path = ENV["GITHUB_OUTPUT"]
@@ -210,6 +256,9 @@ def validate_pair(context)
   if en_key.empty? || en_key != zh_key
     fail_with("the English and Chinese translation keys are missing or do not match")
   end
+  if collection == "people" && (en_data["id"] != slug || en_key != "people-#{slug}")
+    fail_with("the person ID and translation key must match the bundle path")
+  end
 
   unless en_data["cmsTitle"].to_s.start_with?("【英文】") && zh_data["cmsTitle"].to_s.start_with?("【中文】")
     fail_with("the paired list labels must start with 【英文】 and 【中文】")
@@ -219,7 +268,7 @@ def validate_pair(context)
   validate_required_fields(collection, zh_data, zh_body, zh_path)
   return [] unless draft
 
-  [[en_path, en_source, en_match], [zh_path, zh_source, zh_match]]
+  [[en_path, en_source, en_match, en_data], [zh_path, zh_source, zh_match, zh_data]]
 end
 
 def generate_draft_pair(context)
@@ -295,7 +344,13 @@ def publish_pair(context)
     return
   end
 
-  replacements = files.map do |path, source, match|
+  replacements = files.map do |path, source, match, data|
+    if context["collection"] == "people"
+      marker = path.end_with?("index.en.md") ? "英文" : "中文"
+      data["cmsTitle"] = "【#{marker}】#{data.fetch('title')}"
+      data["draft"] = false
+      next [path, person_document(data, source[match.end(0)..].to_s)]
+    end
     updated_yaml = match[1].sub(/^draft:[ \t]*true[ \t]*$/, "draft: false")
     if updated_yaml == match[1]
       fail_with("#{path} does not contain an explicit draft: true setting")
@@ -316,10 +371,18 @@ def audit_configuration
   configured_create = []
   configured.each do |entry|
     name = entry.fetch("name")
-    fail_with("#{name} must keep built-in create, rename, and delete disabled") unless
-      entry.dig("operations", "create") == false &&
+    fail_with("#{name} has unsafe built-in operations") unless
+      entry.dig("operations", "create") == (name == "people") &&
       entry.dig("operations", "rename") == false &&
       entry.dig("operations", "delete") == false
+    if name == "people"
+      fields = entry.fetch("fields").to_h { |field| [field.fetch("name"), field] }
+      fail_with("People must create Chinese drafts in their own bundle") unless
+        entry["path"] == "content/people" && entry["subfolders"] == true &&
+        entry["filename"] == "/{fields.newMemberId}/index.zh.md" &&
+        fields.dig("newMemberId", "type") == "string" && fields.dig("draft", "default") == true &&
+        %w[id translationKey draft].all? { |key| fields.dig(key, "readonly") && !fields.dig(key, "required") }
+    end
     fail_with("#{name} must use cmsTitle as its list label") unless entry.dig("view", "primary") == "cmsTitle"
     cms_title = entry.fetch("fields", []).find { |field| field["name"] == "cmsTitle" }
     fail_with("#{name} must keep cmsTitle hidden and read-only") unless
@@ -368,6 +431,10 @@ def audit_configuration
 end
 
 command = ARGV.fetch(0, "")
+if command == "prepare-people"
+  prepare_people
+  exit 0
+end
 if command == "audit-config"
   audit_configuration
   exit 0
@@ -383,6 +450,6 @@ when "publish"
   fail_with("the selected action is not publish-bilingual") unless context["action"] == "publish-bilingual"
   publish_pair(context)
 else
-  fail_with("usage: pages-cms-content.rb inspect|create|publish")
+  fail_with("usage: pages-cms-content.rb inspect|create|publish|prepare-people|audit-config")
 end
 

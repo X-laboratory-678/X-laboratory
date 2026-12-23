@@ -43,13 +43,15 @@
           </section>
         {{- end }}
 
-        {{- with .Params.researchInterests }}
+        {{- if or .Params.researchInterests .Params.researchInterestsDescription }}
           <section class="person-profile__section" aria-labelledby="interests-heading">
             <h2 id="interests-heading">{{ i18n "person_research_interests" }}</h2>
-            <ul class="person-interests person-interests--profile">
-              {{- range . }}<li>{{ . }}</li>{{ end }}
-            </ul>
-            {{- with $.Params.researchInterestsDescription }}
+            {{- with .Params.researchInterests }}
+              <ul class="person-interests person-interests--profile">
+                {{- range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{- end }}
+            {{- with .Params.researchInterestsDescription }}
               <div class="prose"><p>{{ . }}</p></div>
             {{- end }}
           </section>

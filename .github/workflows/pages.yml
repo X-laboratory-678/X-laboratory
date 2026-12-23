@@ -20,6 +20,8 @@ jobs:
   build:
     name: Build and audit
     runs-on: ubuntu-latest
+    outputs:
+      new_people: ${{ steps.people.outputs.prepared }}
     permissions:
       contents: read
       pages: read
@@ -33,6 +35,11 @@ jobs:
 
       - name: Set up pinned Hugo Extended
         uses: ./.github/actions/setup-hugo
+
+      - name: Prepare paired drafts for new Pages CMS members
+        id: people
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: ruby scripts/pages-cms-content.rb prepare-people
 
       - name: Validate Pages CMS actions and bilingual behavior
         run: |
@@ -52,10 +59,31 @@ jobs:
         with:
           path: ./public
 
+  save-people:
+    name: Save validated member drafts
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.new_people == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Complete only the new member bundles at the audited revision
+        run: |
+          ruby scripts/pages-cms-content.rb prepare-people
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- ':(glob)content/people/*/index.zh.md' ':(glob)content/people/*/index.en.md'
+          git commit -m "Pair new Pages CMS member drafts"
+          git push origin HEAD:main
+
   deploy:
     name: Deploy
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, save-people]
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      needs.build.result == 'success' &&
+      (needs.save-people.result == 'success' || needs.save-people.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       pages: write

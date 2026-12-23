@@ -7,25 +7,50 @@
   <title>X-Laboratory 内容管理</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #182434; background: #f4f7fb; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-    main { box-sizing: border-box; width: min(100%, 620px); padding: 36px; background: #fff; border: 1px solid #dce3ec; border-radius: 18px; box-shadow: 0 14px 50px #13284412; }
-    h1 { margin: 0 0 12px; font-size: 1.8rem; }
-    p { color: #526277; line-height: 1.7; }
-    a { color: #1769aa; font-weight: 650; }
-    .primary { display: inline-block; padding: 12px 18px; border-radius: 9px; color: #fff; background: #1769aa; text-decoration: none; }
-    .note { margin-top: 18px; font-size: .92rem; }
-    hr { margin: 26px 0; border: 0; border-top: 1px solid #dce3ec; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; }
+    main { box-sizing: border-box; width: min(100%, 660px); padding: clamp(20px, 5vw, 38px); background: #fff; border: 1px solid #dce3ec; border-radius: 18px; box-shadow: 0 14px 50px #13284412; }
+    h1 { margin: 0 0 12px; font-size: clamp(1.3rem, 5vw, 1.8rem); }
+    h2 { margin: 24px 0 6px; font-size: 1.08rem; }
+    p, ol { margin: 6px 0; color: #46586f; line-height: 1.8; }
+    ol { padding-left: 1.5em; }
+    li::marker { color: #1769aa; font-weight: 650; }
+    a { color: #145e9b; font-weight: 650; text-underline-offset: .2em; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    nav a { flex: auto; padding: 11px 15px; border: 1px solid #b4cde3; border-radius: 9px; text-align: center; text-decoration: none; }
+    nav a:first-child { color: #fff; background: #145e9b; border-color: #145e9b; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid #145e9b; outline-offset: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
+    details { margin-top: 24px; padding-top: 16px; border-top: 1px solid #dce3ec; color: #46586f; font-size: .92rem; }
+    summary { cursor: pointer; }
   </style>
 </head>
 <body>
   <main>
     <h1>X-Laboratory 内容管理</h1>
-    <p>内容编辑人员请使用 Pages CMS。请用已获仓库权限的 GitHub 账号登录，并确认打开的是 X-laboratory-678/X-laboratory 仓库。</p>
-    <p><a class="primary" href="https://app.pagescms.org/x-laboratory-678/x-laboratory/main">打开 Pages CMS</a></p>
-    <p class="note">保存后，网站会自动运行内容检查和构建。检查成功后更新网站；检查失败时，线上仍保留上一次成功版本。</p>
-    <hr>
-    <p><strong>维护者备用入口：</strong>旧 Worker 编辑器仅供维护者在 Pages CMS 故障时回退。内容编辑人员请使用 Pages CMS，避免在两个后台同时改同一条记录。</p>
-    <p><a href="https://x-lab-cms-editor.fangx6531.workers.dev/editor/">打开旧 Worker 编辑器（维护者备用）</a></p>
+    <p>用受邀的 GitHub 账号或邮箱登录 Pages CMS，确认当前分支为 <strong>main</strong>。</p>
+    <nav aria-label="后台入口">
+      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/people">编辑人员</a>
+      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/people/new">新增人员</a>
+      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main">打开全部栏目</a>
+    </nav>
+    <h2>修改已上线的资料</h2>
+    <p>【中文】和【英文】各自保存。只改英文时，中文页保持原样。保存后网站自动构建，发布成功后刷新对应语言的页面。</p>
+    <h2>新增一位成员</h2>
+    <ol>
+      <li>点“新增人员”，填写未使用的拼音 ID（如 <code>zhang-san</code>）和中文资料，保存。</li>
+      <li>等网站检查通过，刷新人员列表，打开该成员的【英文】草稿，补全英文姓名、职位和资料并保存。</li>
+      <li>确认两种语言的资料都已保存，点“发布中英文版本”。发布前，草稿不会出现在官网上。</li>
+    </ol>
+    <p class="links">
+      <a href="https://github.com/X-laboratory-678/X-laboratory/actions">查看发布进度</a>
+      <a href="../zh/docs/home/members/">中文成员页</a>
+      <a href="../docs/home/members/" lang="en">Members</a>
+    </p>
+    <details>
+      <summary>维护者备用入口</summary>
+      <p>检查失败时，官网会保留上次成功发布的版本。请先查看失败记录。仅在 Pages CMS 故障时使用<a href="https://x-lab-cms-editor.fangx6531.workers.dev/editor/">旧编辑器</a>，避免同时修改同一条记录。</p>
+    </details>
   </main>
 </body>
 </html>
