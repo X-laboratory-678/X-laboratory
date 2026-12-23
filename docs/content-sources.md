@@ -79,6 +79,12 @@ No abstract, citation count, impact factor, ranking, quartile, or local publishe
 
 The DOI records resolve to the publisher landing pages recorded in the expanded dossier. During the 2026-07-20 automated review, IEEE Xplore presented a bot-verification gate, so page-body metadata could not be independently extracted there; imported fields therefore rely on DOI registration metadata and are not supplemented with guessed IEEE page values.
 
+### December 2026 Early Access addition
+
+- Publication ID: `insulator-defect-detection-shape-perturbations`
+- Source: user-provided screenshot of the publisher record, <https://ieeexplore.ieee.org/document/11844123/>.
+- The screenshot shows the title, five authors in order, journal, DOI `10.1109/TPWRD.2026.3763225`, pages 1–12, and the Early Access publication date of 2026-12-15. Volume and issue are omitted pending final issue assignment.
+
 ## Research Areas and Projects
 
 - Primary source: Shanghai University of Electric Power, Division of Electrical Engineering official faculty profile, <https://dqxb.shiep.edu.cn/31/5c/c6639a274780/page.htm>
