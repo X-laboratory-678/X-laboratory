@@ -8,7 +8,7 @@ category: master
 cohort: year2
 status: current
 photo: portrait.jpg
-photoAlt: Portrait of Fang Xin
+photoAlt: Portrait of Xin Fang
 email: ''
 homepage: ''
 github: ''
