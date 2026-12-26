@@ -129,8 +129,19 @@
 }
 
 .partner-list li {
+  display: grid;
+  grid-template-columns: clamp(3.2rem, 11vw, 5.2rem) minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.05rem);
+  align-items: center;
   border-bottom: 1px solid var(--color-border);
-  padding-block: 1.25rem;
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.partner-list .project-symbol {
+  width: 100%;
+  filter: drop-shadow(0 3px 3px rgb(20 44 73 / 10%));
 }
 
 .partner-list h3 {
@@ -148,8 +159,4 @@
 .partner-list .ui-icon {
   width: 1em;
   height: 1em;
-}
-
-@media (min-width: 48rem) {
-  .partner-list li { padding-inline-start: 10%; }
 }

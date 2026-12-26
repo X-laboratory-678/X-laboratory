@@ -17,10 +17,13 @@
           <h2 id="project-partners">{{ i18n "project_partners" }}</h2>
           <ul class="partner-list">
             {{- range sort . "Params.startYear" "desc" }}
-              <li>
-                <h3 data-record="{{ .RelPermalink }}" data-edit="partner">{{ .Params.partner }}</h3>
-                <a data-record="{{ .RelPermalink }}" data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-                <p>{{ partial "ui-icon.html" "calendar" }} {{ partial "project/period.html" . }}</p>
+              <li data-record="{{ .RelPermalink }}">
+                {{ partial "project/symbol.html" . }}
+                <div>
+                  <h3 data-edit="partner">{{ .Params.partner }}</h3>
+                  <a data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  <p>{{ partial "ui-icon.html" "calendar" }} {{ partial "project/period.html" . }}</p>
+                </div>
               </li>
             {{- end }}
           </ul>
