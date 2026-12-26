@@ -6,12 +6,24 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function readCatalog() {
   const file = new URL(/\/live\/(index\.html)?$/.test(location.pathname) ? "../content.json" : "content.json", location.href);
-  file.searchParams.set("fresh", Date.now());
-  const response = await fetch(file, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(18000) });
-  if (!response.ok) throw new Error("暂时无法读取最新的官网版本。");
-  const data = await response.json();
-  if (data.version !== 1 || !data.records?.length) throw new Error("官网数据不完整，请稍后再试。");
-  return data;
+  // Only retry the public read. Never replay a GitHub dispatch after a network error.
+  for (const delay of [0, 450, 1300]) {
+    if (delay) await sleep(delay);
+    file.searchParams.set("fresh", Date.now());
+    let response;
+    try {
+      response = await fetch(file, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000) });
+    } catch (error) {
+      if (error instanceof TypeError || error.name === "TimeoutError") continue;
+      throw error;
+    }
+    if ([408, 500, 502, 503, 504].includes(response.status)) continue;
+    if (!response.ok) break;
+    const data = await response.json();
+    if (data.version !== 1 || !data.records?.length) throw new Error("官网数据不完整，请稍后再试。");
+    return data;
+  }
+  throw new Error("暂时无法读取最新的官网版本。");
 }
 
 async function api(token, path, body) {

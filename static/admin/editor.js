@@ -1,5 +1,5 @@
 import { publisher } from "./live/account.js";
-import { runsURL } from "./live/publish.js";
+import { readCatalog, runsURL } from "./live/publish.js";
 import { blank, decodeProposal, groups, label, languages, prepare, required, shareURL } from "./proposal.js";
 
 const $ = (query) => document.querySelector(query);
@@ -479,10 +479,7 @@ function connectPublishing() {
 }
 
 async function start() {
-  const response = await fetch("content.json", { cache: "no-store" });
-  if (!response.ok) throw new Error();
-  catalog = await response.json();
-  if (catalog.version !== 1 || !catalog.records.length) throw new Error();
+  catalog = await readCatalog();
   config = catalog.config;
   for (const key of configOrder) picker.add(new Option(config.sections[key].label, key));
   connect();
@@ -513,5 +510,9 @@ function loadAddress() {
 
 start().catch(() => {
   $("#loading").hidden = true;
-  notice("暂时无法读取官网内容。请刷新重试，受邀编辑也可使用下方的 Pages CMS。", true);
+  notice("暂时无法读取官网内容。", true);
+  const retry = node("button", "重新加载");
+  retry.type = "button";
+  retry.onclick = () => location.reload();
+  $("#notice").append(" ", retry);
 });

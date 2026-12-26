@@ -93,6 +93,40 @@ test("every public page can open its own editable content in either language", (
   assert.match(readFileSync(live, "utf8"), /noindex/);
 });
 
+test("a temporary outage retries only catalog reads and keeps the project subpath", async (t) => {
+  const { readCatalog } = await import("../static/admin/live/publish.js");
+  const urls = [];
+  const fetched = t.mock.method(globalThis, "fetch", async (target, options) => {
+    const url = new URL(target, location.href);
+    assert.equal(url.pathname, "/test/site/admin/content.json");
+    assert.equal(options.method || "GET", "GET");
+    assert.equal(options.headers?.Authorization, undefined);
+    urls.push(url.href);
+    if (urls.length === 1) return new Response(null, { status: 503 });
+    if (urls.length === 2) throw new TypeError("Network disconnected");
+    return Response.json(catalog);
+  });
+  assert.deepEqual(await readCatalog(), catalog);
+  assert.equal(new Set(urls).size, 3);
+  fetched.mock.restore();
+  const denied = t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 403 }));
+  await assert.rejects(readCatalog(), /无法读取/);
+  assert.equal(denied.mock.callCount(), 1);
+});
+
+test("a failed dispatch is never retried automatically", async (t) => {
+  const { publish } = await import("../static/admin/live/publish.js");
+  let posted = 0;
+  t.mock.method(globalThis, "fetch", async (target, options) => {
+    if (new URL(target, location.href).origin === location.origin) return Response.json(catalog);
+    assert.equal(options.method, "POST");
+    posted++;
+    return new Response(null, { status: 503 });
+  });
+  await assert.rejects(publish([proposal.packet], "test-only", () => {}), /GitHub/);
+  assert.equal(posted, 1);
+});
+
 test("one click sends one versioned batch and confirms the actual published fields", async (t) => {
   const { publish, matches } = await import("../static/admin/live/publish.js");
   const home = records.find((row) => row.section === "home");

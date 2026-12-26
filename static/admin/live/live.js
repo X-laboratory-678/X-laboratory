@@ -1,6 +1,6 @@
 import { review } from "./review.js";
 import { publisher } from "./account.js";
-import { runsURL } from "./publish.js";
+import { readCatalog, runsURL } from "./publish.js";
 import { drafts } from "./drafts.js";
 import { mount } from "./inline.js";
 
@@ -8,8 +8,8 @@ const $ = (selector) => document.querySelector(selector);
 const frame = $("#site");
 const message = $("#status");
 const url = new URL(location.href);
-const catalogURL = new URL("../content.json", location.href);
 let catalog, model, view, path, jump;
+let retryTimer, pageHash = "", attempts = 0;
 let pageVersion = Date.now();
 let editing = true;
 let account, busy = false, verified = false;
@@ -22,6 +22,13 @@ function node(name, text, cls) {
 function status(text, isError = false) {
   message.textContent = text;
   message.classList.toggle("error", isError);
+}
+function failed(text, retry) {
+  status(text, true);
+  const button = node("button", "重新加载");
+  button.type = "button";
+  button.onclick = retry;
+  message.append(" ", button);
 }
 function update(selected) {
   if (busy) return;
@@ -45,6 +52,9 @@ function update(selected) {
 }
 function openPage(address, hash = "") {
   if (!model.links.has(address)) return;
+  clearTimeout(retryTimer);
+  attempts = 0;
+  pageHash = hash;
   view?.finish();
   view = null;
   path = address;
@@ -165,7 +175,25 @@ function connect() {
   $("#publish").onclick = send;
   frame.addEventListener("load", () => {
     const doc = frame.contentDocument;
-    if (!doc || !model.links.has(doc.location.pathname)) return status("无法打开这个页面。请切换页面重试。", true);
+    if (!doc || !model.links.has(doc.location.pathname) || !doc.querySelector("main [data-edit]")) {
+      frame.setAttribute("aria-busy", "true");
+      if (attempts >= 2) {
+        failed("暂时无法打开这个页面。", () => {
+          pageVersion = Date.now();
+          openPage(path, pageHash);
+        });
+        return;
+      }
+      status("正在重新载入页面…");
+      const delay = attempts === 0 ? 450 : 1300;
+      attempts++;
+      retryTimer = setTimeout(() => {
+        pageVersion = Date.now();
+        frame.src = path + "?editor=" + pageVersion + pageHash;
+      }, delay);
+      return;
+    }
+    clearTimeout(retryTimer);
     path = doc.location.pathname;
     view = mount(doc, path, model,
       { get editing() { return editing; }, open: openPage, update });
@@ -191,9 +219,7 @@ function connect() {
 }
 async function start() {
   if (window.top !== window.self) return status("请在独立窗口打开页面编辑。", true);
-  const response = await fetch(catalogURL, { cache: "no-store" });
-  if (!response.ok) throw new Error();
-  catalog = await response.json();
+  catalog = await readCatalog();
   model = drafts(catalog);
   connect();
   const incoming = location.href;
@@ -202,4 +228,4 @@ async function start() {
   openPage(model.links.has(page) ? page : home.links.zh);
   if (url.hash.startsWith("#draft=")) showChanges(incoming);
 }
-start().catch(() => status("暂时无法读取官网内容，请刷新页面重试。", true));
+start().catch(() => failed("暂时无法读取官网内容。", () => location.reload()));
