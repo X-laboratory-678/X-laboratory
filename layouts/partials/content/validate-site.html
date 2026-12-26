@@ -8,7 +8,8 @@
 {{- $eventIndex := partialCached "content/id-index.html" (dict "site" $site "section" "events") $site.Language.Locale "events" -}}
 {{- $resourceIndex := partialCached "content/id-index.html" (dict "site" $site "section" "resources") $site.Language.Locale "resources" -}}
 {{- $materialIndex := partialCached "content/id-index.html" (dict "site" $site "section" "materials") $site.Language.Locale "materials" -}}
-{{- $contact := $site.Params.contact -}}
+{{- $contact := partial "contact/settings.html" $site -}}
+{{- partial "content/validate-translation-fields.html" (dict "page" ($site.GetPage "/contact") "fields" (slice "labEmail" "labPhone")) -}}
 
 {{- range slice
   (dict "name" "people_categories" "entries" hugo.Data.people_categories)

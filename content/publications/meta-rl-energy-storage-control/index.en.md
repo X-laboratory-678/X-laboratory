@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Meta Reinforcement Learning Based Adaptive and Interpretable Energy Storage Control Meets Dynamic Scenarios"
 ---
+
+Changing grid conditions call for different storage decisions. The paper investigates how meta-reinforcement learning can adapt a storage controller while keeping its decisions interpretable.

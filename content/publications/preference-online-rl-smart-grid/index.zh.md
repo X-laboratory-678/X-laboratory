@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【中文】A Preference-Based Online Reinforcement Learning With Embedded Communication Failure Solutions in Smart Grid"
 ---
+
+这项研究关注电网在线控制中的两个问题，即如何让强化学习策略体现运行偏好，以及如何在通信失效时调整决策。

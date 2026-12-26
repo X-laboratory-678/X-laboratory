@@ -8,14 +8,6 @@
 {{- end -}}
 {{- range where (where site.RegularPages "Section" "publications") "Draft" false -}}
   {{- if or (in $announced .Params.id) (eq .Params.publicationType "preprint") (ne (.Params.publicationStatus | default "published") "published") }}{{ continue }}{{ end -}}
-  {{- $year := int .Params.year -}}
-  {{- $month := int (.Params.publicationMonth | default 0) -}}
-  {{- $key := printf "%04d" $year -}}
-  {{- if $month }}{{ $key = printf "%04d-%02d" $year $month }}{{ end -}}
-  {{- if and (not .Date.IsZero) (eq .Date.Year $year) (or (not $month) (eq $month (int .Date.Month))) -}}
-    {{- $month = int .Date.Month -}}
-    {{- $key = .Date.Format "2006-01-02" -}}
-  {{- end -}}
-  {{- $items = $items | append (dict "page" . "year" $year "month" $month "key" $key) -}}
+  {{- $items = $items | append (partial "publication/date-info.html" .) -}}
 {{- end -}}
 {{- return sort $items "key" "desc" -}}

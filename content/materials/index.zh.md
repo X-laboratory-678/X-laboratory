@@ -10,3 +10,5 @@ aliases:
   - /resources/
   - /docs/resources/
 ---
+
+选择感兴趣的方向，阅读论文介绍或下载 BibTeX 引文。

@@ -1,6 +1,10 @@
 # Only the listed fields are passed to the public editing form. Identity, file
 # names, workflow paths and draft states are never taken from form fields.
+directories: [people, publications, projects, research, news, events, grants, materials]
 sections:
+  directories:
+    label: 栏目页
+    fields: [title, body]
   people:
     label: 成员资料
     create:
@@ -8,10 +12,10 @@ sections:
       common: [group, email, homepage]
       fields: [title, researchInterests, body]
     fields: [title, role, researchInterests, researchInterestsDescription, body, alumniNext]
-    common: [email, homepage, github, googleScholar]
+    common: [email, homepage, github, googleScholar, portrait]
   home:
     label: 首页
-    fields: [hero.description, notices.recruitment, notices.focus]
+    fields: [hero.heading, hero.description, notices.recruitment, notices.focus]
   publications:
     label: 论文
     create:
@@ -32,17 +36,20 @@ sections:
     fields: [title, summary, body]
   research:
     label: 研究方向
-    fields: [description, body]
+    fields: [displayTitle, description, body]
   join:
     label: 加入我们
-    fields: [description, body]
+    fields: [title, description, students, collaboration, body]
   admissions:
     label: 研究生招生
-    fields: [body]
+    fields: [title, body]
   contact:
     label: 联系我们
-    fields: [body]
+    fields: [title, body]
+    common: [labEmail, labPhone]
 fields:
+  labEmail: {label: 实验室邮箱, kind: email, limit: 254, required: true, tip: 中英文首页、加入我们与联系页同步更新。}
+  labPhone: {label: 联系电话, kind: tel, limit: 30, required: true, tip: 从国际区号开始输入，可用空格分隔。}
   group:
     label: 成员类别
     kind: select
@@ -74,6 +81,7 @@ fields:
   publicationMonth: {label: 发表月份, tip: 只知道年份时请留空。, kind: number, min: 1, max: 12, limit: 2}
   doi: {label: DOI, limit: 240, tip: 可以粘贴完整的 doi.org 链接。}
   title: {label: 标题, limit: 240, required: true}
+  portrait: {label: 成员头像, kind: portrait, limit: 33000}
   role: {label: 身份或职务, limit: 120, required: true}
   researchInterests: {label: 研究方向, kind: lines, rows: 3, limit: 1000, tip: 每行一项，成员列表展示前 3 项。}
   researchInterestsDescription: {label: 研究方向补充说明, kind: text, rows: 3, limit: 2000}
@@ -83,12 +91,15 @@ fields:
   homepage: {label: 个人主页, kind: url, limit: 450}
   googleScholar: {label: Google Scholar, kind: url, limit: 450}
   github: {label: GitHub 主页, kind: url, limit: 450}
+  hero.heading: {label: 首页标题, limit: 95, required: true}
   hero.description: {label: 实验室介绍, kind: text, rows: 5, limit: 1500, required: true}
   notices.recruitment: {label: 蓝色栏 · 加入与合作, kind: text, rows: 3, limit: 500, required: true}
   notices.focus: {label: 红色栏 · 项目聚焦, kind: text, rows: 3, limit: 500, tip: 留空即可隐藏这个栏目。}
+  students: {label: 学生咨询, kind: text, limit: 1400, rows: 4, required: true}
+  collaboration: {label: 科研合作, kind: text, limit: 1400, rows: 4, required: true}
   description: {label: 页面简介, kind: text, rows: 3, limit: 600, required: true}
   summary: {label: 摘要, kind: text, rows: 3, limit: 800, required: true}
-  displayTitle: {label: 页面显示标题, limit: 350, tip: 留空使用论文原题，引用中的原题保持不变。}
+  displayTitle: {label: 页面显示标题, limit: 350, tip: 留空使用原题，内部分类和引用保持不变。}
   partner: {label: 支持或委托单位, limit: 240, required: true}
   paperUrl: {label: 论文链接, kind: url, limit: 500}
   code: {label: 代码仓库链接, kind: url, limit: 500}

@@ -28,3 +28,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Nonstationary Multioutput Forecasting Framework With Adaptive Location-Aware Bayesian Sampling for Data-Scarce Smart Grids"
 ---
+
+Forecasting is particularly difficult when grid data are sparse and patterns change over time. The study uses location-aware Bayesian sampling to make several related forecasts together.

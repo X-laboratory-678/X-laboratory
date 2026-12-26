@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【英文】A Preference-Based Online Reinforcement Learning With Embedded Communication Failure Solutions in Smart Grid"
 ---
+
+This study examines how an online reinforcement learning controller can account for operating preferences and respond when grid communications fail.

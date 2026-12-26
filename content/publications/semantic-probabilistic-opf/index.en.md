@@ -31,3 +31,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Semantic-probabilistic co-optimization framework for distributed non-linear optimal power flow"
 ---
+
+Power flow decisions in one part of a grid affect operations elsewhere. This paper combines semantic and probabilistic information in a distributed approach to nonlinear optimal power flow.

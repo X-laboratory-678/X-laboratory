@@ -28,3 +28,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Electric Water Heaters Management via Reinforcement Learning With Time-Delay in Isolated Microgrids"
 ---
+
+孤岛微电网中的控制指令可能延迟到达电热水器。研究团队将这一时延纳入强化学习模型，研究热水器负荷调度。

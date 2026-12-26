@@ -3,7 +3,10 @@
   {{- $series := where $pages "Params.eventType" "recurring" -}}
   {{- $events := where $pages "Params.eventType" "ne" "recurring" -}}
   {{- $talks := where (where (where site.RegularPages "Section" "news") "Draft" false) "Params.category" "event" -}}
-  <header class="directory-header"><h1>{{ .Title }}</h1></header>
+  <header class="directory-header">
+    <h1 data-edit="title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose directory-copy" data-edit="body">{{ . }}</div>{{ end }}
+  </header>
   {{- with $series }}
     <nav class="section-index" aria-label="{{ i18n "event_series_heading" }}">
       {{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}

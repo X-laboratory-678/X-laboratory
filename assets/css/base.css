@@ -21,6 +21,19 @@ body {
   text-align: left;
 }
 
+.ui-icon {
+  display: inline-block;
+  width: 1.14rem;
+  height: 1.14rem;
+  flex: none;
+  vertical-align: -0.17em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 h1,
 h2,
 h3 {

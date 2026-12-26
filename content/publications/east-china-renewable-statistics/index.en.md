@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Research on Statistical Characteristics of Renewable Energy in East China Power Grid Based on Output Features"
 ---
+
+What patterns emerge from renewable generation records in East China? The authors use power output data to describe the statistical characteristics of renewable generation across the regional grid.

@@ -5,8 +5,8 @@
   <article class="contact-page">
     <header class="contact-page__header section">
       <div class="container stack">
-        <h1>{{ .Title }}</h1>
-        <div class="prose">{{ .Content }}</div>
+        <h1 data-edit="title">{{ .Title }}</h1>
+        <div class="prose" data-edit="body">{{ .Content }}</div>
       </div>
     </header>
 
@@ -16,7 +16,7 @@
           <h2>{{ i18n "contact_details" }}</h2>
           {{- with $pi -}}
             <div class="contact-person stack">
-              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <h3><a data-record="{{ .RelPermalink }}" data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
               <p>{{ i18n "contact_principal_investigator" }}</p>
               <p>{{ site.Params.labName }}<br>{{ site.Params.departmentName }}<br>{{ site.Params.universityName }}</p>
             </div>
@@ -25,17 +25,17 @@
             <dl>
               <div>
                 <dt>{{ i18n "contact_public_email" }}</dt>
-                <dd>{{ partial "contact/action.html" (dict "kind" "email" "value" $config.publicEmail) }}</dd>
+                <dd>{{ partial "contact/action.html" (dict "kind" "email" "field" "labEmail" "record" $contact.page "value" $config.publicEmail) }}</dd>
               </div>
               {{- with $pi.Params.email }}
                 <div>
                   <dt>{{ i18n "contact_institutional_email" }}</dt>
-                  <dd>{{ partial "contact/action.html" (dict "kind" "email" "value" .) }}</dd>
+                  <dd>{{ partial "contact/action.html" (dict "kind" "email" "field" "email" "record" $pi "value" .) }}</dd>
                 </div>
               {{- end }}
               <div>
                 <dt>{{ i18n "contact_phone" }}</dt>
-                <dd>{{ partial "contact/action.html" (dict "kind" "phone" "value" $config.publicPhone.tel "display" $config.publicPhone.display) }}</dd>
+                <dd>{{ partial "contact/action.html" (dict "kind" "phone" "field" "labPhone" "record" $contact.page "value" $config.publicPhone.tel "display" $config.publicPhone.display) }}</dd>
               </div>
             </dl>
           </address>

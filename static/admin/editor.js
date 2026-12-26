@@ -1,7 +1,9 @@
+import { publisher } from "./live/account.js";
+import { runsURL } from "./live/publish.js";
 import { blank, decodeProposal, groups, label, languages, prepare, required, shareURL } from "./proposal.js";
 
 const $ = (query) => document.querySelector(query);
-const configOrder = ["people", "home", "news", "publications", "projects", "research", "join", "admissions", "contact"];
+const configOrder = ["people", "home", "news", "publications", "projects", "research", "join", "admissions", "contact", "directories"];
 const picker = $("#section");
 const recordList = $("#record");
 const fields = $("#fields");
@@ -167,7 +169,7 @@ function renderForm() {
   const common = () => {
     if (!schema.common?.length) return;
     fields.append(node("h3", "中英文共用"));
-    for (const key of schema.common) fields.append(inputField("common", key));
+    for (const key of schema.common) if (key !== "portrait") fields.append(inputField("common", key));
   };
   if (isNew) common();
   if (isNew) fields.append(node("h3", languages[lang] + "内容"));
@@ -177,6 +179,7 @@ function renderForm() {
   if (!isNew) common();
   $("#original").hidden = isNew;
   if (!isNew) $("#original").href = record.links[lang];
+  $("#live-link").href = isNew ? "live/" : "live/?page=" + record.links[lang];
   renderPreview();
 }
 
@@ -202,13 +205,13 @@ function renderPreview() {
     fragment.append(element);
   }
   if (section === "home") {
-    fragment.append(node("p", lang === "zh" ? "欢迎来到 X-Laboratory" : "Welcome to X-Laboratory", "field heading"));
+    line("hero.heading", "heading");
     line("hero.description");
     line("notices.recruitment", "info");
     line("notices.focus", "paper");
   } else {
     const title = record.base === "new" ? "" : record.title[lang];
-    if (section === "publications") {
+    if (["publications", "research"].includes(section)) {
       line("displayTitle", "heading", current.title || title);
       written.add("title");
       line("authors", "sub");
@@ -221,12 +224,14 @@ function renderPreview() {
     line("partner", "sub");
     line("date", "sub");
     line("description");
+    line("students");
+    line("collaboration");
     line("summary");
     line("body");
     line("researchInterests", "info");
     line("researchInterestsDescription");
     for (const key of Object.keys(current)) {
-      if (!written.has(key)) line(key, config.fields[key].kind === "url" ? "link" : "sub");
+      if (key !== "portrait" && !written.has(key)) line(key, config.fields[key].kind === "url" ? "link" : "sub");
     }
   }
   viewer.lang = lang === "zh" ? "zh-CN" : "en";
@@ -287,6 +292,7 @@ function openReview() {
     return;
   }
   if (!Object.keys(packet.changes).length) return notice("内容没有变化，请先填写修改。");
+  $("#run").hidden = true;
   currentPacket = JSON.stringify(packet);
   $("#packet").value = currentPacket;
   $("#share-url").value = shareURL(currentPacket);
@@ -332,6 +338,7 @@ async function copy(text, feedback, fallback) {
 function importDraft(text) {
   const result = decodeProposal(text, catalog);
   const { record: row, values: input } = result;
+  if (input.common.portrait !== row.values.common.portrait) throw new Error("请在点选编辑页导入含头像的改稿。");
   const proposal = prepare(row, input, config, catalog.records);
   if (proposal.errors.length || !Object.keys(proposal.packet.changes).length) {
     throw new Error(proposal.errors[0]?.error || "这份改稿没有修改内容。");
@@ -344,6 +351,7 @@ function importDraft(text) {
 }
 
 function connect() {
+  connectPublishing();
   picker.addEventListener("change", () => { $("#find").value = ""; updatePicker(); });
   $("#find").addEventListener("input", () => updatePicker());
   recordList.addEventListener("change", () => {
@@ -411,6 +419,63 @@ function connect() {
       $("#import-error").textContent = error.message;
     }
   });
+}
+
+function connectPublishing() {
+  const button = $("#publish");
+  const status = $("#review-status");
+  const run = $("#run");
+  const report = (message, error = false) => {
+    status.classList.toggle("error", error);
+    status.textContent = message;
+    status.scrollIntoView({ block: "nearest" });
+  };
+  const account = publisher(report);
+  review.addEventListener("cancel", (event) => {
+    if (button.disabled) event.preventDefault();
+  });
+  button.onclick = async () => {
+    if (!account.connected) return account.open();
+    if (button.disabled || !review.open || !currentPacket) return;
+    const packet = JSON.parse(currentPacket);
+    const key = storageKey();
+    const local = !imported;
+    const controls = [...review.querySelectorAll("button:enabled")];
+    for (const item of controls) item.disabled = true;
+    button.textContent = "发布中…";
+    run.hidden = true;
+    try {
+      const latest = await account.send([packet], (message, link) => {
+        report(message);
+        if (link) {
+          run.href = link;
+          run.hidden = false;
+        }
+      });
+      const updated = latest.records.find((row) => row.section === packet.section && row.slug === packet.slug);
+      if (local) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(key));
+          if (saved?.slug === packet.slug && JSON.stringify(saved.changes) === JSON.stringify(packet.changes)) {
+            localStorage.removeItem(key);
+          }
+        } catch { /* Browser storage can be unavailable. */ }
+      }
+      catalog = latest;
+      config = latest.config;
+      review.close();
+      switchMode("edit", updated);
+      notice("已发布并核对官网内容。");
+    } catch (error) {
+      if (run.hidden) run.href = runsURL;
+      run.hidden = false;
+      report(error instanceof TypeError || error.name === "TimeoutError" ?
+        "连接中断，改稿已保留。请先查看发布记录再决定是否重试。" : error.message, true);
+    } finally {
+      button.textContent = "一键发布";
+      for (const item of controls) item.disabled = false;
+    }
+  };
 }
 
 async function start() {

@@ -9,6 +9,11 @@
     {{- $sourcePath := printf "static/uploads/%s" $filename -}}
     {{- if not (fileExists $sourcePath) -}}
       {{- errorf "content validation: %s field %s references missing uploaded image %q" $page.File.Path $field . -}}
+    {{- else if findRE `^portrait-.+-[a-f0-9]{24}\.jpg$` $filename -}}
+      {{- $config := images.Config $sourcePath -}}
+      {{- if or (ne $config.Width 400) (ne $config.Height 500) -}}
+        {{- errorf "content validation: invalid dimensions for %s" $sourcePath -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- if not (index $page.Params $altField) -}}

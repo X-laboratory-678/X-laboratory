@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Multiscale Feature Fusion Transformer With Hybrid Attention for Insulator Defect Detection"
 ---
+
+巡检图像中的绝缘子缺陷大小不一。研究团队在 Transformer 中引入混合注意力机制，融合不同尺度的图像特征来识别缺陷。

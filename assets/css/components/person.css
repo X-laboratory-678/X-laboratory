@@ -68,13 +68,35 @@
   display: grid;
   place-items: center;
   color: var(--color-accent-strong);
-  background: linear-gradient(140deg, #eaf3fb, #f5f9fc);
-  border-bottom: 0.2rem solid #b8d5ec;
+  background: linear-gradient(145deg, #e3f3f6, #e9f1fc);
+}
+
+.person-portrait__fallback svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  opacity: 0.22;
+}
+
+.person-portrait__fallback circle {
+  fill: #effbff;
+}
+
+.member-card--faculty .person-portrait__fallback {
+  background: linear-gradient(125deg, #0e407e, #175f95 60%, #147578);
+  color: white;
+}
+
+.member-card--faculty .person-portrait__fallback svg {
+  opacity: 0.42;
 }
 
 .person-portrait__fallback span {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 5vw, 2.65rem);
+  grid-area: 1 / 1;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  letter-spacing: -0.05em;
   font-weight: 400;
 }
 

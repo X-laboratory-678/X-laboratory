@@ -5,9 +5,9 @@ Official website source for **X-Laboratory** at Shanghai University of Electric 
 - Live site: <https://x-laboratory-678.github.io/X-laboratory/>
 - Repository: <https://github.com/X-laboratory-678/X-laboratory>
 - Production branch: `main`
-- [在线改稿](https://x-laboratory-678.github.io/X-laboratory/admin/) · [中文操作指南](docs/editing.zh.md) · [Pages CMS](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main)
+- [点选编辑与发布](https://x-laboratory-678.github.io/X-laboratory/admin/live/) · [新增与表单](https://x-laboratory-678.github.io/X-laboratory/admin/) · [中文操作指南](docs/editing.zh.md) · [Pages CMS](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main)
 
-Hugo builds the English and Simplified Chinese sites from Git. Anyone can prepare changes in a browser. An authorized maintainer reviews the changes and publishes through Pages CMS. GitHub Actions validates the result before deployment to GitHub Pages.
+Hugo builds the English and Simplified Chinese sites from Git. Anyone can prepare changes in a browser. Maintainers can publish directly from the page or form after signing in with GitHub. Pages CMS also supports invited editors. GitHub Actions validates the result before deployment to GitHub Pages.
 
 ## Technology
 
@@ -35,7 +35,8 @@ Public content uses documentation-style route groups:
 /docs/home/opportunities/    Graduate Admissions
 /docs/events/                Talks & Events
 /materials/                  Reading Lists
-/admin/                      Chinese editor and handoff
+/admin/live/                 Point-and-click editing, review, handoff and publishing
+/admin/                      Bilingual forms for editing and adding records
 ```
 
 Chinese routes use the same stable ASCII paths below `/zh/`. Legacy top-level routes remain redirect aliases.
@@ -56,13 +57,13 @@ data/                  Controlled IDs, labels, categories, and ordering
 i18n/                  Shared interface translations
 ```
 
-The public form supports nine sections plus creation of people, news and publications. The hosted Pages CMS editor manages ten collections with nine draft actions and a native member form. Rename and delete remain disabled. Only People portraits accept uploads in `static/uploads/`.
+The inline editor covers the bilingual site and shared directory entries. The form can also create people, news and publications. The hosted Pages CMS editor manages ten collections with nine draft actions and a native member form. Rename and delete remain disabled. Only People portraits accept uploads in `static/uploads/`.
 
-At [the editing desk](https://x-laboratory-678.github.io/X-laboratory/admin/) a contributor can prepare a proposal, preview the text and share a link or JSON file. Maintainers use **发布改稿** in Pages CMS to validate the revision, apply the changes to the English and Chinese pair and deploy. Ordinary Pages CMS saves to `main` commit directly before the deployment checks run. See [editing and publishing](docs/cms-setup.md).
+At [the editing desk](https://x-laboratory-678.github.io/X-laboratory/admin/) a contributor can prepare a proposal, preview the text and share a link or JSON file. Maintainers can use **一键发布** in either editor or the Pages CMS **发布改稿** action for a form submission. Both routes validate the revision, check the bilingual site and deploy. Ordinary Pages CMS saves to `main` commit directly before the deployment checks run. See [editing and publishing](docs/cms-setup.md).
 
 Research Support lists project partners, Admissions links to the university and Talks includes events from News. Reading Lists groups publications by research area. Old links to inactive sections resolve to relevant published pages in the same language.
 
-Permanent IDs connect page bundles. The site builds recent news, related work, search results and the public editing catalog from these sources. The public email, phone and address are configured in `config/_default/params.yaml`. The PI profile contains the institutional email.
+Permanent IDs connect page bundles. The site builds recent news, related work, search results and the public editing catalog from these sources. Public email and phone come from the paired Contact pages. The postal address and map location live in `config/_default/params.yaml`. The PI profile contains the institutional email.
 
 Draft Example bundles remain development fixtures for validation and are excluded from production. Factual provenance is recorded in `docs/content-sources.md`.
 

@@ -46,6 +46,8 @@
   font-family: var(--font-serif);
   font-size: 0.7rem;
   line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .book-icon {
@@ -119,7 +121,7 @@
 }
 
 .book-languages {
-  margin-block: 2rem 1.65rem;
+  margin-block: 2.2rem 1.85rem;
 }
 
 .book-languages > li > label {

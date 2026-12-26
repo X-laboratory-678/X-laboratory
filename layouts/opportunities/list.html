@@ -10,7 +10,7 @@
   {{- end -}}
   <header class="directory-header section">
     <div class="container stack">
-      <h1>{{ .Title }}</h1>
+      <h1 data-edit="title">{{ .Title }}</h1>
     </div>
   </header>
   <div class="record-directory section">
@@ -24,7 +24,7 @@
       {{- if $visiting }}<section aria-labelledby="visiting-opportunities-heading"><div class="record-directory__heading"><h2 id="visiting-opportunities-heading">{{ i18n "visiting_opportunities" }}</h2><span>{{ len $visiting }}</span></div><div class="record-list">{{ range $visiting }}{{ partial "opportunity/item.html" . }}{{ end }}</div></section>{{ end }}
       <section aria-labelledby="opportunity-guidance-heading">
         <h2 id="opportunity-guidance-heading">{{ i18n "funding_and_applications" }}</h2>
-        {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+        {{ with .Content }}<div class="prose" data-edit="body">{{ . }}</div>{{ end }}
         <div class="cluster">
           <a class="button button--secondary" href="{{ site.Params.admissions.officialUrl }}" rel="external">{{ i18n "join_admissions_link" }}</a>
           {{- with site.GetPage "/join" }}<a class="text-link" href="{{ .RelPermalink }}">{{ i18n "nav_join" }}</a>{{ end }}

@@ -9,10 +9,10 @@
           <span aria-hidden="true"> · </span>
           <span>{{ partial "news/category-label.html" .Params.category }}</span>
         </p>
-        <h1>{{ .Title }}</h1>
-        {{- with .Params.summary }}<p class="news-profile__summary">{{ . }}</p>{{ end }}
+        <h1 data-edit="title">{{ .Title }}</h1>
+        {{- with .Params.summary }}<p class="news-profile__summary" data-edit="summary">{{ . }}</p>{{ end }}
       </header>
-      <div class="prose news-profile__body">{{ .Content }}</div>
+      <div class="prose news-profile__body" data-edit="body">{{ .Content }}</div>
       {{- with .Params.relatedPublication -}}
         {{- with partial "content/resolve-by-id.html" (dict "site" site "section" "publications" "id" .) -}}
           <section class="news-profile__section" aria-labelledby="news-publication-heading">

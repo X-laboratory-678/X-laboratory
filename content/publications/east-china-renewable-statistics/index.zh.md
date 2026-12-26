@@ -28,3 +28,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Research on Statistical Characteristics of Renewable Energy in East China Power Grid Based on Output Features"
 ---
+
+华东电网的新能源出力呈现哪些统计规律？研究团队从发电功率数据中提取出力特征，分析区域电网内新能源发电的统计特性。

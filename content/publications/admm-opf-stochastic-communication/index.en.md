@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【英文】ADMM-Based Distributed OPF Problem Meets Stochastic Communication Delay"
 ---
+
+Messages between grid regions do not always arrive on time. This study investigates how random communication delays affect a distributed method for computing optimal power flows.

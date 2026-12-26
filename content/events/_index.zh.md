@@ -8,3 +8,5 @@ aliases:
   - /docs/events/x-laboratory-seminar-series/
   - /events/
 ---
+
+实验室成员在学术会议与行业论坛上的报告。

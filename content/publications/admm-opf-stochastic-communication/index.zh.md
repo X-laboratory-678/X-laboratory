@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【中文】ADMM-Based Distributed OPF Problem Meets Stochastic Communication Delay"
 ---
+
+各区域交换的电网信息有时会延迟到达。这项研究分析随机通信时延对分布式最优潮流计算的影响。

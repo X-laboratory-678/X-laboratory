@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Preference based multi-objective reinforcement learning for multi-microgrid system optimization problem in smart grid"
 ---
+
+协调多个微电网时，运行人员对不同目标的重视程度可能各不相同。这项研究将偏好引入多目标强化学习，用于微电网群的运行优化。

@@ -10,3 +10,5 @@ aliases:
   - /resources/
   - /docs/resources/
 ---
+
+Choose a topic to browse papers and download citations for your reading list.

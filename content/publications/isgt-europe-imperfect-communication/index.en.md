@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【英文】The Coordinated Voltage Control Meets Imperfect Communication System"
 ---
+
+Coordinated voltage control relies on information exchanged across the grid. The authors examine how communication problems affect that coordination.

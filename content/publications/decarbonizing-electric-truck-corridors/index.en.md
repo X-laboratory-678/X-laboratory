@@ -31,3 +31,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Decarbonizing Long-haul Heavy-duty Electric Trucks with Co-optimized Corridor Charging Hubs"
 ---
+
+This preprint explores how to plan charging hubs along freight corridors together to reduce emissions from long-distance heavy trucking.

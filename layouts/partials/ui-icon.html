@@ -1,0 +1,24 @@
+{{- /* Small outline symbols inherit the surrounding link or heading colour. */ -}}
+<svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {{- if eq . "calendar" -}}
+    <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1m3 0h1"/>
+  {{- else if eq . "book" -}}
+    <path d="M5 19V5c0-1.2.9-2 2-2h12v18H7a2 2 0 0 1 0-4h12M9 7h6m-6 4h4"/>
+  {{- else if eq . "file" -}}
+    <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/>
+  {{- else if eq . "overview" -}}
+    <path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/>
+  {{- else if eq . "link" -}}
+    <path d="m10 14 4-4m-2.5-2.5 3-3a3.54 3.54 0 0 1 5 5l-3 3m-4 4-3 3a3.54 3.54 0 0 1-5-5l3-3"/>
+  {{- else if eq . "quote" -}}
+    <path fill="currentColor" stroke="none" d="M3 5h8v7q0 6-7 8v-3q3.5-1.2 3.5-4H3zm11 0h8v7q0 6-7 8v-3q3.5-1.2 3.5-4H14z"/>
+  {{- else if eq . "mail" -}}
+    <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6.5 9 6.2 9-6.2"/>
+  {{- else if eq . "globe" -}}
+    <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/>
+  {{- else if eq . "cap" -}}
+    <path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v8"/>
+  {{- else -}}
+    {{- errorf "Unknown interface icon %q" . -}}
+  {{- end -}}
+</svg>

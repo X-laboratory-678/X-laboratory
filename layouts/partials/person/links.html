@@ -6,11 +6,23 @@
 {{- end -}}
 {{- if $hasLinks }}
   <ul class="person-links" aria-label="{{ i18n "person_links" }}">
-    {{- with $page.Params.email }}<li><a href="mailto:{{ . }}">{{ i18n "person_email" }}{{ if eq site.Language.Lang "zh" }}：{{ else }}: {{ end }}{{ . }}</a></li>{{ end }}
-    {{- with $page.Params.homepage }}<li><a href="{{ . }}" rel="me external">{{ i18n "person_website" }}</a></li>{{ end }}
-    {{- with $page.Params.googleScholar }}<li><a href="{{ . }}" rel="me external">{{ i18n "person_google_scholar" }}</a></li>{{ end }}
+    {{- with $page.Params.email }}
+      <li>
+        {{- if $compact -}}
+          <a data-edit="email" href="mailto:{{ . }}" title="{{ . }}" aria-label="{{ i18n "person_email" }} · {{ . }}">{{ partial "ui-icon.html" "mail" }}</a>
+        {{- else -}}
+          <a href="mailto:{{ . }}">{{ partial "ui-icon.html" "mail" }} <span data-edit="email">{{ . }}</span></a>
+        {{- end -}}
+      </li>
+    {{- end }}
+    {{- with $page.Params.homepage }}
+      <li><a data-edit="homepage" href="{{ . }}" rel="me external" title="{{ i18n "person_website" }}" aria-label="{{ i18n "person_website" }}">{{ partial "ui-icon.html" "globe" }}{{ if not $compact }} {{ i18n "person_website" }}{{ end }}</a></li>
+    {{- end }}
+    {{- with $page.Params.googleScholar }}
+      <li><a data-edit="googleScholar" href="{{ . }}" rel="me external" title="{{ i18n "person_google_scholar" }}" aria-label="{{ i18n "person_google_scholar" }}">{{ partial "ui-icon.html" "cap" }}{{ if not $compact }} {{ i18n "person_google_scholar" }}{{ end }}</a></li>
+    {{- end }}
     {{- if not $compact }}
-      {{- with $page.Params.github }}<li><a href="{{ . }}" rel="me external">{{ i18n "person_github" }}</a></li>{{ end }}
+      {{- with $page.Params.github }}<li><a data-edit="github" href="{{ . }}" rel="me external">{{ i18n "person_github" }}</a></li>{{ end }}
       {{- with $page.Params.orcid }}<li><a href="{{ . }}" rel="me external">{{ i18n "person_orcid" }}</a></li>{{ end }}
     {{- end }}
   </ul>

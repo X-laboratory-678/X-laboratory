@@ -3,10 +3,10 @@
   {{- if hugo.IsProduction }}{{ $pages = where $pages "Draft" false }}{{ end -}}
   {{- $active := where $pages "Params.status" "active" -}}
   {{- $completed := where $pages "Params.status" "in" (slice "completed" "archived") -}}
-  <header class="research-directory-header section">
+  <header class="research-directory-header support-intro">
     <div class="container stack">
-      <h1>{{ .Title }}</h1>
-      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      <h1 data-edit="title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="prose publication-guide" data-edit="body">{{ . }}</div>{{ end }}
     </div>
   </header>
   <div class="research-record-directory grants-board section">
@@ -18,8 +18,9 @@
           <ul class="partner-list">
             {{- range sort . "Params.startYear" "desc" }}
               <li>
-                <h3>{{ .Params.partner }}</h3>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ partial "project/period.html" . }}
+                <h3 data-record="{{ .RelPermalink }}" data-edit="partner">{{ .Params.partner }}</h3>
+                <a data-record="{{ .RelPermalink }}" data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <p>{{ partial "ui-icon.html" "calendar" }} {{ partial "project/period.html" . }}</p>
               </li>
             {{- end }}
           </ul>

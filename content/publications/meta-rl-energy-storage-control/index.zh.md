@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Meta Reinforcement Learning Based Adaptive and Interpretable Energy Storage Control Meets Dynamic Scenarios"
 ---
+
+电网运行条件变化时，储能设备该如何调整充放电策略？团队研究如何借助元强化学习适应不同场景，并解释控制器的决策。

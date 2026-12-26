@@ -1,6 +1,6 @@
 {{- $id := .id -}}
 {{- with partial "research/area-page.html" (dict "site" .site "id" $id) -}}
-  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  <a data-record="{{ .RelPermalink }}" data-edit="displayTitle" href="{{ .RelPermalink }}">{{ .Params.displayTitle | default .Title }}</a>
 {{- else -}}
   {{- partial "publication/research-area-label.html" $id -}}
 {{- end -}}

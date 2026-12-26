@@ -19,7 +19,7 @@
   "description" site.Params.description
   "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" site.Params.universityName)
 -}}
-{{- $contact := site.Params.contact -}}
+{{- $contact := partial "contact/settings.html" site -}}
 {{- $postalAddress := dict
   "@type" "PostalAddress"
   "streetAddress" $contact.address.streetAddress

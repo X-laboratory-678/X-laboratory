@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【英文】ADMM-based OPF Problem Against Cyber Attacks in Smart Grid"
 ---
+
+The authors study the resilience of distributed optimal power flow calculations when a smart grid faces disruptions from cyberattacks.

@@ -1,6 +1,13 @@
 <footer class="book-footer">
   <div class="book-footer__inner">
     <p>{{ site.Params.labName }} · {{ site.Params.departmentName }} · {{ site.Params.universityName }}</p>
-    <p>&copy; {{ now.Year }} {{ site.Params.labName }}</p>
+    <p class="book-footer__end">&copy; {{ now.Year }} {{ site.Params.labName }}
+      {{- if ne .Kind "404" }}
+        <a class="page-edit" href="{{ "admin/live/" | relURL }}?page={{ .RelPermalink }}" rel="nofollow" title="{{ i18n "edit_this_page" }}">
+          <svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4m-16 12 5-1L21 7a2.8 2.8 0 0 0-4-4L4 16z"/></svg>
+          {{ i18n "edit_this_page" }}
+        </a>
+      {{- end }}
+    </p>
   </div>
 </footer>

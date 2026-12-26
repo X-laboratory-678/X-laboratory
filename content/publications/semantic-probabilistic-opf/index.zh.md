@@ -31,3 +31,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Semantic-probabilistic co-optimization framework for distributed non-linear optimal power flow"
 ---
+
+一个区域的潮流决策也会影响相邻区域。团队将语义信息与概率信息结合，研究多个区域如何协同求解非线性最优潮流问题。

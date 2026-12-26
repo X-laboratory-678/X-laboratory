@@ -15,9 +15,10 @@
 
   <div class="people-directory people-board members-board">
     <header class="people-directory__intro container stack">
-      <h1>{{ .Title }}</h1>
+      <h1 data-edit="title">{{ .Title }}</h1>
       {{- if where $people "Params.category" "alumni" }}<a href="#people-group-alumni">{{ i18n "nav_alumni" }} ↓</a>{{ end -}}
     </header>
+    {{ with .Content }}<div class="prose directory-copy" data-edit="body">{{ . }}</div>{{ end }}
 
     {{- range $groups -}}
       {{- $group := . -}}

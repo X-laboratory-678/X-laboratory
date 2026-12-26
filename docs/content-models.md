@@ -173,14 +173,13 @@ The Markdown body stores the complete news article. Production News is event dat
 
 ## Site Contact Configuration
 
-Public laboratory contact data has one authoritative configuration under `params.contact` in `config/_default/params.yaml`. Templates must resolve the principal investigator by stable People ID and must not duplicate email, phone, or address values in Home, Contact, Join Us, Footer, or Markdown bodies.
+Both Contact bundles store the same `labEmail` and `labPhone` front matter. All templates use `contact/settings.html` to combine them with the stable PI ID, location and address from `params.contact` in `config/_default/params.yaml`. The build checks that the shared fields match across languages.
 
 | Field | Required | Description |
 |---|---:|---|
 | `principalInvestigatorId` | Yes | Stable People ID used to resolve the PI name, profile URL, and institutional email. |
-| `publicEmail` | Yes | User-approved public inquiry email used by Contact and Join Us. |
-| `publicPhone.display` | Yes | Internationally readable public phone display value. |
-| `publicPhone.tel` | Yes | Compact international `tel:` URI value beginning with `+`. |
+| `labEmail` | Yes | Shared inquiry email in both Contact pages. |
+| `labPhone` | Yes | International number in both Contact pages. The template removes spaces for telephone links. |
 | `address.en` | Yes | Confirmed English laboratory address. |
 | `address.zh` | Yes | Confirmed Chinese laboratory address. |
 | `address.streetAddress` | Yes | Confirmed street-address component for structured data. |
@@ -190,15 +189,19 @@ Public laboratory contact data has one authoritative configuration under `params
 | `location.campusName.en` / `.zh` | Yes | Confirmed localized campus name. |
 | `location.latitude` / `.longitude` | Yes | Verified map-marker coordinates stored as decimal strings. |
 
-The PI's `People.email` remains the institutional address. `contact.publicEmail` is the general public contact address and does not overwrite Person metadata. The English and Chinese Contact pages live in `content/contact/` and use a focused layout. `contact.location` stores the bilingual campus name and marker coordinates. The shared map partial renders a localized SVG from `assets/maps/yangpu.svg`. The marker follows the configured location, and the navigation links use the Chinese campus name and street address.
+The PI's `People.email` remains the institutional address. `labEmail` is the general public contact address and does not overwrite Person metadata. The English and Chinese Contact pages live in `content/contact/` and use a focused layout. `contact.location` stores the bilingual campus name and marker coordinates. The shared map partial renders a localized SVG from `assets/maps/yangpu.svg`. The marker follows the configured location, and the navigation links use the Chinese campus name and street address.
 
 Organization JSON-LD may use the public email, telephone, `ContactPoint`, and `PostalAddress`. Person JSON-LD continues to use the institutional People email.
 
 ## Join Us Content Page
 
-Join Us is a multilingual Markdown content page with a focused custom layout. Core guidance remains in `content/join/index.en.md` and `index.zh.md`. The layout resolves the principal investigator through `params.contact.principalInvestigatorId`, uses `params.contact.publicEmail` as the primary inquiry address, preserves the People entity's institutional email as a secondary link, reads Research pages dynamically, and uses one configured official admissions URL.
+Join Us is a multilingual Markdown content page with a focused custom layout. Core guidance remains in `content/join/index.en.md` and `index.zh.md`. The layout resolves the principal investigator through `params.contact.principalInvestigatorId`, uses the shared Contact field `labEmail` as the primary inquiry address, preserves the People entity's institutional email as a secondary link, reads Research pages dynamically, and uses one configured official admissions URL.
 
 Join Us is informational rather than a vacancy or application model. Openings, quotas, funding, eligibility, response times, or application requirements must not be inferred. Changes to admissions links, availability language, or contact instructions require an authoritative source or explicit laboratory confirmation.
+
+## Editable summaries and labels
+
+Join Us stores `students` and `collaboration` in each localized entry. The body holds email tips. Research pages can use `displayTitle` for a public name while the original classification and stable IDs continue to identify related work. Publication bodies are short research overviews. A single paragraph of up to 420 characters can also appear in the news feed. Longer entries use the paper title in the feed. The optional `earlyAccess` flag identifies an online-first date.
 
 ## Directory and Page Bundle Convention
 

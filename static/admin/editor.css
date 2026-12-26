@@ -95,6 +95,10 @@ dialog p, dialog label, dialog textarea, dialog .row { margin-block: 0.75rem; }
 #diff p { white-space: pre-wrap; padding: 0.6rem; }
 #diff .before { color: #784533; background: #fff2ef; }
 #diff .after { color: #145840; background: #ebfaf3; }
+#auth { width: min(560px, 94vw); }
+#auth .row { justify-content: space-between; }
+#auth input { width: 100%; }
+#auth-message { color: #973518; }
 .error, #notice.error { color: #973518; }
 #notice.error { border-left-color: currentColor; background: #fff2ed; }
 input, select, textarea { scroll-margin-block: 7rem; }

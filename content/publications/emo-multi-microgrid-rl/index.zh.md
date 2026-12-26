@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Multi-objective Reinforcement Learning Based Multi-microgrid System Optimisation Problem"
 ---
+
+多个微电网协同运行时，如何权衡不同优化目标？这项研究采用多目标强化学习，探索微电网群的协同运行策略。

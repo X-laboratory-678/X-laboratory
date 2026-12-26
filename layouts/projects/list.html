@@ -1,9 +1,9 @@
 {{ define "main" }}
   {{- $projects := where .Pages "Draft" false -}}
-  <header class="research-directory-header section">
+  <header class="research-directory-header projects-intro">
     <div class="container stack">
-      <h1>{{ .Title }}</h1>
-      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      <h1 data-edit="title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="prose" data-edit="body">{{ . }}</div>{{ end }}
     </div>
   </header>
   <ol class="project-directory" aria-label="{{ i18n "project_directory" }}">

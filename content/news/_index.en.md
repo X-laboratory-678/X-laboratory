@@ -1,9 +1,9 @@
 ---
-title: News
+title: News Archive
 description: Publications, presentations, and academic updates from X-Laboratory.
 translationKey: section-news
 aliases:
   - /news/
 ---
 
-Follow recent publications, presentations, and other laboratory activity.
+Browse publications and talks by year. Select a journal or conference to read about the paper and download its citation.

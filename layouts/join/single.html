@@ -1,81 +1,68 @@
 {{ define "main" }}
   {{- $contact := partial "contact/context.html" . -}}
   {{- $pi := $contact.pi -}}
-  {{- $researchRoot := site.GetPage "/research" -}}
-  {{- $publicationsRoot := site.GetPage "/publications" -}}
-  {{- $projectsRoot := site.GetPage "/projects" -}}
+  {{- $topics := slice "join_students" "join_collaboration" "join_research_fit" -}}
   <article class="join-page">
-    <header class="join-page__header section">
-      <div class="container stack">
-        <h1>{{ .Title }}</h1>
-        <p>{{ .Description }}</p>
+    <h1 data-edit="title">{{ .Title }}</h1>
+    <p data-edit="description">{{ .Description }}</p>
+    <div class="join-line">
+      {{ partial "ui-icon.html" "mail" }}
+      {{ partial "contact/action.html" (dict "kind" "email" "field" "labEmail" "record" $contact.page "value" $contact.config.publicEmail) }}
+    </div>
+    <section class="join-topics" aria-label="{{ .Title }}">
+      <div class="cola-news__tabs" role="tablist" aria-label="{{ .Title }}" hidden>
+        {{- range $i, $label := $topics -}}
+          <button type="button" class="cola-news__tab" id="join-tab-{{ $i }}" role="tab" aria-selected="false" aria-controls="join-panel" data-join-tab="{{ $label }}">{{ i18n $label }}</button>
+        {{- end }}
       </div>
-    </header>
-
-    <section class="section" aria-labelledby="join-research-heading">
-      <div class="container">
-        <header class="section__header">
-          <h2 id="join-research-heading">{{ i18n "join_research_fit" }}</h2>
-        </header>
-        <div class="grid join-research-grid">
-          {{- range $researchRoot.Pages.ByWeight -}}
-            <article class="join-research-card stack">
-              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-              <p>{{ .Description }}</p>
-            </article>
-          {{- end -}}
+      <div class="cola-news__panel" id="join-panel">
+        <section data-join-item="join_students">
+          <h2>{{ i18n "join_students" }}</h2>
+          <p data-edit="students">{{ .Params.students }}</p>
+          <ul>
+            {{- with site.GetPage "/opportunities" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ i18n "join_admissions_notice" }}</li>{{ end }}
+            <li><a href="{{ site.Params.admissions.officialUrl }}" rel="external">{{ i18n "join_admissions_link" }} ↗</a></li>
+          </ul>
+        </section>
+        <section data-join-item="join_collaboration">
+          <h2>{{ i18n "join_collaboration" }}</h2>
+          <p data-edit="collaboration">{{ .Params.collaboration }}</p>
+          <ul>
+            {{- with site.GetPage "/projects" }}<li><a href="{{ .RelPermalink }}">{{ i18n "join_view_projects" }}</a></li>{{ end }}
+            {{- with site.GetPage "/publications" }}<li><a href="{{ .RelPermalink }}">{{ i18n "join_view_publications" }}</a></li>{{ end }}
+          </ul>
+        </section>
+        <section data-join-item="join_research_fit">
+          <h2>{{ i18n "join_research_fit" }}</h2>
+          <ul>
+            {{- range where (site.GetPage "/research").Pages.ByWeight "Draft" false }}
+              <li data-record="{{ .RelPermalink }}">
+                <a data-edit="displayTitle" href="{{ .RelPermalink }}">{{ .Params.displayTitle | default .Title }}</a> ·
+                <span data-edit="description">{{ .Description }}</span>
+              </li>
+            {{- end }}
+          </ul>
+        </section>
+      </div>
+    </section>
+    <details class="join-tips">
+      <summary>{{ i18n "join_email_tip" }}</summary>
+      <div class="prose" data-edit="body">{{ .Content }}</div>
+    </details>
+    {{- with $pi -}}
+      <aside class="join-pi" aria-label="{{ i18n "join_pi_contact" }}">
+        <div class="join-line">
+          <a data-record="{{ .RelPermalink }}" data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span>{{ i18n "contact_principal_investigator" }}</span>
         </div>
-      </div>
-    </section>
-
-    <section class="section section--tinted">
-      <div class="container join-page__content prose">{{ .Content }}</div>
-    </section>
-
-    <section class="section" aria-labelledby="join-explore-heading">
-      <div class="container">
-        <h2 id="join-explore-heading">{{ i18n "join_explore_work" }}</h2>
-        <div class="cluster join-actions">
-          {{- with $publicationsRoot }}<a class="button button--secondary" href="{{ .RelPermalink }}">{{ i18n "join_view_publications" }}</a>{{ end -}}
-          {{- with $projectsRoot }}<a class="button button--secondary" href="{{ .RelPermalink }}">{{ i18n "join_view_projects" }}</a>{{ end -}}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tinted" aria-labelledby="join-contact-heading">
-      <div class="container join-contact-grid">
-        <div class="stack">
-          <h2 id="join-contact-heading">{{ i18n "join_contact" }}</h2>
-          <p>{{ i18n "join_contact_intro" }}</p>
-        </div>
-        {{- with $pi -}}
-          <aside class="join-contact-card stack" aria-label="{{ i18n "join_pi_contact" }}">
-            <div>
-              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-              <p>{{ i18n "people_category_pi" }}</p>
-            </div>
-            <div class="join-contact-method stack">
-              <strong>{{ i18n "contact_public_email" }}</strong>
-              {{ partial "contact/action.html" (dict "kind" "email" "value" $contact.config.publicEmail) }}
-            </div>
-            {{- with .Params.email }}
-              <div class="join-contact-method stack">
-                <strong>{{ i18n "join_institutional_email" }}</strong>
-                {{ partial "contact/action.html" (dict "kind" "email" "value" .) }}
-              </div>
-            {{- end -}}
-            {{- with $contact.page }}<a class="text-link" href="{{ .RelPermalink }}">{{ i18n "join_contact_page" }}</a>{{ end -}}
-          </aside>
-        {{- end -}}
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="join-admissions-heading">
-      <div class="container admissions-callout stack">
-        <h2 id="join-admissions-heading">{{ i18n "join_admissions" }}</h2>
-        <p>{{ i18n "join_admissions_notice" }}</p>
-        <a class="text-link" href="{{ site.Params.admissions.officialUrl }}" rel="external">{{ i18n "join_admissions_link" }}</a>
-      </div>
-    </section>
+        {{- with .Params.email -}}
+          {{ partial "contact/action.html" (dict "kind" "email" "field" "email" "record" $pi "value" .) }}
+        {{- end }}
+      </aside>
+    {{- end }}
+    <nav class="join-shortcuts" aria-label="{{ i18n "join_explore_work" }}">
+      {{- with site.GetPage "/people" }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end -}}
+      {{- with $contact.page }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end -}}
+    </nav>
   </article>
 {{ end }}

@@ -15,7 +15,7 @@
 {{- if $steps }}
   <dl class="alumni-outcome">
     <dt>{{ i18n $label }}</dt>
-    <dd>
+    <dd data-edit="alumniNext">
       {{- if eq (len $steps) 1 -}}
         {{- index $steps 0 -}}
       {{- else -}}

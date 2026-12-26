@@ -1,0 +1,10 @@
+{{- $config := .Params.contact -}}
+{{- $page := .GetPage "/contact" -}}
+{{- $phone := $page.Params.labPhone | default "" -}}
+{{- return (dict
+  "principalInvestigatorId" $config.principalInvestigatorId
+  "address" $config.address
+  "location" $config.location
+  "publicEmail" ($page.Params.labEmail | default "")
+  "publicPhone" (dict "display" $phone "tel" (replace $phone " " ""))
+) -}}

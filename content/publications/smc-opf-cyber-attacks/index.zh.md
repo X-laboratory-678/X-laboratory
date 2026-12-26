@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【中文】ADMM-based OPF Problem Against Cyber Attacks in Smart Grid"
 ---
+
+研究团队关注智能电网遭受网络攻击时，采用交替方向乘子法的分布式最优潮流计算能否保持稳定。

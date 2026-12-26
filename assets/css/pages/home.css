@@ -120,12 +120,21 @@
   margin-top: 1rem;
 }
 
+.feed-list li {
+  text-wrap: pretty;
+}
+
+.feed-list .feed-venue + time {
+  margin-inline-start: 0.15rem;
+}
+
 .feed-list time {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   white-space: nowrap;
   vertical-align: middle;
+  font-size: 0.94rem;
 }
 
 .cola-inline-icon {
@@ -162,6 +171,7 @@
   }
   .cola-news__tab {
     flex-grow: 1;
+    min-height: 2.8rem;
     padding-inline: 0.5rem;
   }
   .cola-home__intro h1 {

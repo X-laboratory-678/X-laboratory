@@ -1,20 +1,28 @@
-# Pages CMS Access and Publishing
+# Editing access and publishing
 
 [中文操作指南](editing.zh.md) · [Open the no-login editing form](https://x-laboratory-678.github.io/X-laboratory/admin/)
 
 ## Open the editor
 
 - Contributors can prepare and share a revision without an account at [the editing form](https://x-laboratory-678.github.io/X-laboratory/admin/).
-- Maintainers publish through [Pages CMS on the production branch](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main).
+- Maintainers can publish from the page editor or form using GitHub. Invited editors can use [Pages CMS on the production branch](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main).
 
 Sign in with GitHub, or use the email invitation sent by a repository maintainer. Confirm that the repository header says `X-laboratory-678/X-laboratory`. The official Pages CMS GitHub App is installed for this repository only.
 
-## Review and publish a proposal
+## Edit and publish on the website
+
+Open **Edit this page** in any public footer or use the [inline editor](https://x-laboratory-678.github.io/X-laboratory/admin/live/). Choose **编辑** to change a highlighted field or replace a portrait. Choose **预览** to follow links. **改动** shows the original and proposed values, with an option to revert each field. The addressed page is in the query string. To send the edits use **交稿**, then copy a proposal link or download the file. An incoming proposal opens for review and never publishes on arrival.
+
+Sign in using **登录** in the toolbar or the form review dialog. The login popup uses the existing Sveltia CMS Authenticator for GitHub. Its public repository scope includes other public repositories the user can write to. The repository owner can instead select only this repository and grant Actions read and write access using a short-lived fine-grained token. Keep credentials out of proposals. The browser holds credentials in memory for this page and sends them only to the GitHub API. Refreshing the editor, leaving the page or choosing **断开连接** ends the session.
+
+Press **一键发布** after reviewing the intended changes. This sends a single dispatch to the bilingual workflow on `main`. Check the linked run if the connection is interrupted. A completion message requires the deployed catalog to match each submitted field, including the name of an uploaded portrait. A rejected revision stays available for review. Inline edits use tab session storage. Download the revision before closing the tab.
+
+## Review and publish a form proposal
 
 1. Send the contributor a link from **复制填写链接**. For an addition use **新增成员**, **新增动态** or **新增论文**. The sender can also select an entry directly.
 2. The contributor edits the text and chooses **核对并交稿**. **复制改稿链接** includes the edits in the URL fragment. A downloaded JSON file is preferable for long edits. Anyone with the file or link can read the proposal.
 3. Open the link or choose **导入改稿**. Check authorship, both languages, public contact information and the before/after view. Use **返回编辑** to amend the proposal.
-4. Choose **复制发布内容** and sign into Pages CMS. In the sidebar choose **发布改稿**, paste the copied content and confirm. An existing entry must match the current version of both source files. A new entry needs an unused ID. Publication DOIs are checked for duplicates.
+4. A GitHub maintainer can choose **登录** and then **一键发布**. For an invited Pages CMS account, choose **复制发布内容** and sign into Pages CMS. In the sidebar choose **发布改稿**, paste the copied content and confirm. An existing entry must match the current version of both source files. A new entry needs an unused ID. Publication DOIs are checked for duplicates.
 5. Check the [content action run](https://github.com/X-laboratory-678/X-laboratory/actions/workflows/pages-cms-content.yml). It applies the edit in the workflow checkout, validates both languages, builds and audits the site before committing the pair. On `main` it deploys that artifact. Verify the two public URLs.
 
 The form keeps a local draft per record in the current browser. An update to either source file makes the previous local draft read-only. Use **查看旧稿** to compare it with the latest text. A new submission link must be prepared against the latest version. No link grants repository access.

@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Preference based multi-objective reinforcement learning for multi-microgrid system optimization problem in smart grid"
 ---
+
+Operators may weigh competing objectives differently when coordinating several microgrids. The study incorporates those preferences into multi-objective reinforcement learning.

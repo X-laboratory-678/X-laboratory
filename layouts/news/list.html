@@ -2,7 +2,10 @@
   {{- $items := partialCached "news/feed.html" . site.Language.Lang -}}
   {{- $years := slice -}}
   {{- range $items }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end -}}
-  <header class="directory-header"><h1>{{ i18n "nav_news" }}</h1></header>
+  <header class="directory-header">
+    <h1 data-edit="title">{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose directory-copy" data-edit="body">{{ . }}</div>{{ end }}
+  </header>
   <div class="news-directory">
     <nav class="section-index" aria-label="{{ i18n "filter_year" }}">{{ range $years }}<a href="#year-{{ . }}">{{ . }}</a>{{ end }}</nav>
     {{- range $year := $years -}}

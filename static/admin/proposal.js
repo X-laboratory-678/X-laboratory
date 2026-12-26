@@ -19,6 +19,7 @@ export function blank(config, section, slug) {
 export function label(section, field, definition) {
   if (field === "title" && section === "people") return "姓名";
   if (field === "title" && section === "publications") return "论文原题";
+  if (field === "body" && section === "join") return "来信建议";
   if (field === "body" && section === "people") return "个人简介";
   if (field === "body" && section === "publications") return "研究简介";
   return definition.label;
@@ -30,6 +31,9 @@ export function required(section, key, field) {
 
 function validate(value, key, field, config) {
   if (typeof value !== "string" || value.length > field.limit) return "内容过长或格式有误";
+  if (field.kind === "portrait") {
+    return /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(value) ? "" : "请重新选择头像";
+  }
   if (!value) return "";
   if (/[\x00-\x08\x0b-\x1f\x7f]|\{\{|\}\}|<\/?[a-z!]|^---\s*$|!\[/im.test(value)) return "请删除代码、图片标记和分隔符";
   if (config.reject.some((word) => value.toLowerCase().includes(word))) return "请换成可直接发表的文字";
@@ -43,6 +47,7 @@ function validate(value, key, field, config) {
     if (isNaN(date) || date.toISOString().slice(0, 10) !== value) return "请检查日期";
   }
   if (field.kind === "email" && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(value)) return "请填写完整的邮箱地址";
+  if (field.kind === "tel" && !/^\+[1-9]\d{7,14}$/.test(value.replaceAll(" ", ""))) return "请填写带国际区号的电话号码";
   if (field.kind === "url") {
     try {
       const url = new URL(value);
@@ -66,6 +71,7 @@ export function prepare(record, values, config, records = []) {
       let value = values[group][key].trim().replace(/\r\n?/g, "\n");
       if (value === original && base !== "new") continue;
       if (key === "doi") value = value.replace(/^https:\/\/(?:dx\.)?doi\.org\//i, "");
+      if (field.kind === "number" && /^\d+$/.test(value)) value = String(Number(value));
       if (field.kind === "lines") value = value.split("\n").map((v) => v.trim()).filter(Boolean).join("\n");
       const error = !value && required(section, key, field) ? "请填写此项" : validate(value, key, field, config);
       if (error) errors.push({ group, key, error });
@@ -87,7 +93,7 @@ export function prepare(record, values, config, records = []) {
   return { packet, errors };
 }
 
-export function decodeProposal(text, catalog) {
+export function readProposal(text) {
   if (text.length > 80000) throw new Error("改稿过大，请检查文件。");
   let data;
   try {
@@ -103,6 +109,11 @@ export function decodeProposal(text, catalog) {
   } catch {
     throw new Error("请使用本页生成的完整改稿链接或文件。");
   }
+  return data;
+}
+
+export function decodeProposal(text, catalog) {
+  const data = readProposal(text);
   if (!plain(data) || Object.keys(data).sort().join(",") !== "base,changes,section,slug,version" ||
       data.version !== 1 || typeof data.section !== "string" || !own(catalog.config.sections, data.section) ||
       !plain(data.changes) || typeof data.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.slug) ||

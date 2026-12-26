@@ -29,3 +29,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Distributed deep reinforcement learning for large-scale hybrid hydrogen/electricity refueling optimization with a data-driven electrolyzer model"
 ---
+
+How should a station schedule hydrogen production alongside vehicle charging? This study combines a data-driven model of an electrolyzer with distributed deep reinforcement learning to coordinate hydrogen and electricity supply at scale.

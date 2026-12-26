@@ -1,4 +1,4 @@
-{{- $config := site.Params.contact -}}
+{{- $config := partial "contact/settings.html" site -}}
 {{- $pi := partial "content/resolve-by-id.html" (dict "site" site "section" "people" "id" $config.principalInvestigatorId) -}}
 {{- $address := $config.address.en -}}
 {{- if eq site.Language.Lang "zh" -}}{{- $address = $config.address.zh -}}{{- end -}}

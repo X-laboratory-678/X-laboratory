@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'self' https://api.github.com">
   <title>内容编辑 · X-Laboratory</title>
   <link rel="icon" href="../brand/x-laboratory-mark.svg">
   <link rel="stylesheet" href="editor.css">
@@ -15,14 +15,14 @@
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="../zh/"><img src="../brand/x-laboratory-mark.svg" width="36" height="36" alt="">X-Laboratory</a>
-      <nav aria-label="站点入口"><a href="../zh/" target="_blank" rel="noopener">查看官网 ↗</a><a href="#help">编辑帮助</a></nav>
+      <nav aria-label="站点入口"><a href="live/" id="live-link">点选编辑</a><a href="../zh/" target="_blank" rel="noopener">查看官网 ↗</a><a href="#help">编辑帮助</a></nav>
     </div>
   </header>
   <main class="wrap">
     <div class="bar intro">
       <div>
         <h1>网站内容编辑</h1>
-        <p>免登录改稿，边写边看。完成后把改稿交给维护者，或用受邀账号发布。</p>
+        <p>可以直接在网页上点选修改，也可以在这里新增条目、预览和交稿。</p>
       </div>
       <button id="open-import" type="button" hidden>导入改稿</button>
     </div>
@@ -90,7 +90,8 @@
         <summary>维护者怎样发布？</summary>
         <ol>
           <li>打开收到的改稿链接，或用“导入改稿”选择文件。核对每一处修改，必要时返回编辑。</li>
-          <li>点“复制发布内容”，打开 <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">Pages CMS</a>，使用受邀邮箱或管理账号登录。</li>
+          <li>有本站写入权限的 GitHub 用户可在核对窗口登录，点击“一键发布”。系统会检查中英文资料并核对线上结果。</li>
+          <li>使用受邀邮箱时，点“复制发布内容”，打开 <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">Pages CMS</a>，使用受邀邮箱或管理账号登录。</li>
           <li>在左栏选择“发布改稿”，粘贴并确认。两种语言一起检查，成功后自动更新官网。可在 <a href="https://github.com/X-laboratory-678/X-laboratory/actions" target="_blank" rel="noopener">发布记录</a> 查看结果。</li>
         </ol>
         <p>如果版本已更新，请刷新本页，对照最新内容再改稿。</p>
@@ -98,7 +99,7 @@
       <details>
         <summary>如何邀请固定编辑、换照片或管理更多栏目？</summary>
         <p>网站管理者在 Pages CMS 的 Collaborators 里点 Invite collaborator，填写对方邮箱。受邀人用该邮箱登录，无需 GitHub 账号。普通协作者能改项目开放的内容并执行发布操作。只请人改个人资料时，分享填写链接即可。</p>
-        <p>换照片时在人员表单上传照片，两个语言版本选择同一张图，分别填好说明后保存。更多操作请查看<a href="https://github.com/X-laboratory-678/X-laboratory/blob/main/docs/editing.zh.md" target="_blank" rel="noopener">编辑指南</a>。</p>
+        <p>换照片时打开“点选编辑”，在成员页面点头像，选图并调整位置。中英文会一起更新。更多操作请查看<a href="https://github.com/X-laboratory-678/X-laboratory/blob/main/docs/editing.zh.md" target="_blank" rel="noopener">编辑指南</a>。</p>
       </details>
       <nav class="cms-links" aria-label="受邀编辑后台">
         <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">Pages CMS ↗</a>
@@ -125,13 +126,18 @@
     </div>
     <textarea id="share-url" rows="2" readonly aria-label="改稿链接" hidden></textarea>
     <h3>我有发布权限</h3>
-    <p>复制后在 Pages CMS 左栏选择“发布改稿”，粘贴并确认。</p>
+    <div class="row">
+      <button id="account" type="button" aria-haspopup="dialog">登录</button>
+      <button id="publish" class="primary" type="button">一键发布</button>
+      <a id="run" target="_blank" rel="noopener noreferrer" hidden>发布记录 ↗</a>
+    </div>
+    <p id="review-status" class="hint" role="status"></p>
+    <p>用受邀邮箱发布时，复制后在 Pages CMS 左栏选择“发布改稿”。</p>
     <div class="row">
       <button id="copy-packet" type="button">复制发布内容</button>
       <a class="submit" href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">打开 Pages CMS ↗</a>
     </div>
     <textarea id="packet" rows="3" readonly aria-label="供发布时粘贴的改稿" hidden></textarea>
-    <p id="review-status" class="hint" role="status"></p>
   </dialog>
   <dialog id="import-dialog" aria-labelledby="import-heading">
     <div class="bar"><h2 id="import-heading">导入改稿</h2><button type="button" data-close>取消</button></div>

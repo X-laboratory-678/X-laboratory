@@ -217,7 +217,7 @@
 - id: back_to_publications
   translation: Publications
 - id: abstract
-  translation: Abstract
+  translation: Research overview
 - id: research_areas
   translation: Research Areas
 - id: publication_researchers
@@ -283,7 +283,7 @@
 - id: publication_group_other
   translation: Other outputs
 - id: abstract_short
-  translation: Abs
+  translation: Overview
 - id: supplementary_short
   translation: Supp
 - id: bibtex_short
@@ -666,16 +666,12 @@
   translation: "Project partners and sponsors"
 - id: project_partner
   translation: "Partner or sponsor"
-- id: reading_intro
-  translation: "Choose a topic to browse papers and download citations for your reading list."
 - id: reading_download
   translation: "Download BibTeX"
 - id: reading_collection
   translation: Download citation collection
 - id: publication_filter
   translation: "Filter publications"
-- id: publication_filter_legend
-  translation: "Underlined authors link to lab profiles. Select a title for the paper and citation details."
 - id: publication_group_preprint
   translation: "Preprints"
 - id: publication_group_accepted
@@ -688,3 +684,13 @@
   translation: Exeter repository
 - id: map_amap
   translation: Amap
+- id: edit_this_page
+  translation: Edit this page
+- id: early_access
+  translation: Early Access
+- id: join_students
+  translation: Students
+- id: join_collaboration
+  translation: Collaborations
+- id: join_email_tip
+  translation: What to include in your email

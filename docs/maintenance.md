@@ -4,7 +4,7 @@ This guide covers routine content maintenance for X-Laboratory. Read `CONTRIBUTI
 
 ## Routine edits
 
-Send contributors the [Chinese editing guide](editing.zh.md). They can prepare text and share revisions at [the editing form](https://x-laboratory-678.github.io/X-laboratory/admin/). A maintainer reviews the proposal and runs **发布改稿**. See [the workflow guide](cms-setup.md) for the checks, upload scope and access model.
+Send contributors the [Chinese editing guide](editing.zh.md). They can prepare text and share revisions at [the editing form](https://x-laboratory-678.github.io/X-laboratory/admin/). An authorized maintainer can publish directly in the [page editor](https://x-laboratory-678.github.io/X-laboratory/admin/live/), the form or Pages CMS. See [the workflow guide](cms-setup.md) for the checks, upload scope and access model.
 
 ## Maintaining the source
 
@@ -113,7 +113,7 @@ Production News requires a reliable source, an exact event or publication date, 
 
 ## Update Join Us
 
-General guidance is in `content/join/index.en.md` and `index.zh.md`. The official admissions index and public inquiry address are configured in `config/_default/params.yaml`; PI identity and the secondary institutional email resolve from the People bundle.
+General guidance is in `content/join/index.en.md` and `index.zh.md`. The admissions URL lives in `config/_default/params.yaml`. The Contact pages supply the lab address. The People bundle supplies the PI name and institutional email.
 
 Keep university admissions separate from laboratory availability. Do not add openings, quotas, funding, scholarships, eligibility rules, response promises, or application requirements without an authoritative source or explicit laboratory confirmation.
 
@@ -125,11 +125,11 @@ For Opportunities, use a timezone-qualified deadline when a deadline exists. The
 
 ## Update Contact and Location
 
-The single source of truth is `params.contact` in `config/_default/params.yaml`. Update the public email, phone display/`tel` pair, and English/Chinese address there—not in Home, Contact, Join Us, Footer, or Markdown body text.
+Use the shared email and phone fields on the Contact page or Home. A single edit updates both Contact files under `content/contact/`. The street address, coordinates and PI ID live in `config/_default/params.yaml`.
 
-- `contact.publicEmail` is the user-approved public inquiry address.
+- `labEmail` is the public inquiry address.
 - The PI bundle's `email` remains the institutional address and continues to appear on the PI profile and as a secondary Contact/Join link.
-- Keep the phone display value in readable international form and the `tel` value compact with a leading `+`.
+- Use a leading `+` and an international number for `labPhone`. The template removes spaces to form the telephone link.
 - Update localized and structured-address fields together after confirmation.
 - Home and Contact share `layouts/partials/contact/map.html` and the localized drawing in `assets/maps/yangpu.svg`. Verify any change to the marker against [the campus sources](content-sources.md). Review the street and campus geometry and the projection in the partial when changing the map extent.
 - Preserve the visible OpenStreetMap attribution. Check both languages on a phone and a desktop. The image must render without WebGL or third-party scripts. The Chinese image opens Amap and the English image opens Google Maps. Amap is also linked below both images.

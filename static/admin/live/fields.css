@@ -1,0 +1,51 @@
+/* Loaded only in the editor's page frame. */
+.page-edit { display: none; }
+html.editing [data-live] {
+  cursor: text;
+  border-radius: 2px;
+  outline: 1px dashed #3582d251;
+  outline-offset: 3px;
+}
+html.editing [data-live]:is(:focus-visible,:hover,:focus-within) {
+  outline: 2px solid #1670cb;
+  background: #e5f2ff;
+  text-decoration: none;
+}
+html.editing [data-live].changed { outline-color: #00825f; background: #d6fcf051; }
+html.editing [data-live]:empty::after { content: attr(aria-label); color: #4f6ba0; }
+html.editing [data-live].typing { display: block; margin-block: .2rem; }
+html.editing :is(.member-card__links, .publication-links) [data-live].typing {
+  width: min(23rem, 70vw);
+  height: auto;
+  max-width: 100%;
+}
+html.editing .member-card__links li:has(.typing) { flex-basis: 100%; }
+html.editing .live-input {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  max-width: 100%;
+  min-height: 1.8em;
+  border: 0;
+  font: inherit;
+  font-size: max(16px, 1em);
+  line-height: 1.5;
+  text-align: left;
+  padding: 0.15em 0.35em;
+  background: white;
+  color: #102748;
+  border-radius: 2px;
+  outline: 2px solid #1269c9;
+}
+html.editing .live-input:focus-visible { outline-offset: 0; }
+html.editing [data-live][data-link] { cursor: pointer; }
+html.editing [data-edit="portrait"] { position: relative; cursor: pointer; }
+html.editing [data-edit="portrait"]::after {
+  position: absolute;
+  content: "更换头像";
+  inset: auto 0 0;
+  font: 12px/2 system-ui, sans-serif;
+  text-align: center;
+  background: #00295bd6;
+  color: white;
+}

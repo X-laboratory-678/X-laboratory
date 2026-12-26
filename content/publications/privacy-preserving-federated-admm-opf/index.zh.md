@@ -30,3 +30,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Privacy-preserving federated ADMM for distributed OPF meets communication failures"
 ---
+
+电网各区域需要协同安排潮流，也要保护本地数据。研究团队采用联邦式交替方向乘子法，研究通信中断时各区域如何继续协同求解最优潮流问题。

@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Distributed Deep Reinforcement Learning for Data-Driven Water Heater Model in Smart Grid"
 ---
+
+研究团队利用运行数据建立电热水器模型，并研究如何通过分布式深度强化学习协调电网中的电热水器负荷。

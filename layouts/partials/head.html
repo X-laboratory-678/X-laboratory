@@ -114,7 +114,7 @@
     {{- end -}}
   {{- end -}}
 
-  {{- if and .IsHome (ne .Kind "404") -}}
+  {{- if and (or .IsHome (eq .TranslationKey "section-join")) (ne .Kind "404") -}}
     {{- $homeJS := resources.Get "js/home.js" -}}
     {{- if hugo.IsProduction -}}
       {{- $homeJS = $homeJS | resources.Minify | resources.Fingerprint "sha384" -}}

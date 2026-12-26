@@ -28,3 +28,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Nonstationary Multioutput Forecasting Framework With Adaptive Location-Aware Bayesian Sampling for Data-Scarce Smart Grids"
 ---
+
+电网观测数据有限，变化规律又随时间改变，怎样同时预测多个相关变量？研究团队把位置信息引入自适应贝叶斯采样，构建多输出预测模型。

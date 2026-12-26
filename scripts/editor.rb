@@ -1,5 +1,6 @@
-# The public form creates a proposal. Only a Pages CMS action in an authenticated
-# workflow can apply it. Run the same change checks during inspect and publish.
+# Both editors use the authenticated repository workflow. Derive paths and
+# repeat all checks server-side during inspection and publication.
+require "base64"
 require "digest"
 require "uri"
 
@@ -11,20 +12,31 @@ EDITOR_SINGLE_PAGES = {
   "contact" => "content/contact/index"
 }.freeze
 
-def editor_packet_from(data)
+def editor_packets(data)
   source = data.dig("inputs", "submission")
-  fail_with("missing or oversized submission") unless source.is_a?(String) && source.bytesize.between?(1, 42_000)
-  packet = JSON.parse(source)
-  unless packet.is_a?(Hash) && packet["version"] == 1 && packet.keys.sort == %w[base changes section slug version]
+  fail_with("missing or oversized submission") unless source.is_a?(String) && source.bytesize.between?(1, 52_000)
+  parsed = JSON.parse(source)
+  batch = parsed.is_a?(Hash) && parsed["version"] == 2 && parsed.keys.sort == %w[edits version]
+  packets = batch ? parsed["edits"] : [parsed]
+  unless packets.is_a?(Array) && packets.length.between?(1, 70) && packets.all? { |packet|
+    packet.is_a?(Hash) && packet["version"] == 1 && packet.keys.sort == %w[base changes section slug version] &&
+      (!batch || packet["base"] != "new")
+  }
     fail_with("unsupported submission format")
   end
-  packet
+  packets
 rescue JSON::ParserError
   fail_with("invalid submission JSON")
 end
 
 def editor_context(data)
-  packet = editor_packet_from(data)
+  contexts = editor_packets(data).map { |packet| editor_record(packet) }
+  paths = contexts.flat_map { |record| record.values_at("english_path", "chinese_path", "portrait_path").compact }
+  fail_with("duplicate target in submission") unless paths.uniq.length == paths.length
+  contexts.first.merge("editor_paths" => paths.join(" "))
+end
+
+def editor_record(packet)
   section, slug = packet.values_at("section", "slug")
   unless EDITOR_CONFIG["sections"].key?(section) && slug.is_a?(String) &&
       slug.length <= 80 && slug.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
@@ -32,14 +44,58 @@ def editor_context(data)
   end
   base = EDITOR_SINGLE_PAGES[section]
   fail_with("invalid page") if base && slug != section
+  if section == "directories"
+    fail_with("unknown directory") unless EDITOR_CONFIG.fetch("directories").include?(slug)
+    base = slug == "materials" ? "content/materials/index" : "content/#{slug}/_index"
+  end
   base ||= "content/#{section}/#{slug}/index"
   paths = %w[en zh].map { |language| "#{base}.#{language}.md" }
   paths.each do |path|
     Pathname(path).ascend { |part| fail_with("unexpected content symlink") if part.symlink? }
   end
-  # Reuse the existing validate, commit-two-files and deploy stages.
-  {"action" => "publish-bilingual", "section" => section, "slug" => slug,
-   "english_path" => paths.first, "chinese_path" => paths.last}
+  record = {"action" => "publish-bilingual", "section" => section, "slug" => slug,
+            "english_path" => paths.first, "chinese_path" => paths.last}
+  common = packet["changes"]["common"] if packet["changes"].is_a?(Hash)
+  if common.is_a?(Hash) && common.key?("portrait")
+    fail_with("portraits require an existing member") unless section == "people" && packet["base"] != "new"
+    data = common.fetch("portrait")
+    bytes = editor_portrait(data)
+    path = "static/uploads/portrait-#{slug}-#{Digest::SHA256.hexdigest(data)[0, 24]}.jpg"
+    Pathname(path).ascend { |part| fail_with("unexpected image symlink") if part.symlink? }
+    fail_with("portrait filename in use") if File.exist?(path) && File.binread(path) != bytes
+    record["portrait_path"] = path
+  end
+  record
+end
+
+# Only accept the fixed-size, locally re-encoded JPEG from the crop tool.
+# Never interpret the input as a file path or fetch a user-provided URL.
+def editor_portrait(value)
+  prefix = "data:image/jpeg;base64,"
+  limit = EDITOR_CONFIG.dig("fields", "portrait", "limit")
+  unless value.is_a?(String) && value.bytesize <= limit && value.start_with?(prefix)
+    fail_with("invalid portrait upload")
+  end
+  bytes = Base64.strict_decode64(value.delete_prefix(prefix))
+  unless bytes.start_with?("\xff\xd8\xff".b) && bytes.end_with?("\xff\xd9".b)
+    fail_with("expected a JPEG portrait")
+  end
+  # Walk the length-prefixed JPEG header up to the start of the scan.
+  offset = 2
+  sized = false
+  while offset + 4 < bytes.bytesize && bytes.getbyte(offset) == 0xff
+    marker = bytes.getbyte(offset + 1)
+    length = bytes.byteslice(offset + 2, 2).unpack1("n")
+    break if length < 2 || offset + length + 2 >= bytes.bytesize - 2
+    if [0xc0, 0xc1, 0xc2].include?(marker)
+      sized = length >= 8 && bytes.byteslice(offset + 5, 4).unpack("nn") == [500, 400]
+    end
+    return bytes if marker == 0xda && sized
+    offset += length + 2
+  end
+  fail_with("expected a 400 by 500 portrait")
+rescue ArgumentError
+  fail_with("invalid portrait encoding")
 end
 
 def editor_value(field, value)
@@ -80,6 +136,9 @@ def editor_value(field, value)
     lines
   when "email"
     fail_with("invalid public email") unless value.empty? || value.match?(/\A[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+\z/)
+    value
+  when "tel"
+    fail_with("invalid telephone number") unless value.delete(" ").match?(/\A\+[1-9]\d{7,14}\z/)
     value
   when "url"
     return "" if value.empty?
@@ -170,7 +229,24 @@ def editor_create(context, changes, paths, write:)
 end
 
 def apply_editor_packet(context, write:)
-  packet = editor_packet_from(payload)
+  packets = editor_packets(payload)
+  pending = {}
+  packets.each do |packet|
+    record = editor_record(packet)
+    changes = editor_changes(record, packet, write: write)
+    return if packet["base"] == "new"
+    pending.merge!(changes)
+  end
+  return unless write
+
+  # All revisions and field values must pass before writing any of the files.
+  paths = context.fetch("editor_paths").split
+  fail_with("unexpected editor path") unless (pending.keys - paths).empty?
+  FileUtils.mkdir_p("static/uploads") if pending.keys.any? { |path| path.start_with?("static/uploads/") }
+  pending.each { |path, content| File.binwrite(path, content) }
+end
+
+def editor_changes(context, packet, write:)
   section = context.fetch("section")
   schema = EDITOR_CONFIG.fetch("sections").fetch(section)
   creating = packet["base"] == "new"
@@ -198,7 +274,7 @@ def apply_editor_packet(context, write:)
   pending = {}
   %w[en zh].each_with_index do |language, index|
     source, match, metadata = originals[index]
-    fail_with("only live records can be edited") if metadata["draft"] || (!EDITOR_SINGLE_PAGES.key?(section) && metadata["draft"] != false)
+    fail_with("only live records can be edited") if metadata["draft"] || (COLLECTIONS.key?(section) && metadata["draft"] != false)
     if metadata["id"] && metadata["id"] != context["slug"]
       fail_with("record identity does not match the directory")
     end
@@ -207,6 +283,12 @@ def apply_editor_packet(context, write:)
     body = source[match.end(0)..].to_s
     update.each do |key, input|
       fail_with("not an alumni profile") if key == "alumniNext" && metadata["category"] != "alumni"
+      if key == "portrait"
+        path = context.fetch("portrait_path")
+        pending[path] ||= editor_portrait(input)
+        metadata["photoUpload"] = path.delete_prefix("static")
+        next
+      end
       value = editor_value(key, input)
       if key == "body"
         fail_with("page body cannot be empty") if value.empty? && %w[news join contact admissions].include?(section)
@@ -215,11 +297,12 @@ def apply_editor_packet(context, write:)
         editor_assign(metadata, key, value)
       end
     end
+    metadata["photoAlt"] = metadata.fetch("title") if update.key?("portrait")
     if update.key?("title") && metadata["cmsTitle"]
       metadata["cmsTitle"] = "【#{language == 'en' ? '英文' : '中文'}】#{metadata.fetch('title')}"
     end
     validate_required_fields(section, metadata, body, paths[index]) if COLLECTIONS.key?(section)
     pending[paths[index]] = person_document(metadata, body)
   end
-  pending.each { |path, content| File.write(path, content, mode: "w:UTF-8") } if write
+  pending
 end

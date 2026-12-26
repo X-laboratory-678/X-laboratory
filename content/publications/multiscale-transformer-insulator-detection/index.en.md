@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Multiscale Feature Fusion Transformer With Hybrid Attention for Insulator Defect Detection"
 ---
+
+Insulator defects can appear at different scales in inspection images. This work combines a Transformer with hybrid attention to bring features at several scales together for detection.

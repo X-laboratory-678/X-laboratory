@@ -28,3 +28,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Electric Water Heaters Management via Reinforcement Learning With Time-Delay in Isolated Microgrids"
 ---
+
+Control signals may reach water heaters late in an isolated microgrid. This study considers that delay when using reinforcement learning to schedule heating loads.

@@ -24,3 +24,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Multioutput Framework for Time-Series Forecasting in Smart Grid Meets Data Scarcity"
 ---
+
+Can related grid time series help one another when observations are scarce? The authors study a multioutput model that forecasts several series together.

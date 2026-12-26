@@ -30,3 +30,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Privacy-preserving federated ADMM for distributed OPF meets communication failures"
 ---
+
+Grid operators need to coordinate power flows while keeping local data private. This study examines how a federated optimization method handles interruptions in communication between participants.

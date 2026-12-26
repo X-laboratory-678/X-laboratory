@@ -31,3 +31,5 @@ links: []
 draft: false
 cmsTitle: "【中文】Decarbonizing Long-haul Heavy-duty Electric Trucks with Co-optimized Corridor Charging Hubs"
 ---
+
+这篇预印本关注长途重型电动卡车的补能需求，研究如何协同规划货运走廊沿线的充电枢纽，减少长途货运排放。

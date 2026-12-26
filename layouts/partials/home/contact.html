@@ -13,8 +13,8 @@
           <h3>{{ i18n "home_contact_details" }}</h3>
           {{- with $contact.pi }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a><br>{{ i18n "contact_principal_investigator" }}</p>{{ end -}}
           <div class="home-contact__methods stack">
-            {{ partial "contact/action.html" (dict "kind" "email" "value" $config.publicEmail) }}
-            {{ partial "contact/action.html" (dict "kind" "phone" "value" $config.publicPhone.tel "display" $config.publicPhone.display) }}
+            {{ partial "contact/action.html" (dict "kind" "email" "field" "labEmail" "record" $contact.page "value" $config.publicEmail) }}
+            {{ partial "contact/action.html" (dict "kind" "phone" "field" "labPhone" "record" $contact.page "value" $config.publicPhone.tel "display" $config.publicPhone.display) }}
           </div>
           <a class="text-link" href="{{ .RelPermalink }}">{{ i18n "contact_view_page" }}</a>
         </div>

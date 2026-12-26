@@ -4,5 +4,5 @@
   {{- if eq $host "arxiv.org" }}{{ $label = "arXiv" }}{{ end -}}
   {{- if eq $host "ore.exeter.ac.uk" }}{{ $label = i18n "exeter_repository" }}{{ end -}}
   {{- if eq $host "papers.ssrn.com" }}{{ $label = "SSRN" }}{{ end -}}
-  <a href="{{ . }}" rel="external">{{ $label }}</a>
+  <a data-edit="paperUrl" href="{{ . }}" rel="external">{{ partial "ui-icon.html" "file" }} <span>{{ $label }}</span></a>
 {{- end -}}

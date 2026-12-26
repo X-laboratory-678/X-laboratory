@@ -45,3 +45,7 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
 }
+
+html[lang="zh-CN"] {
+  --leading-body: 1.75;
+}

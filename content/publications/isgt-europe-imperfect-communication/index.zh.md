@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【中文】The Coordinated Voltage Control Meets Imperfect Communication System"
 ---
+
+电压协调控制依赖电网各处交换的测量与控制信息。团队研究通信条件不理想时，电压控制器之间的协作会受到哪些影响。

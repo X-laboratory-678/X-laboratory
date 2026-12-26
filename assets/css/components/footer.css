@@ -1,3 +1,20 @@
 .book-footer {
   color: var(--color-muted);
 }
+
+.book-footer__end,
+.page-edit {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.book-footer .page-edit {
+  color: inherit;
+  min-height: 1.6rem;
+  gap: 0.3rem;
+}
+.book-footer .page-edit:hover,
+.book-footer .page-edit:focus-visible {
+  color: var(--color-accent);
+}

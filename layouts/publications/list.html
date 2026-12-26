@@ -1,11 +1,15 @@
 {{ define "main" }}
   {{- $papers := where .Pages "Draft" false -}}
-  {{- $papers = sort (sort $papers "Params.publicationMonth" "desc") "Params.year" "desc" -}}
+  {{- $dated := slice -}}
+  {{- range $papers -}}
+    {{- $dated = $dated | append (partial "publication/date-info.html" .) -}}
+  {{- end -}}
   {{- $years := slice -}}
   {{- $types := slice -}}
   {{- $groups := newScratch -}}
   {{- $numbers := newScratch -}}
-  {{- range $paper := $papers -}}
+  {{- range sort $dated "key" "desc" -}}
+    {{- $paper := .page -}}
     {{- $year := printf "%v" $paper.Params.year -}}
     {{- $type := $paper.Params.publicationType -}}
     {{- $years = $years | append $year -}}
@@ -24,11 +28,11 @@
   {{- $types = uniq $types -}}
 
   <header class="publication-directory__header">
-    <h1>{{ .Title }}</h1>
+    <h1 data-edit="title">{{ .Title }}</h1>
   </header>
   <div class="publication-directory" data-publication-directory data-count-one="{{ i18n "publication_count_one" }}" data-count-many="{{ i18n "publication_count_many" }}">
     <div class="publication-guide">
-      <p>{{ i18n "publication_filter_legend" }}</p>
+      {{ with .Content }}<div class="prose" data-edit="body">{{ . }}</div>{{ end }}
       <form class="publication-filters" data-publication-filters hidden aria-label="{{ i18n "publication_filter" }}">
         <select aria-label="{{ i18n "filter_year" }}" data-publication-filter="year">
           <option value="">{{ i18n "filter_all_years" }}</option>
@@ -40,7 +44,7 @@
         </select>
         <select aria-label="{{ i18n "filter_research_area" }}" data-publication-filter="research">
           <option value="">{{ i18n "filter_all_research_areas" }}</option>
-          {{ range (site.GetPage "/research").Pages.ByWeight }}<option value="{{ .Params.id }}">{{ .Title }}</option>{{ end }}
+          {{ range (site.GetPage "/research").Pages.ByWeight }}<option value="{{ .Params.id }}">{{ .Params.displayTitle | default .Title }}</option>{{ end }}
         </select>
         <button type="button" class="publication-filters__reset" data-publication-reset>{{ i18n "reset_filters" }}</button>
         <output data-publication-count aria-live="polite"></output>

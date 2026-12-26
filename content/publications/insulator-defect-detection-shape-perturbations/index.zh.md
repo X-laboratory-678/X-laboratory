@@ -16,6 +16,7 @@ labMembers:
 venue: IEEE Transactions on Power Delivery
 year: 2026
 date: 2026-12-15
+earlyAccess: true
 publicationStatus: published
 publicationMonth: 12
 publicationType: journal
@@ -28,4 +29,4 @@ draft: false
 cmsTitle: "【中文】Imperceptible Black-Box Adversarial Attacks for Insulator Defect Detection via Shape Perturbations"
 ---
 
-本文研究绝缘子缺陷检测模型在对抗性形状扰动下的鲁棒性。论文于 2026 年 12 月 15 日在 IEEE Xplore 提前在线发表（Early Access）。
+绝缘子的外形发生肉眼难以察觉的变化，检测模型还能识别缺陷吗？许江蛟、张鑫迪与合作者在无法获取模型内部信息的条件下，研究了细微的形状扰动对绝缘子缺陷检测的影响。

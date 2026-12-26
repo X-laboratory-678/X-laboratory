@@ -31,3 +31,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Smart Generation Control for Interconnected Power System Based on Self-Learning Reward Function"
 ---
+
+In an interconnected grid, a change in generation in one area affects its neighbours. This work explores how a controller can learn its own reward function to guide generation across areas.

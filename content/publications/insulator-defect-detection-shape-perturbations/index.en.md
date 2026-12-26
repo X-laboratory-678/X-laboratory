@@ -16,6 +16,7 @@ labMembers:
 venue: IEEE Transactions on Power Delivery
 year: 2026
 date: 2026-12-15
+earlyAccess: true
 publicationStatus: published
 publicationMonth: 12
 publicationType: journal
@@ -28,4 +29,4 @@ draft: false
 cmsTitle: "【英文】Imperceptible Black-Box Adversarial Attacks for Insulator Defect Detection via Shape Perturbations"
 ---
 
-This study examines the robustness of insulator defect detection models under adversarial shape perturbations. IEEE published the paper in Early Access on 15 December 2026.
+Can a change in shape that a person barely notices affect how a model detects a faulty insulator? Jiangjiao Xu, Xindi Zhang and their co-authors studied this question by testing a detector without access to its internal workings.

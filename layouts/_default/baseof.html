@@ -17,7 +17,7 @@
             <label for="menu-control" class="book-menu-toggle" role="button" tabindex="0" aria-controls="primary-navigation" aria-expanded="false">
               <img src="{{ "icons/menu.svg" | relURL }}" class="book-icon" width="24" height="24" alt="{{ i18n "open_menu" }}">
             </label>
-            <span class="book-header__title">{{ if .IsHome }}{{ i18n "nav_home" }}{{ else }}{{ .Title }}{{ end }}</span>
+            <span class="book-header__title">{{ if .IsHome }}{{ i18n "nav_home" }}{{ else }}{{ .Params.displayTitle | default .Title }}{{ end }}</span>
             <span class="book-header__lang">{{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ if eq .Lang "en" }}EN{{ else }}中文{{ end }}</a>{{ end }}</span>
           </div>
         </header>

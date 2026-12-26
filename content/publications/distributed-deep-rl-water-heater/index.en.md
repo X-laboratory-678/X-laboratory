@@ -26,3 +26,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Distributed Deep Reinforcement Learning for Data-Driven Water Heater Model in Smart Grid"
 ---
+
+This paper studies how to coordinate electric water heaters in a smart grid using distributed deep reinforcement learning and a model built from operating data.

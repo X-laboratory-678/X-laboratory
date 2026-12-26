@@ -10,7 +10,7 @@
   {{- $uri = printf "tel:%s" $value -}}
 {{- end -}}
 <div class="contact-action">
-  <a class="contact-action__value" href="{{ $uri | safeURL }}" title="{{ $openLabel }}">{{ $display }}</a>
+  <a class="contact-action__value" data-record="{{ .record.RelPermalink }}" data-edit="{{ .field }}" href="{{ $uri | safeURL }}" title="{{ $openLabel }}">{{ $display }}</a>
   <button
     class="button button--secondary contact-action__copy"
     type="button"

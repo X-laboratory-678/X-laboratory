@@ -1,15 +1,21 @@
 {{- $page := .page -}}
 {{- $zh := eq site.Language.Lang "zh" -}}
-<li data-news-item="{{ .month }}">
+<li data-record="{{ $page.RelPermalink }}" data-news-item="{{ .month }}">
   {{- if eq $page.Section "publications" -}}
-    <a href="{{ $page.RelPermalink }}">{{ partial "publication/display-title.html" $page }}</a>
-    <span class="feed-venue"> · {{ $page.Params.venue }}</span>
+    {{- $brief := strings.TrimSpace $page.RawContent -}}
+    {{- if and $brief (le (strings.RuneCount $brief) 420) (not (in $brief "\n")) -}}
+      <span data-edit="body">{{ $page.Plain | strings.TrimSpace }}</span>
+      <a class="feed-venue" href="{{ $page.RelPermalink }}" title="{{ partial "publication/display-title.html" $page }}">{{ $page.Params.venue }}</a>
+    {{- else -}}
+      <a data-edit="displayTitle" href="{{ $page.RelPermalink }}">{{ partial "publication/display-title.html" $page }}</a>
+      <span class="feed-venue"> · {{ $page.Params.venue }}</span>
+    {{- end -}}
   {{- else -}}
-    <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
-    {{- with $page.Params.summary }} <span>{{ . }}</span>{{ end -}}
+    <a data-edit="title" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+    {{- with $page.Params.summary }} <span data-edit="summary">{{ . }}</span>{{ end -}}
   {{- end }}
   <time datetime="{{ .key }}">
-    <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6m10-6v6M3 10h18M9 11v9m6-9v9M4 15h16"/></svg>
+    {{ partial "ui-icon.html" "calendar" }}
     {{- if eq (len .key) 10 -}}
       {{- $page.Date.Format (cond $zh "1月2日" "Jan 2") -}}
     {{- else if .month -}}

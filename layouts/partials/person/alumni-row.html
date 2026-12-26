@@ -1,10 +1,10 @@
-<article class="alumni-row members-alumni__row">
+<article data-record="{{ .RelPermalink }}" class="alumni-row members-alumni__row">
   <header>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <h3><a data-edit="title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     {{- with partial "person/alumni-period.html" . }}<p class="alumni-row__tenure">{{ . }}</p>{{ end }}
   </header>
   {{- if not (in (slice "master" "phd") (.Params.alumniGroup | default "")) }}
-    <p class="alumni-row__role">{{ .Params.role }}</p>
+    <p class="alumni-row__role" data-edit="role">{{ .Params.role }}</p>
   {{- end }}
   {{ partial "person/alumni-outcome.html" (dict "person" . "directory" true) }}
 </article>

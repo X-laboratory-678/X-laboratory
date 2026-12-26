@@ -4,6 +4,12 @@
 {{- range $section, $schema := $config.sections -}}
   {{- $pages := where site.RegularPages "Section" $section -}}
   {{- with index $single $section }}{{ $pages = slice (site.GetPage .) }}{{ end -}}
+  {{- if eq $section "directories" -}}
+    {{- $pages = slice -}}
+    {{- range $config.directories -}}
+      {{- with site.GetPage (printf "/%s" .) }}{{ $pages = $pages | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
   {{- range $en := $pages -}}
     {{- if or (not $en) $en.Draft }}{{ continue }}{{ end -}}
     {{- $slug := $section -}}
@@ -26,6 +32,12 @@
       -}}
       {{- if and (eq $section "publications") $en.Params.doi -}}
         {{- $record = merge $record (dict "doi" $en.Params.doi) -}}
+      {{- end -}}
+      {{- with $schema.create -}}
+        {{- /* Read-only details used to verify newly published forms. */ -}}
+        {{- $keys := complement ($schema.common | default slice) .common -}}
+        {{- $extra := partial "content/editor-fields.html" (dict "page" $en "keys" $keys) -}}
+        {{- $record = merge $record (dict "creation" $extra) -}}
       {{- end -}}
       {{- $records = $records | append $record -}}
     {{- end -}}

@@ -144,6 +144,7 @@ class Document:
     labels_for: set[str] = field(default_factory=set)
     aria_references: list[tuple[str, str]] = field(default_factory=list)
     time_elements: list[dict[str, str]] = field(default_factory=list)
+    edit_fields: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def is_404(self) -> bool:
@@ -192,6 +193,7 @@ class SiteHTMLParser(HTMLParser):
         self._json_depth = 0
         self._json_parts: list[str] = []
         self._hidden_depth = 0
+        self._records: list[tuple[str, str]] = []
 
     @staticmethod
     def attrs_dict(attrs: list[tuple[str, str | None]]) -> dict[str, str]:
@@ -200,6 +202,12 @@ class SiteHTMLParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = self.attrs_dict(attrs)
         tag = tag.lower()
+        # Generated lists may omit </li>. An enclosing list still closes its records.
+        if tag in {"article", "div", "ul", "ol", "li", "a", "section"}:
+            self._records.append((tag, data.get("data-record", "")))
+        if "data-edit" in data:
+            target = data.get("data-record") or next((p for _, p in reversed(self._records) if p), "")
+            self.document.edit_fields.append((target, data["data-edit"]))
         if tag == "html":
             self.document.lang = data.get("lang", "")
         if tag == "title":
@@ -246,6 +254,11 @@ class SiteHTMLParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        if tag in {"article", "div", "ul", "ol", "li", "a", "section"}:
+            for index in reversed(range(len(self._records))):
+                if self._records[index][0] == tag:
+                    del self._records[index:]
+                    break
         if tag == "title" and self._title_depth:
             self._title_depth -= 1
         if tag == "script" and self._json_depth:
@@ -343,7 +356,7 @@ class Audit:
                 continue
 
             if not document.indexable and not document.is_404:
-                if document.relative != "admin/index.html":
+                if document.relative not in {"admin/index.html", "admin/live/index.html"}:
                     self.error(f"{document.relative}: unexpected noindex page")
                 continue
 
@@ -714,16 +727,24 @@ class Audit:
             catalog = json.loads((self.root / "admin/content.json").read_text(encoding="utf-8"))
             sections = catalog["config"]["sections"]
             seen = set()
+            allowed = {}
             for row in catalog["records"]:
                 section, slug = row["section"], row["slug"]
                 if (section, slug) in seen or not re.fullmatch("[0-9a-f]{64}", row["base"]):
                     self.error(f"editor: duplicate or unversioned record {section}/{slug}")
                 seen.add((section, slug))
+                creation_keys = set(sections[section].get("create", {}).get("common", []))
+                if set(row.get("creation", {})) - creation_keys:
+                    self.error(f"editor: unexpected read-only metadata for {section}/{slug}")
                 for group in ("en", "zh", "common"):
                     fields = sections[section].get("common" if group == "common" else "fields", [])
                     if set(row["values"][group]) - set(fields):
                         self.error(f"editor: unexpected {group} fields in {section}/{slug}")
                 for language in ("en", "zh"):
+                    path = row["links"][language]
+                    if path in allowed:
+                        self.error(f"editor: duplicate target {path}")
+                    allowed[path] = set(row["values"][language]) | set(row["values"]["common"])
                     target, _ = self.local_path(row["links"][language])
                     if not target or not target.is_relative_to(self.root):
                         self.error(f"editor: invalid source link for {section}/{slug}")
@@ -732,6 +753,16 @@ class Audit:
                     locale = "zh-CN" if language == "zh" else "en"
                     if not document or not document.indexable or document.lang != locale:
                         self.error(f"editor: unpublished or mismatched language for {section}/{slug}")
+            pages = [page for page in self.documents.values() if page.indexable]
+            if set(allowed) != {urlparse(page.canonical()).path for page in pages}:
+                self.error("editor: catalog coverage differs from the published pages")
+            for page in pages:
+                path = urlparse(page.canonical()).path
+                if not any(not address or address == path for address, _ in page.edit_fields):
+                    self.error(f"editor: no local editable field on {path}")
+                for address, key in page.edit_fields:
+                    if key not in allowed.get(address or path, set()):
+                        self.error(f"editor: unbound field {key} on {path} for {address or path}")
             for section in sections:
                 if not any(key[0] == section for key in seen):
                     self.error(f"editor: missing {section} records")

@@ -15,10 +15,10 @@
       {{- with $directory }}<a class="text-link text-link--back" href="{{ .RelPermalink }}">{{ i18n "back_to_research" }}</a>{{ end -}}
       <header class="research-profile__header stack">
         <p class="eyebrow">{{ i18n "research_area" }}</p>
-        <h1>{{ .Title }}</h1>
-        <p class="research-profile__description">{{ .Description }}</p>
+        <h1 data-edit="displayTitle">{{ .Params.displayTitle | default .Title }}</h1>
+        <p class="research-profile__description" data-edit="description">{{ .Description }}</p>
       </header>
-      <div class="prose research-profile__body">{{ .Content }}</div>
+      <div class="prose research-profile__body" data-edit="body">{{ .Content }}</div>
       {{- with $projects }}
         <section class="research-profile__section" aria-labelledby="area-projects-heading"><h2 id="area-projects-heading">{{ i18n "related_projects" }}</h2><div class="grid card-grid">{{ range . }}{{ partial "cards/project.html" . }}{{ end }}</div></section>
       {{- end }}

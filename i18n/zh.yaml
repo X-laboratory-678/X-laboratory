@@ -217,7 +217,7 @@
 - id: back_to_publications
   translation: 论文列表
 - id: abstract
-  translation: 摘要
+  translation: 研究简介
 - id: research_areas
   translation: 研究方向
 - id: publication_researchers
@@ -283,7 +283,7 @@
 - id: publication_group_other
   translation: 其他成果
 - id: abstract_short
-  translation: 摘要
+  translation: 简介
 - id: supplementary_short
   translation: 补充材料
 - id: bibtex_short
@@ -666,16 +666,12 @@
   translation: "项目支持与委托单位"
 - id: project_partner
   translation: "支持或委托单位"
-- id: reading_intro
-  translation: "选择感兴趣的方向，阅读论文介绍或下载 BibTeX 引文。"
 - id: reading_download
   translation: "下载 BibTeX"
 - id: reading_collection
   translation: 下载引文合集
 - id: publication_filter
   translation: "筛选论文"
-- id: publication_filter_legend
-  translation: "带下划线的作者姓名可打开成员主页。点击论文题目查看论文详情和引用信息。"
 - id: publication_group_preprint
   translation: "预印本"
 - id: publication_group_accepted
@@ -688,3 +684,13 @@
   translation: 埃克塞特大学存档
 - id: map_amap
   translation: 高德地图
+- id: edit_this_page
+  translation: 编辑本页
+- id: early_access
+  translation: 提前在线发表
+- id: join_students
+  translation: 学生咨询
+- id: join_collaboration
+  translation: 科研合作
+- id: join_email_tip
+  translation: 给实验室写信时，可以介绍哪些内容？

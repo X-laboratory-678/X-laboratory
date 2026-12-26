@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【中文】ADMM-based Coordinated Decentralized Voltage Control Meets Practical Communication Systems"
 ---
+
+不同区域的电压控制器如何借助实际通信网络开展协作？团队研究了基于交替方向乘子法的分散式电压协调控制。

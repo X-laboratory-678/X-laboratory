@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【英文】ADMM-based Coordinated Decentralized Voltage Control Meets Practical Communication Systems"
 ---
+
+This paper examines how local voltage controllers can coordinate over practical communication networks using the alternating direction method of multipliers.

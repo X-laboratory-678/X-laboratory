@@ -165,3 +165,9 @@ News entries have a day-precise date and a direct connection to the lab. The hom
 - Last reviewed: 2026-12-26
 - The admissions URL in `config/_default/params.yaml` points to the graduate school’s public notices index. The earlier general information URL led to a sign-in page during the 2026-12-26 review.
 - Accuracy boundary: this source describes university admissions. It does not establish an X-Laboratory vacancy, individual supervisor quota, scholarship, funding offer, or admission guarantee.
+
+## 2026-12-26 reader and editor update
+
+The bilingual publication overviews describe the research questions and methods in the 21 published catalog records, including the SSRN preprint. They are editorial summaries based on the original titles and accompanying bibliographic records. Use the DOI or paper link on the corresponding page for the primary publication. The December 2026 insulator paper retains the online-first date and co-authors from its existing entry. Dates for other records keep their original month or year precision.
+
+Faculty affiliation comes from the existing PI and university records. Monograms identify members who have no supplied portrait. Project graphics illustrate the three research areas. The project periods, commissioning organizations, public email, telephone and campus coordinates retain their existing values. The Join Us tabs organize the existing contact guidance without setting new admission conditions.

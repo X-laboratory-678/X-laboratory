@@ -27,3 +27,5 @@ links: []
 draft: false
 cmsTitle: "【英文】Multi-objective Reinforcement Learning Based Multi-microgrid System Optimisation Problem"
 ---
+
+This study uses multi-objective reinforcement learning to explore trade-offs in the coordinated operation of several microgrids.

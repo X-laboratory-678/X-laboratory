@@ -1,0 +1,25 @@
+{{- /* The primary research area determines the small diagram on each project. */ -}}
+{{- $area := "" -}}
+{{- with .Params.researchAreas }}{{ $area = index . 0 }}{{ end -}}
+<svg class="project-symbol" data-area="{{ $area }}" viewBox="0 0 108 98" width="108" height="98" aria-hidden="true" focusable="false">
+  {{- range slice 26 13 0 -}}
+    <g transform="translate(0 {{ . }})" class="project-symbol__layer">
+      <path class="project-symbol__edge" d="M7 32h94v9q0 3-5 6L61 66q-7 4-14 0L12 47q-5-3-5-6Z"/>
+      <path class="project-symbol__tile" d="M12 26 47 7q7-4 14 0l35 19q10 6 0 12L61 57q-7 4-14 0L12 38Q2 32 12 26Z"/>
+      <path fill="white" opacity=".15" d="M7 32q0 3 5 6l35 19q3 2 7 2v9q-4 0-7-2L12 47q-5-3-5-6Z"/>
+    </g>
+  {{- end }}
+  <g fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    {{- if eq $area "grid-monitoring-diagnosis" }}
+      <path d="M32 33h11l6-9 8 17 6-11 4 3h9M37 25a22 15 0 0 1 34 0M38 41a22 15 0 0 0 32 0"/>
+      <circle cx="32" cy="33" r="2" fill="white"/><circle cx="76" cy="33" r="2" fill="white"/>
+    {{- else if eq $area "power-forecasting-optimization" }}
+      <path d="M31 37q7-9 16-1t17 0 13-1M38 42q6-3 11 1t11 0 10-1M43 29a11 9 0 0 1 22 0M54 14v2m-15 2 3 2m24 0 3-2m-36 9h5m32 0h5"/>
+    {{- else }}
+      <path d="m35 32 19-12 19 12-19 12Z M35 32h38M54 20v24"/>
+      {{- range slice (slice 35 32) (slice 54 20) (slice 73 32) (slice 54 44) (slice 54 32) }}
+        <circle cx="{{ index . 0 }}" cy="{{ index . 1 }}" r="3.4" fill="currentColor"/>
+      {{- end }}
+    {{- end }}
+  </g>
+</svg>

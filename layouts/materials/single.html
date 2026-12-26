@@ -19,8 +19,8 @@
     <article class="misc-document materials-page book-posts">
       <header class="misc-document__header section">
         <div class="container stack">
-          <h1>{{ .Title }}</h1>
-          {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+          <h1 data-edit="title">{{ .Title }}</h1>
+          {{ with .Content }}<div class="prose" data-edit="body">{{ . }}</div>{{ end }}
         </div>
       </header>
 

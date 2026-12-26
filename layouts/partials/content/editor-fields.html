@@ -5,6 +5,20 @@
   {{- $value := "" -}}
   {{- if eq $key "body" -}}
     {{- $value = strings.TrimSpace $page.RawContent -}}
+  {{- else if eq $key "group" -}}
+    {{- $value = $page.Params.cohort | default $page.Params.category -}}
+  {{- else if eq $key "authors" -}}
+    {{- $names := slice -}}
+    {{- range $page.Params.authors -}}
+      {{- if reflect.IsMap . }}{{ $names = $names | append .name }}{{ else }}{{ $names = $names | append . }}{{ end -}}
+    {{- end -}}
+    {{- $value = delimit $names "\n" -}}
+  {{- else if eq $key "area" -}}
+    {{- with $page.Params.researchAreas }}{{ $value = index . 0 }}{{ end -}}
+  {{- else if eq $key "date" -}}
+    {{- $value = $page.Date.Format "2006-01-02" -}}
+  {{- else if eq $key "portrait" -}}
+    {{- $value = $page.Params.photoUpload | default "" -}}
   {{- else if eq $key "description" -}}
     {{- $value = $page.Description -}}
   {{- else if eq $key "title" -}}

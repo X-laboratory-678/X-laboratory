@@ -2,9 +2,9 @@
   <header class="area-intro">
     <div class="area-intro__heading">
       <img src="{{ "brand/grid-landscape.svg" | relURL }}" alt="" width="480" height="210">
-      <h1>{{ .Title }}</h1>
+      <h1 data-edit="title">{{ .Title }}</h1>
     </div>
-    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ with .Content }}<div class="prose" data-edit="body">{{ . }}</div>{{ end }}
   </header>
   {{- $projects := where (where site.RegularPages "Section" "projects") "Draft" false -}}
   {{- $papers := where (where site.RegularPages "Section" "publications") "Draft" false -}}
@@ -13,11 +13,11 @@
       {{- $area := . -}}
       {{- $relatedProjects := where $projects "Params.researchAreas" "intersect" (slice .Params.id) -}}
       {{- $relatedPapers := where $papers "Params.researchAreas" "intersect" (slice .Params.id) -}}
-      <article class="area-item">
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></h2>
-        <p>{{ .Description }}</p>
+      <article class="area-item" data-record="{{ .RelPermalink }}">
+        <h2><a href="{{ .RelPermalink }}"><span data-edit="displayTitle">{{ .Params.displayTitle | default .Title }}</span> <span aria-hidden="true">→</span></a></h2>
+        <p data-edit="description">{{ .Description }}</p>
         {{- if or $relatedProjects $relatedPapers }}
-          <nav aria-label="{{ .Title }}">
+          <nav aria-label="{{ .Params.displayTitle | default .Title }}">
             {{- with $relatedProjects }}
               <a href="{{ $area.RelPermalink }}#area-projects-heading">{{ len . }} {{ if eq (len .) 1 }}{{ i18n "project_count_one_label" }}{{ else }}{{ i18n "project_count_many_label" }}{{ end }}</a>
             {{- end }}

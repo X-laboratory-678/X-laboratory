@@ -53,6 +53,9 @@ def test_rejected_submissions
       "raw code" => current.merge("changes" => {"zh" => {"body" => "{{< figure >}}"}}),
       "no-op" => current.merge("changes" => {}),
       "bad address" => current.merge("changes" => {"common" => {"homepage" => "data:text/html,hi"}}),
+      "portrait path" => current.merge("changes" => {"common" => {"portrait" => "/uploads/not-owned.jpg"}}),
+      "truncated portrait" => current.merge("changes" => {"common" => {"portrait" => "data:image/jpeg;base64,/9j/AAAA"}}),
+      "fake portrait" => current.merge("changes" => {"common" => {"portrait" => "data:image/jpeg;base64,/9j/2Q=="}}),
       "half-valid pair" => current.merge("changes" => {"en" => {"title" => "New name"}, "zh" => {"role" => ""}}),
       "replacing a record" => current.merge("base" => "new"),
       "nested data" => current.merge("changes" => {"zh" => {"role" => {"id" => "sample"}}}),
@@ -127,3 +130,38 @@ def test_add_from_form
 end
 
 test_add_from_form
+
+def test_inline_batch
+  Dir.mktmpdir("lab-inline-") do |directory|
+    paths = editor_pair(directory)
+    page = %w[en zh].map { |lang| File.join(directory, "content/people/_index.#{lang}.md") }
+    page.each do |path|
+      File.write(path, "---\ntitle: Members\ntranslationKey: section-people\n---\n\nLab people\n")
+    end
+    member = editor_packet(paths)
+    index = editor_packet(page).merge("section" => "directories", "slug" => "people",
+      "changes" => {"en" => {"title" => "Lab Members"}})
+    batch = ->(*packets) { editor_action({"version" => 2, "edits" => packets}) }
+    original = (paths + page).map { |p| File.binread(p) }
+    [index.merge("base" => "old"), index.merge("slug" => "secrets"), member,
+     index.merge("changes" => {"zh" => {"title" => ""}}), index.merge("base" => "new")].each do |bad|
+      _, status = run_action(directory, "publish", batch.call(member, bad))
+      assert(!status.success?, "accepted a stale, duplicate or invalid batch")
+      assert((paths + page).map { |p| File.binread(p) } == original, "partial site update")
+    end
+    event = batch.call(member, index)
+    output, status = run_action(directory, "inspect", event)
+    assert(status.success? && output.include?("action=publish-bilingual"), output)
+    staged = output.lines.find { |line| line.start_with?("editor_paths=") }
+    expected = (paths + page).map { |file| file.delete_prefix(directory + "/") }
+    assert(staged && staged.delete_prefix("editor_paths=").split == expected, "unexpected files in publish job")
+    assert((paths + page).map { |p| File.binread(p) } == original, "review changed content")
+    output, status = run_action(directory, "publish", event)
+    assert(status.success?, output)
+    assert(read_metadata(page.first)["title"] == "Lab Members" &&
+      File.read(paths.last).include?("我研究配电网负荷预测。"), "incomplete batch")
+    assert(File.binread(page.last) == original.last && File.binread(paths.first) == original.first, "changed other language")
+  end
+end
+
+test_inline_batch

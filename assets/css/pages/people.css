@@ -1,7 +1,5 @@
 .people-board {
-  margin-top: var(--space-6);
   text-align: left;
-
 }
 
 .people-directory__intro {
@@ -16,6 +14,7 @@
 .people-directory__intro h1,
 .people-directory__intro p {
   margin: 0;
+  line-height: 1;
 }
 
 .people-directory__intro a {
@@ -28,7 +27,7 @@
 
 .people-group__header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: 0.45rem;
@@ -88,7 +87,6 @@
 .member-card--faculty {
   grid-template-columns: 140px minmax(0, 1fr);
   column-gap: 1.4rem;
-
 }
 
 .member-card__portrait,
@@ -98,7 +96,15 @@
 }
 
 .member-card__portrait {
+  display: block;
   grid-area: portrait;
+  text-decoration: none;
+}
+
+.member-card__portrait:hover {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 2px;
+  text-decoration: none;
 }
 
 .member-card__content {
@@ -148,8 +154,17 @@
 
 .member-card__role,
 .member-card__period,
+.member-card__affiliation,
 .member-card__interests {
   margin: 0;
+}
+
+.member-card--faculty .member-card__name {
+  font-size: 1.2rem;
+}
+
+.member-card__affiliation {
+  color: var(--color-muted);
 }
 
 .member-card__period {
@@ -174,13 +189,16 @@
 
 .member-card__links .person-links {
   margin-top: 0;
+  gap: 0.35rem;
   font-size: 0.9rem;
   font-weight: 400;
 }
 
 .member-card__links a {
-  display: inline-block;
-  padding: 0.2rem 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
   border: 1px solid #d8d8d8;
   border-radius: var(--radius-sm);
   color: var(--color-foreground);
@@ -189,6 +207,12 @@
 .member-card__links a:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  background: var(--color-notice-info);
+}
+
+.member-card__links .ui-icon {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .members-section--alumni,
@@ -494,8 +518,14 @@
   }
 
   .member-card__role,
+  .member-card__affiliation,
   .member-card__interests {
     font-size: 0.92rem;
+  }
+
+  .member-card__links a {
+    width: 2.55rem;
+    height: 2.55rem;
   }
 
   .person-profile__header {

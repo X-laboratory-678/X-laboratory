@@ -25,3 +25,5 @@ links: []
 draft: false
 cmsTitle: "【英文】An Automated Few-Shot Learning for Time-Series Forecasting in Smart Grid Under Data Scarcity"
 ---
+
+Historical observations are often limited when a new grid time series becomes available. This paper explores how to automate forecasting with only a few examples.

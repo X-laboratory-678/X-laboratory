@@ -5,5 +5,3 @@ translationKey: section-people
 aliases:
   - /people/
 ---
-
-Meet the researchers, students and [alumni](#people-group-alumni) of X-Laboratory.

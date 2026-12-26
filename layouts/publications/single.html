@@ -12,16 +12,16 @@
       {{- with $directory }}<a class="publication-profile__back" href="{{ .RelPermalink }}">← {{ i18n "back_to_publications" }}</a>{{ end -}}
       <header class="publication-profile__header stack">
         <p class="eyebrow">{{ partial "publication/type-label.html" .Params.publicationType }}</p>
-        <h1>{{ partial "publication/display-title.html" . }}</h1>
+        <h1 data-edit="displayTitle">{{ partial "publication/display-title.html" . }}</h1>
         <p class="publication-profile__authors">{{ partial "publication/authors.html" . }}</p>
-        <p class="publication-profile__venue">{{ with .Params.venue }}{{ . }} · {{ end }}{{ .Params.year }}</p>
+        <p class="publication-profile__venue">{{ with .Params.venue }}{{ . }} · {{ end }}{{ with partial "publication/date-info.html" . }}<time datetime="{{ .key }}">{{ .label }}</time>{{ end }}{{ if .Params.earlyAccess }} · {{ i18n "early_access" }}{{ end }}</p>
         {{ partial "publication/links.html" . }}
       </header>
 
       {{- with .Content -}}
         <section class="publication-profile__section" aria-labelledby="abstract-heading">
           <h2 id="abstract-heading">{{ i18n "abstract" }}</h2>
-          <div class="prose">{{ . }}</div>
+          <div class="prose" data-edit="body">{{ . }}</div>
         </section>
       {{- end -}}
 
