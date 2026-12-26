@@ -4,7 +4,7 @@ html {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.6;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.022em;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -15,9 +15,7 @@ html[lang="zh-CN"] {
 }
 
 body {
-  min-width: 20rem;
   margin: 0;
-  overflow-x: clip;
   overflow-wrap: anywhere;
   background: var(--color-background);
   text-align: left;
@@ -34,7 +32,9 @@ h3 {
 }
 
 h1 {
-  font-size: 2em;
+  font-size: var(--font-size-xl);
+  line-height: 1.1;
+  margin-bottom: 1rem;
 }
 
 h2 {
@@ -64,6 +64,7 @@ a:visited {
 a:hover,
 a:focus-visible {
   color: var(--color-accent-strong);
+  text-decoration: underline;
 }
 
 button,
@@ -119,6 +120,7 @@ img {
   *::before,
   *::after {
     scroll-behavior: auto;
-    transition-duration: 0.01ms !important;
+    /* A nonzero duration also transitions inherited visibility and delays keyboard focus. */
+    transition-duration: 0s !important;
   }
 }

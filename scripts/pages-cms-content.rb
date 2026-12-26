@@ -47,6 +47,8 @@ rescue JSON::ParserError => error
   fail_with("the Pages CMS payload is invalid JSON: #{error.message}")
 end
 
+require_relative "editor"
+
 def current_action_context
   data = payload
   repository = data["repository"] || {}
@@ -61,6 +63,7 @@ def current_action_context
   end
 
   action = data.dig("action", "name").to_s
+  return editor_context(data) if action == "publish-edit"
   unless ["create-bilingual-draft", "publish-bilingual"].include?(action)
     fail_with("unknown action #{action.inspect}")
   end
@@ -176,11 +179,14 @@ def emit_outputs(context)
   end
 end
 
-def repository_config
-  config = safe_yaml(File.read(".pages.yml", encoding: "UTF-8"), ".pages.yml")
-  config.fetch("content") { fail_with(".pages.yml has no content collections") }
+def pages_config
+  safe_yaml(File.read(".pages.yml", encoding: "UTF-8"), ".pages.yml")
 rescue Errno::ENOENT
   fail_with(".pages.yml is missing")
+end
+
+def repository_config
+  pages_config.fetch("content") { fail_with(".pages.yml has no content collections") }
 end
 
 def collection_config(collection)
@@ -370,6 +376,13 @@ def publish_pair(context)
 end
 
 def audit_configuration
+  submit = pages_config.fetch("actions", []).find { |item| item["name"] == "publish-edit" }
+  fail_with("missing or incomplete Pages CMS submission action") unless
+    submit && submit["scope"] == "sidebar" && submit["workflow"] == "pages-cms-content.yml" &&
+    submit.fetch("ref", "current") == "current" && submit["confirm"].is_a?(Hash) &&
+    submit.fetch("fields", []).any? { |field|
+      field["name"] == "submission" && field["type"] == "textarea" && field["required"] == true
+    }
   expected = COLLECTIONS.keys.sort
   configured = repository_config
   configured_names = configured.map { |entry| entry["name"] }.sort
@@ -435,7 +448,7 @@ def audit_configuration
       checked += 1
     end
   end
-  puts "Pages CMS configuration audit passed (10 collections, 9 create actions, #{checked} labeled bilingual records)."
+  puts "Pages CMS configuration audit passed (10 collections, 9 create actions, 1 submission action, #{checked} labeled bilingual records)."
 end
 
 command = ARGV.fetch(0, "")
@@ -450,13 +463,14 @@ end
 context = current_action_context
 case command
 when "inspect"
+  apply_editor_packet(context, write: false) if context.key?("section")
   emit_outputs(context)
 when "create"
   fail_with("the selected action is not create-bilingual-draft") unless context["action"] == "create-bilingual-draft"
   generate_draft_pair(context)
 when "publish"
   fail_with("the selected action is not publish-bilingual") unless context["action"] == "publish-bilingual"
-  publish_pair(context)
+  context.key?("section") ? apply_editor_packet(context, write: true) : publish_pair(context)
 else
   fail_with("usage: pages-cms-content.rb inspect|create|publish|prepare-people|audit-config")
 end

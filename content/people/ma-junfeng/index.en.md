@@ -5,7 +5,7 @@ id: ma-junfeng
 translationKey: people-ma-junfeng
 aliases:
   - /people/ma-junfeng/
-role: Master Student (Year 1)
+role: Master’s Student (Year 1)
 category: master
 cohort: year1
 status: current

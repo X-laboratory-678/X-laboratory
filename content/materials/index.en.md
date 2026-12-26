@@ -1,11 +1,12 @@
 ---
-title: Materials
-description: Verified materials and learning resources from X-Laboratory.
+title: Reading Lists
+description: Browse papers and download BibTeX citations by research area.
 translationKey: materials
 id: materials
-summary: Verified laboratory materials and learning resources.
+summary: X-Laboratory
 categories: []
 draft: false
+aliases:
+  - /resources/
+  - /docs/resources/
 ---
-
-Verified laboratory materials and learning resources will be listed here with their dates, categories, tags, summaries, and public links when available.

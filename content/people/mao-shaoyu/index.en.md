@@ -5,7 +5,7 @@ id: mao-shaoyu
 translationKey: people-mao-shaoyu
 aliases:
   - /people/mao-shaoyu/
-role: Master Student (Year 3)
+role: Master’s Student (Year 3)
 category: master
 cohort: year3
 status: current

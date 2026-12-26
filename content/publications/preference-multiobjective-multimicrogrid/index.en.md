@@ -16,6 +16,7 @@ year: 2022
 publicationType: journal
 publicationStatus: published
 doi: 10.1007/s12293-022-00357-w
+paperUrl: https://ore.exeter.ac.uk/articles/journal_contribution/Preference_based_multi-objective_reinforcement_learning_for_multi-microgrid_system_optimization_problem_in_smart_grid/29784323
 bibtex: citation.bib
 selected: false
 researchAreas:

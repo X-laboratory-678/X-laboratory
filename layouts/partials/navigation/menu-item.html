@@ -11,14 +11,14 @@
 {{- $active := or $matchesPage ($page.HasMenuCurrent "main" $entry) -}}
 <li{{ if $active }} class="active"{{ end }}>
   {{- if $children -}}
-    <strong>{{ $label }}</strong>
+    <strong>{{ if $entry.URL }}<a href="{{ $entry.URL }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end }}</strong>
     <ul>
       {{- range $children -}}
         {{- partial "navigation/menu-item.html" (dict "page" $page "entry" .) -}}
       {{- end -}}
     </ul>
   {{- else if $entry.URL -}}
-    <a href="{{ $entry.URL }}"{{ if $matchesPage }} aria-current="page"{{ end }}>{{ $label }}</a>
+    <a href="{{ $entry.URL }}"{{ if $matchesPage }} aria-current="page"{{ else if and $entry.Page ($entry.Page.IsAncestor $page) }} aria-current="location"{{ end }}>{{ $label }}</a>
   {{- else -}}
     <span>{{ $label }}</span>
   {{- end -}}

@@ -243,10 +243,11 @@ def test_native_alumni_creation
   end
 end
 
+require_relative "test-editor"
 test_native_person_creation
 test_native_alumni_creation
 test_publish_success_and_rejections
 test_create_all_nine_collections
-puts "Pages CMS action tests passed (native People drafts, 9 draft actions, publish and safe rejections)."
+puts "Pages CMS action tests passed (native People drafts, 9 draft actions, editor submissions and safe rejections)."
 
 

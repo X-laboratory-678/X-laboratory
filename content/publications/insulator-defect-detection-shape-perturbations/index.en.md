@@ -16,6 +16,8 @@ labMembers:
 venue: IEEE Transactions on Power Delivery
 year: 2026
 date: 2026-12-15
+publicationStatus: published
+publicationMonth: 12
 publicationType: journal
 doi: 10.1109/TPWRD.2026.3763225
 paperUrl: https://ieeexplore.ieee.org/document/11844123/

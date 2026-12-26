@@ -1,11 +1,12 @@
 ---
-title: 资料
-description: X-Laboratory 经过核实的资料与学习资源。
+title: 专题阅读
+description: 按研究方向查找论文，下载 BibTeX 引文。
 translationKey: materials
 id: materials
-summary: 经过核实的实验室资料与学习资源。
+summary: X-Laboratory
 categories: []
 draft: false
+aliases:
+  - /resources/
+  - /docs/resources/
 ---
-
-经过核实的实验室资料与学习资源将在此列出，包括日期、分类、标签、简介和公开链接。

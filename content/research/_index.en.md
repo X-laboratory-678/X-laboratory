@@ -1,9 +1,10 @@
 ---
-title: Research
+title: "Research Areas"
 description: Three connected areas frame our work on artificial intelligence and modern power systems.
 translationKey: section-research
 aliases:
+  - /landscape-analysis/
   - /research/
 ---
 
-Our research spans artificial intelligence and large models, power forecasting and collaborative optimization, and grid monitoring and fault diagnosis. Each area highlights related projects and publications.
+How much electricity will a network need, which resources should supply it, and how can operators spot a fault? We approach these questions through forecasting, optimization and the analysis of grid measurements.

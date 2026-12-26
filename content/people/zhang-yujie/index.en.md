@@ -5,7 +5,7 @@ id: zhang-yujie
 translationKey: people-zhang-yujie
 aliases:
   - /people/zhang-yujie/
-role: Master Student (Year 3)
+role: Master’s Student (Year 3)
 category: master
 cohort: year3
 status: current

@@ -5,7 +5,7 @@ id: zheng-zeyang
 translationKey: people-zheng-zeyang
 aliases:
   - /people/zheng-zeyang/
-role: Master Student (Year 2)
+role: Master’s Student (Year 2)
 category: master
 cohort: year2
 status: current

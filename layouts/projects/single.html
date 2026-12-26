@@ -4,10 +4,10 @@
     <div class="container stack">
       {{- with $directory }}<a class="text-link text-link--back" href="{{ .RelPermalink }}">{{ i18n "back_to_projects" }}</a>{{ end -}}
       <header class="project-profile__header stack">
-        <p class="eyebrow">{{ i18n "project" }}</p>
         <h1>{{ .Title }}</h1>
         {{- with .Params.summary }}<p class="project-profile__summary">{{ . }}</p>{{ end }}
         <dl class="project-facts">
+          {{- with .Params.partner }}<div><dt>{{ i18n "project_partner" }}</dt><dd>{{ . }}</dd></div>{{ end }}
           {{- with partial "project/period.html" . }}<div><dt>{{ i18n "project_period" }}</dt><dd>{{ . }}</dd></div>{{ end }}
           {{- with .Params.people }}
             <div><dt>{{ i18n "project_people" }}</dt><dd><ul>{{ range . }}{{ with partial "content/resolve-by-id.html" (dict "site" site "section" "people" "id" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul></dd></div>

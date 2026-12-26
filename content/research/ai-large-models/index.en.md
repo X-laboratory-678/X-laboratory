@@ -4,12 +4,12 @@ id: ai-large-models
 translationKey: research-ai-large-models
 aliases:
   - /research/ai-large-models/
-description: Applications of artificial intelligence and large-model technologies in power-system research.
+description: "We study how learning algorithms can use limited observations to forecast demand and guide operating decisions."
 weight: 10
 draft: false
 cmsTitle: "【英文】Artificial Intelligence & Large Models"
 ---
 
-This area examines applications of artificial intelligence and large-model technologies in power-system research.
+Our forecasting research examines how models learn from a small number of time series. In energy storage and microgrids, we study how reinforcement learning adapts control decisions as demand and operating conditions change.
 
-Related work includes research on a large-language-model-empowered research and innovation platform for smart grids.
+A related project explores how researchers can use large language models to work with smart grid data.

@@ -13,14 +13,14 @@ The public site uses Hugo Extended with custom layouts, Markdown Leaf Page Bundl
 
 English is published at `/`; Simplified Chinese is published at `/zh/`. Content-specific resources remain inside their Page Bundle. Shared categories, status values, research IDs, and ordering live under `data/`.
 
-V2 uses a hierarchical Hugo menu. People, Research, Events, Resources, and Tools are enabled top-level groups. Events, Resources, Tools, and Materials now have layouts that list verified CMS-managed records. Event series pages remain site structure; specific event records are selected by their `series` field. Tools are Projects with `projectType: tool`. The disclosure behavior is progressively enhanced with native JavaScript and retains a complete no-JavaScript link fallback.
+The sidebar groups Home, Research, Events and Resources. The navigation works without JavaScript. Search loads a language-specific index on demand. News combines dated announcements and published articles, while Talks also lists events entered through News.
 
-`/admin/` is a small landing page that links to the hosted Pages CMS app on the `main` branch and retains the Cloudflare Worker editor as a fallback. The Pages CMS schema is in `.pages.yml`. The former Sveltia configuration remains in `static/admin/config.yml` for reference and is not the active entry. The Pages CMS GitHub App is installed on this repository only. See `docs/cms-setup.md` for permissions, supported operations, and publishing behavior.
+At `/admin/`, contributors edit a local copy and share a proposal link or file. The hosted Pages CMS project has a **发布改稿** action for maintainers. See [the Chinese guide](editing.zh.md), [publishing](cms-setup.md) and [the architecture record](architecture.md).
 
 ## Content Authority
 
 - People, Publications, Projects, Research, and News are authoritative in `content/`.
-- Grants and Opportunities have production directories, but currently contain no verified production records; their example bundles are drafts only.
+- Research Support lists project partners. Graduate Admissions links to university notices. Separate grants and openings appear only when published. Reading Lists and BibTeX downloads come from the paper bundles.
 - Stable IDs and bundle paths are relationship keys; display names and titles are not.
 - Project `people` and `publications`, Publication `labMembers`, and News relationship fields define their respective links.
 - Homepage summaries and related-content lists are generated from these authoritative bundles.
@@ -33,7 +33,7 @@ V2 uses a hierarchical Hugo menu. People, Research, Events, Resources, and Tools
 
 `.github/workflows/pages.yml` runs on pull requests targeting `main`, pushes to `main`, and manual dispatch. It first checks bilingual content bundles, then reads the pinned Hugo version and runs the strict production build and `scripts/audit-site.py`. Pull requests do not upload or deploy an artifact. Only pushes to `main` and manual dispatches against `main` upload `public/` as a Pages artifact and deploy it to the `github-pages` environment.
 
-The dynamic Pages URL is important: templates and content must not hard-code the domain or `/X-laboratory/` base path. Do not create a `gh-pages` branch or manually upload generated files.
+Templates use the base URL supplied by GitHub Pages. The reviewed-proposal workflow audits the updated files before committing the English/Chinese pair. The production action deploys the same artifact without a separate branch or manual upload.
 
 ## Quality Gates
 
@@ -59,7 +59,7 @@ Required result: zero Hugo warnings and zero audit critical errors. Also review 
 - No approved PI portrait is available; the site intentionally uses its neutral fallback.
 - No custom domain is configured.
 - Pages CMS sign-in is active for authorized GitHub users; email collaborators can be invited by a repository maintainer. GitHub repository writers can read and modify source code outside the editor.
-- The current Pages CMS configuration edits existing records only. Create, rename, and delete are disabled; only People portraits support uploads. Other existing image paths are read-only.
+- Pages CMS supports nine draft actions, the Chinese-first member form and reviewed proposal submissions. Rename and delete are disabled. Only People portraits support uploads.
 - Pages CMS saves directly to the selected branch. The production entry selects main, so every save starts the build and deployment workflow. A failed build leaves the commit in Git and the public site on its last successful version.
 - No analytics are configured.
 - Search Console registration is optional and has not been performed.

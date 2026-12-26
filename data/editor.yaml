@@ -1,0 +1,95 @@
+# Only the listed fields are passed to the public editing form. Identity, file
+# names, workflow paths and draft states are never taken from form fields.
+sections:
+  people:
+    label: 成员资料
+    create:
+      label: 新增成员
+      common: [group, email, homepage]
+      fields: [title, researchInterests, body]
+    fields: [title, role, researchInterests, researchInterestsDescription, body, alumniNext]
+    common: [email, homepage, github, googleScholar]
+  home:
+    label: 首页
+    fields: [hero.description, notices.recruitment, notices.focus]
+  publications:
+    label: 论文
+    create:
+      label: 新增论文
+      common: [title, authors, venue, publicationType, year, publicationMonth, area, doi, paperUrl, code]
+      fields: [displayTitle, body]
+    fields: [displayTitle, body]
+    common: [paperUrl, code]
+  projects:
+    label: 科研项目
+    fields: [title, summary, body, partner]
+  news:
+    label: 实验室动态
+    create:
+      label: 新增动态
+      common: [date, category]
+      fields: [title, summary, body]
+    fields: [title, summary, body]
+  research:
+    label: 研究方向
+    fields: [description, body]
+  join:
+    label: 加入我们
+    fields: [description, body]
+  admissions:
+    label: 研究生招生
+    fields: [body]
+  contact:
+    label: 联系我们
+    fields: [body]
+fields:
+  group:
+    label: 成员类别
+    kind: select
+    options: {year1: 硕士一年级, year2: 硕士二年级, year3: 硕士三年级, phd: 博士研究生, postdoc: 博士后, undergraduate: 本科生, ra: 研究助理, visitor: 访问成员}
+    limit: 20
+    required: true
+  date: {label: 动态日期, kind: date, limit: 10, required: true}
+  category:
+    label: 动态类别
+    kind: select
+    options: {announcement: 公告, event: 学术活动, award: 奖项, publication: 论文发表, media: 媒体报道, other: 其他}
+    limit: 20
+    required: true
+  authors: {label: 作者名单, tip: 按原文顺序输入，每行一位作者。, kind: lines, limit: 2000, rows: 4, required: true}
+  venue: {label: 期刊、会议或预印本平台, limit: 250, required: true}
+  publicationType:
+    label: 论文类型
+    kind: select
+    options: {journal: 期刊论文, conference: 会议论文, preprint: 预印本}
+    limit: 20
+    required: true
+  area:
+    label: 主要研究方向
+    kind: select
+    options: {ai-large-models: 人工智能与大模型, power-forecasting-optimization: 源荷预测与协同优化, grid-monitoring-diagnosis: 电网监测与故障诊断}
+    limit: 60
+    required: true
+  year: {label: 发表年份, kind: number, min: 1900, max: 2100, limit: 4, required: true}
+  publicationMonth: {label: 发表月份, tip: 只知道年份时请留空。, kind: number, min: 1, max: 12, limit: 2}
+  doi: {label: DOI, limit: 240, tip: 可以粘贴完整的 doi.org 链接。}
+  title: {label: 标题, limit: 240, required: true}
+  role: {label: 身份或职务, limit: 120, required: true}
+  researchInterests: {label: 研究方向, kind: lines, rows: 3, limit: 1000, tip: 每行一项，成员列表展示前 3 项。}
+  researchInterestsDescription: {label: 研究方向补充说明, kind: text, rows: 3, limit: 2000}
+  body: {label: 正文, kind: text, rows: 6, limit: 6000, tip: 直接输入文字，空一行开始新段落。}
+  alumniNext: {label: 毕业去向, limit: 280}
+  email: {label: 公开邮箱, kind: email, limit: 254}
+  homepage: {label: 个人主页, kind: url, limit: 450}
+  googleScholar: {label: Google Scholar, kind: url, limit: 450}
+  github: {label: GitHub 主页, kind: url, limit: 450}
+  hero.description: {label: 实验室介绍, kind: text, rows: 5, limit: 1500, required: true}
+  notices.recruitment: {label: 蓝色栏 · 加入与合作, kind: text, rows: 3, limit: 500, required: true}
+  notices.focus: {label: 红色栏 · 项目聚焦, kind: text, rows: 3, limit: 500, tip: 留空即可隐藏这个栏目。}
+  description: {label: 页面简介, kind: text, rows: 3, limit: 600, required: true}
+  summary: {label: 摘要, kind: text, rows: 3, limit: 800, required: true}
+  displayTitle: {label: 页面显示标题, limit: 350, tip: 留空使用论文原题，引用中的原题保持不变。}
+  partner: {label: 支持或委托单位, limit: 240, required: true}
+  paperUrl: {label: 论文链接, kind: url, limit: 500}
+  code: {label: 代码仓库链接, kind: url, limit: 500}
+reject: ["待填写", "占位内容", "正在建设", "建设中", "待补充", "未经核实", "核实后发布", "under construction", "under development", "coming soon", "lorem ipsum", "placeholder", "add the abstract or publication notes here", "add the complete news item here"]

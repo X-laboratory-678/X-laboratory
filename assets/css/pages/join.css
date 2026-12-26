@@ -3,7 +3,7 @@
 }
 
 .join-page__header .stack {
-  max-width: var(--content-narrow);
+  max-width: var(--content-max);
   gap: var(--space-4);
 }
 
@@ -24,12 +24,14 @@
 }
 
 .join-research-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
 }
 
 .join-research-card {
-  padding-top: var(--space-5, var(--space-6));
-  border-top: 0.2rem solid var(--color-accent);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  gap: var(--space-2);
 }
 
 .join-research-card p,
@@ -38,7 +40,7 @@
 }
 
 .join-page__content {
-  max-width: var(--content-narrow);
+  max-width: var(--content-max);
 }
 
 .join-page__content h2:not(:first-child) {
@@ -66,7 +68,7 @@
 }
 
 .admissions-callout {
-  max-width: var(--content-narrow);
+  max-width: var(--content-max);
   background: var(--color-surface);
 }
 

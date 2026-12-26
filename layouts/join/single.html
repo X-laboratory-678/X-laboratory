@@ -7,7 +7,6 @@
   <article class="join-page">
     <header class="join-page__header section">
       <div class="container stack">
-        <p class="eyebrow">{{ i18n "nav_join" }}</p>
         <h1>{{ .Title }}</h1>
         <p>{{ .Description }}</p>
       </div>
@@ -17,7 +16,6 @@
       <div class="container">
         <header class="section__header">
           <h2 id="join-research-heading">{{ i18n "join_research_fit" }}</h2>
-          <p>{{ i18n "join_research_fit_intro" }}</p>
         </header>
         <div class="grid join-research-grid">
           {{- range $researchRoot.Pages.ByWeight -}}

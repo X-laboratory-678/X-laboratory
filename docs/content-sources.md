@@ -10,13 +10,13 @@ The expanded public research dossier is maintained at [`docs/jiangjiao-xu-resear
 - Stable ID: `jiangjiao-xu`
 - Primary source: Shanghai University of Electric Power, Division of Electrical Engineering official faculty profile
 - URL: <https://dqxb.shiep.edu.cn/31/5c/c6639a274780/page.htm>
-- Last reviewed: 2026-07-20
+- Last reviewed: 2026-12-26
 
 ### Imported facts
 
 - Chinese and English names
 - Master's-supervisor role
-- Current site title: Associate Professor / 副教授, assigned at the site user's request. The university profile previously reviewed for this register listed Lecturer / 讲师.
+- The university lists the title 副教授 (Associate Professor). The 2026-12-26 review confirmed the concurrent Tongji appointment in 2025–2027, over 30 articles as first or corresponding author, and 10 IEEE Transactions articles.
 - Electrical Engineering affiliation at Shanghai University of Electric Power
 - Public institutional email
 - Durham University PhD, completed in 2019
@@ -93,6 +93,16 @@ The DOI records resolve to the publisher landing pages recorded in the expanded 
 - Source: user-provided screenshot of the publisher record, <https://ieeexplore.ieee.org/document/11844123/>.
 - The screenshot shows the title, five authors in order, journal, DOI `10.1109/TPWRD.2026.3763225`, pages 1–12, and the Early Access publication date of 2026-12-15. Volume and issue are omitted pending final issue assignment.
 
+### Conference records reviewed on 2026-12-26
+
+The following Crossref records match the titles, ordered authors, years and page ranges in the conference bibliography. Both translations and the corresponding BibTeX files now carry the registered DOIs.
+
+- [EMO 2021](https://api.crossref.org/works/10.1007/978-3-030-72062-9_54) · 684–696
+- [ISGT-Europe 2016](https://api.crossref.org/works/10.1109/isgteurope.2016.7856209) · 1–5
+- [SMC 2021](https://api.crossref.org/works/10.1109/smc52423.2021.9658699) · 1418–1423
+
+IEEE Xplore also returned the matching [ICC Workshops 2017 paper](https://ieeexplore.ieee.org/document/7962774/). The EMO chapter links to the [authors’ arXiv version](https://arxiv.org/abs/2103.06380). The journal paper also links to the [University of Exeter repository](https://ore.exeter.ac.uk/articles/journal_contribution/Preference_based_multi-objective_reinforcement_learning_for_multi-microgrid_system_optimization_problem_in_smart_grid/29784323). Both Springer titles have registered DOIs, although the publisher returned HTTP 503 during this review. The [2022 journal record](https://api.crossref.org/works/10.1007/s12293-022-00357-w) confirms its existing citation.
+
 ## Research Areas and Projects
 
 - Primary source: Shanghai University of Electric Power, Division of Electrical Engineering official faculty profile, <https://dqxb.shiep.edu.cn/31/5c/c6639a274780/page.htm>
@@ -109,17 +119,17 @@ The three public Research pages are concise editorial summaries of the profile's
 
 Status is an internal editorial inference from the listed period as reviewed on 2026-07-20: a period ending in or before 2025 is represented as `completed`, while the 2025–2026 project is represented as `active`. Public cards prioritize the verified period and do not display an inferred status badge.
 
-No amount, grant number, expanded team, method, dataset, deployment, outcome, patent, impact statement, hero image, or external resource was imported. A shared Research Area indicates topic only. The commissioning or funding organization remains part of the official Chinese title; a separate funder schema was intentionally not added because the source set is small and does not provide consistently structured funder metadata. The East China project does not claim a project-to-publication relationship because the public sources do not explicitly establish it.
+The table retains the full original project titles. Public pages separate the organization into a localized `partner` field. Short English titles and summaries describe the scope of each project. They make no claims about award amounts, deployment or results. Related papers use explicit record relationships.
 
 ## Grants and Opportunities
 
 No production Grant or laboratory-specific Opportunity record is currently published. Existing Project titles that mention a commissioning or funding organization do not establish a separate verified Grant record, role, award number, amount, or exact award period. General university admissions guidance does not establish an X-Laboratory vacancy, quota, scholarship, funding commitment, eligibility rule, or deadline.
 
-The bilingual Grants and Opportunities directories therefore render explicit empty states. `example-grant` and `example-opportunity` are draft-only layout fixtures containing registered placeholders; they are excluded from production and must never be cited as laboratory activity. A production record requires the sources listed in `docs/missing-information.md`, with provenance added here before publication.
+Research Support draws its project partners and years from the three listed projects. Graduate Admissions links to the university notices. The draft grant and opportunity fixtures stay out of production.
 
 ## News Sources
 
-All production News items require a reliable source, a day-precise event or first-publication date, and a direct relationship to Jiangjiao Xu or an existing X-Laboratory entity. Last reviewed: 2026-07-20.
+News entries have a day-precise date and a direct connection to the lab. The homepage and archive also link to published papers at their actual year, month or day precision. Related announcements take precedence over duplicate publication entries. The event directory includes news categorized as events.
 
 ### `2025-10-10-virtual-power-plant-talk`
 
@@ -150,8 +160,8 @@ All production News items require a reliable source, a day-precise event or firs
 ## Official Admissions Information
 
 - Source: Shanghai University of Electric Power official Admissions Information index
-- URL: <https://xxgk.shiep.edu.cn/525/list1.htm>
+- URL: <https://yjsc.shiep.edu.cn/948/list.htm>
 - Scope: university graduate-admissions notices and policies
-- Last reviewed: 2026-07-20
-- Maintenance decision: the stable index is configured once in `config/_default/params.yaml`, rather than embedding a year-specific notice in Join Us content.
+- Last reviewed: 2026-12-26
+- The admissions URL in `config/_default/params.yaml` points to the graduate school’s public notices index. The earlier general information URL led to a sign-in page during the 2026-12-26 review.
 - Accuracy boundary: this source describes university admissions. It does not establish an X-Laboratory vacancy, individual supervisor quota, scholarship, funding offer, or admission guarantee.

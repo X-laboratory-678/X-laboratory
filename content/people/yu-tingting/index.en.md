@@ -5,7 +5,7 @@ id: yu-tingting
 translationKey: people-yu-tingting
 aliases:
   - /people/yu-tingting/
-role: Master Student (Year 1)
+role: Master’s Student (Year 1)
 category: master
 cohort: year1
 status: current

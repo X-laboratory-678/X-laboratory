@@ -1,120 +1,80 @@
 {{ define "main" }}
-  {{- $publications := where .Pages "Draft" false -}}
-  {{- $publications = sort $publications "Params.year" "desc" -}}
-  {{- $toAppear := slice -}}
-  {{- $inPress := slice -}}
-  {{- $technicalReports := slice -}}
-  {{- $published := slice -}}
-  {{- range $publications -}}
-    {{- $status := lower (replace (replace (printf "%v" (.Params.status | default .Params.publicationStatus | default "")) "_" "-") " " "-") -}}
-    {{- $publicationType := lower (replace (replace (printf "%v" (.Params.publicationType | default "")) "_" "-") " " "-") -}}
-    {{- if or (eq $status "to-appear") (eq $status "toappear") (eq $publicationType "to-appear") (eq $publicationType "toappear") -}}
-      {{- $toAppear = $toAppear | append . -}}
-    {{- else if or (eq $status "in-press") (eq $status "inpress") (eq $publicationType "in-press") (eq $publicationType "inpress") -}}
-      {{- $inPress = $inPress | append . -}}
-    {{- else if or (eq $status "technical-report") (eq $status "report") (eq $publicationType "technical-report") (eq $publicationType "report") -}}
-      {{- $technicalReports = $technicalReports | append . -}}
-    {{- else -}}
-      {{- $published = $published | append . -}}
-    {{- end -}}
-  {{- end -}}
+  {{- $papers := where .Pages "Draft" false -}}
+  {{- $papers = sort (sort $papers "Params.publicationMonth" "desc") "Params.year" "desc" -}}
   {{- $years := slice -}}
-  {{- range $published -}}
-    {{- if not (in $years .Params.year) -}}{{- $years = $years | append .Params.year -}}{{- end -}}
+  {{- $types := slice -}}
+  {{- $groups := newScratch -}}
+  {{- $numbers := newScratch -}}
+  {{- range $paper := $papers -}}
+    {{- $year := printf "%v" $paper.Params.year -}}
+    {{- $type := $paper.Params.publicationType -}}
+    {{- $years = $years | append $year -}}
+    {{- $types = $types | append $type -}}
+    {{- $group := $year -}}
+    {{- $status := $paper.Params.publicationStatus | default $paper.Params.status -}}
+    {{- if in (slice "preprint" "submitted") $status -}}
+      {{- $group = "preprint" -}}
+    {{- else if in (slice "accepted" "in-press") $status -}}
+      {{- $group = $status -}}
+    {{- end -}}
+    {{- $groups.Add $group (slice $paper) -}}
+    {{- $numbers.Add $type 1 -}}
   {{- end -}}
+  {{- $years = uniq $years -}}
+  {{- $types = uniq $types -}}
 
-  <header class="publication-directory__header section">
-    <div class="container stack">
-      <h1>{{ .Title }}</h1>
-      <div class="prose">{{ .Content }}</div>
-    </div>
+  <header class="publication-directory__header">
+    <h1>{{ .Title }}</h1>
   </header>
+  <div class="publication-directory" data-publication-directory data-count-one="{{ i18n "publication_count_one" }}" data-count-many="{{ i18n "publication_count_many" }}">
+    <div class="publication-guide">
+      <p>{{ i18n "publication_filter_legend" }}</p>
+      <form class="publication-filters" data-publication-filters hidden aria-label="{{ i18n "publication_filter" }}">
+        <select aria-label="{{ i18n "filter_year" }}" data-publication-filter="year">
+          <option value="">{{ i18n "filter_all_years" }}</option>
+          {{ range $years }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+        </select>
+        <select aria-label="{{ i18n "filter_type" }}" data-publication-filter="type">
+          <option value="">{{ i18n "filter_all_types" }}</option>
+          {{ range $types }}<option value="{{ . }}">{{ partial "publication/type-label.html" . }}</option>{{ end }}
+        </select>
+        <select aria-label="{{ i18n "filter_research_area" }}" data-publication-filter="research">
+          <option value="">{{ i18n "filter_all_research_areas" }}</option>
+          {{ range (site.GetPage "/research").Pages.ByWeight }}<option value="{{ .Params.id }}">{{ .Title }}</option>{{ end }}
+        </select>
+        <button type="button" class="publication-filters__reset" data-publication-reset>{{ i18n "reset_filters" }}</button>
+        <output data-publication-count aria-live="polite"></output>
+      </form>
+    </div>
 
-  <div class="publication-directory publication-board container" data-publication-directory data-count-one="{{ i18n "publication_count_one" }}" data-count-many="{{ i18n "publication_count_many" }}">
-    {{- with $publications -}}
-      {{- $statusGroups := slice
-        (dict "id" "to-appear" "title" (i18n "publication_group_to_appear") "pages" $toAppear)
-        (dict "id" "in-press" "title" (i18n "publication_group_in_press") "pages" $inPress)
-        (dict "id" "technical-report" "title" (i18n "publication_group_technical_report") "pages" $technicalReports)
-      -}}
-      {{- if or $toAppear $inPress $technicalReports -}}
-      <div class="publication-status-groups">
-        {{- range $statusGroups -}}
-          {{- $statusGroup := . -}}
-          {{- with $statusGroup.pages -}}
-            <section class="publication-status-group publication-section" data-publication-group="{{ $statusGroup.id }}" aria-labelledby="publication-{{ $statusGroup.id }}-heading">
-              <h2 id="publication-{{ $statusGroup.id }}-heading">{{ $statusGroup.title }}</h2>
-              <ul class="publication-list">
-                {{- range . -}}
-                  <li data-publication-item data-year="{{ .Params.year }}" data-type="{{ .Params.publicationType }}" data-research-areas="{{ delimit .Params.researchAreas " " }}">
-                    {{ partial "publication/directory-item.html" . }}
-                  </li>
-                {{- end -}}
-              </ul>
-            </section>
-          {{- end -}}
-        {{- end -}}
-      </div>
-      {{- end -}}
-
-      <div class="publication-years">
-        {{- range $years -}}
-          {{- $year := . -}}
-          {{- $yearPublications := where $published "Params.year" $year -}}
-          {{- $journals := where $yearPublications "Params.publicationType" "journal" -}}
-          {{- $conferences := where $yearPublications "Params.publicationType" "conference" -}}
-          {{- $otherPublications := slice -}}
-          {{- range $yearPublications -}}
-            {{- if and (ne .Params.publicationType "journal") (ne .Params.publicationType "conference") -}}
-              {{- $otherPublications = $otherPublications | append . -}}
+    {{- $order := (slice "accepted" "in-press") | append $years | append "preprint" -}}
+    {{- range $key := $order -}}
+      {{- with $groups.Get $key -}}
+        {{- $entries := . -}}
+        {{- $annual := in $years $key -}}
+        <section class="publication-year" data-publication-group="{{ $key }}"{{ if $annual }} data-publication-year="{{ $key }}"{{ end }} aria-labelledby="year-{{ $key }}">
+          <h2 id="year-{{ $key }}">{{ if $annual }}{{ $key }}{{ else }}{{ i18n (printf "publication_group_%s" (replace $key "-" "_")) }}{{ end }}</h2>
+          {{- range $type := $types -}}
+            {{- with where $entries "Params.publicationType" $type }}
+              <div class="publication-venue-group" data-publication-group="{{ $key }}-{{ $type }}">
+                {{- if ne $key $type -}}
+                  <h3><svg viewBox="0 0 24 24" aria-hidden="true" class="cola-inline-icon"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg> {{ partial "publication/type-label.html" $type }}</h3>
+                {{- end }}
+                <ul class="publication-list">
+                  {{- range . -}}
+                    <li data-publication-item data-year="{{ .Params.year }}" data-type="{{ $type }}" data-research-areas="{{ delimit (.Params.researchAreas | default slice) " " }}">
+                      <span class="publication-number" aria-hidden="true">{{ upper (substr $type 0 1) }}{{ $numbers.Get $type }}</span>
+                      {{ partial "publication/directory-item.html" . }}
+                    </li>
+                    {{- $numbers.Add $type -1 -}}
+                  {{- end -}}
+                </ul>
+              </div>
             {{- end -}}
           {{- end -}}
-          <section class="publication-year publication-section" data-publication-group="year-{{ $year }}" data-publication-year="{{ $year }}" aria-labelledby="year-{{ $year }}">
-            <h2 id="year-{{ $year }}">{{ $year }}</h2>
-            <div class="publication-year__groups">
-              {{- with $journals -}}
-                <section class="publication-venue-group publication-venue" data-publication-group="{{ $year }}-journal" aria-labelledby="{{ $year }}-journal-heading">
-                  <h3 id="{{ $year }}-journal-heading">{{ i18n "publication_group_journal" }}</h3>
-                  <ul class="publication-list">
-                    {{- range . -}}
-                      <li data-publication-item data-year="{{ .Params.year }}" data-type="{{ .Params.publicationType }}" data-research-areas="{{ delimit .Params.researchAreas " " }}">
-                        {{ partial "publication/directory-item.html" . }}
-                      </li>
-                    {{- end -}}
-                  </ul>
-                </section>
-              {{- end -}}
-              {{- with $conferences -}}
-                <section class="publication-venue-group publication-venue" data-publication-group="{{ $year }}-conference" aria-labelledby="{{ $year }}-conference-heading">
-                  <h3 id="{{ $year }}-conference-heading">{{ i18n "publication_group_conference" }}</h3>
-                  <ul class="publication-list">
-                    {{- range . -}}
-                      <li data-publication-item data-year="{{ .Params.year }}" data-type="{{ .Params.publicationType }}" data-research-areas="{{ delimit .Params.researchAreas " " }}">
-                        {{ partial "publication/directory-item.html" . }}
-                      </li>
-                    {{- end -}}
-                  </ul>
-                </section>
-              {{- end -}}
-              {{- with $otherPublications -}}
-                <section class="publication-venue-group publication-venue" data-publication-group="{{ $year }}-other" aria-labelledby="{{ $year }}-other-heading">
-                  <h3 id="{{ $year }}-other-heading">{{ i18n "publication_group_other" }}</h3>
-                  <ul class="publication-list">
-                    {{- range . -}}
-                      <li data-publication-item data-year="{{ .Params.year }}" data-type="{{ .Params.publicationType }}" data-research-areas="{{ delimit .Params.researchAreas " " }}">
-                        {{ partial "publication/directory-item.html" . }}
-                      </li>
-                    {{- end -}}
-                  </ul>
-                </section>
-              {{- end -}}
-            </div>
-          </section>
-        {{- end -}}
-      </div>
-      <p class="publication-directory__empty" hidden data-publication-empty>{{ i18n "no_publications_match" }}</p>
-    {{- else -}}
-      <p>{{ i18n "no_publications" }}</p>
+        </section>
+      {{- end }}
     {{- end -}}
+    <p class="publication-directory__empty" hidden data-publication-empty>{{ i18n "no_publications_match" }}</p>
   </div>
 {{ end }}

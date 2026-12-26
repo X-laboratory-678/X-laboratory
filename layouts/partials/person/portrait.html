@@ -17,10 +17,16 @@
       <img src="{{ $photo.RelPermalink }}" width="480" height="600" loading="lazy" alt="{{ $page.Params.photoAlt }}">
     {{- else -}}
       {{- $anchor := $page.Params.photoCropAnchor | default "Center" -}}
-      {{- $portrait := $photo.Fill (printf "480x600 %s webp q82" $anchor) -}}
+      {{- $size := cond (eq $variant "member") "280x280" "480x600" -}}
+      {{- $portrait := $photo.Fill (printf "%s %s webp q84" $size $anchor) -}}
       <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" loading="lazy" alt="{{ $page.Params.photoAlt }}">
     {{- end -}}
   {{- else -}}
-    <div class="person-portrait__fallback" aria-hidden="true"><span>X</span></div>
+    {{- $initials := substr $page.Title 0 1 -}}
+    {{- if eq site.Language.Lang "en" -}}
+      {{- $words := split $page.Title " " -}}
+      {{- if gt (len $words) 1 }}{{ $initials = printf "%s%s" $initials (substr (index (last 1 $words) 0) 0 1) }}{{ end -}}
+    {{- end -}}
+    <div class="person-portrait__fallback" aria-hidden="true"><span>{{ $initials }}</span></div>
   {{- end -}}
 </div>

@@ -4,6 +4,10 @@ Audit date: 2026-09-03
 Benchmark: <https://colalab.ai/>  
 X-Laboratory baseline: local `main` at `c39c4fc`, including the preserved uncommitted Contact improvements and documentation-style permalink migration.
 
+## Release review on 2026-12-26
+
+The original inventory below records the September baseline. The December release uses the left navigation, compact typography, bilingual search, homepage notices, monthly updates, grouped member directory and publication disclosures observed on [the reference site](https://colalab.ai/). The X-Laboratory brand and the power-system illustration are original. Site navigation leads to real lab records, including the project timeline and research reading lists. See [the current architecture](architecture.md) for active routes and the editing model.
+
 ## Scope and Method
 
 This audit records public information architecture, content models, presentation patterns, and progressive-enhancement behavior. It does not authorize copying COLA-Lab branding, prose, images, logos, source code, or CSS. Observations were made from the public English pages listed below; the implementation column describes an X-Laboratory-native Hugo approach.

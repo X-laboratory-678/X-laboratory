@@ -1,9 +1,9 @@
 {{ define "main" }}
-  {{- if eq .Params.translationKey "materials" -}}
+  {{- if eq .TranslationKey "materials" -}}
     {{- $materialPages := where site.RegularPages "Section" "materials" -}}
     {{- $items := slice -}}
     {{- range $materialPages -}}
-      {{- if and (ne .File.Path $.File.Path) (ne .Params.translationKey "materials") (or (not hugo.IsProduction) (not .Draft)) -}}
+      {{- if and (ne .File.Path $.File.Path) (ne .TranslationKey "materials") (or (not hugo.IsProduction) (not .Draft)) -}}
         {{- $items = $items | append . -}}
       {{- end -}}
     {{- end -}}
@@ -20,34 +20,31 @@
       <header class="misc-document__header section">
         <div class="container stack">
           <h1>{{ .Title }}</h1>
-          <div class="prose">{{ .Content }}</div>
+          {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
         </div>
       </header>
 
+      {{ partial "publication/reading-lists.html" . }}
+      {{- with $items }}
       <section class="misc-document__body section" aria-labelledby="materials-list-heading">
         <div class="container materials-layout">
           <section class="materials-list misc-document__section" aria-labelledby="materials-list-heading">
             <h2 id="materials-list-heading">{{ i18n "materials_list" }}</h2>
-            {{- if $items -}}
-              <div class="material-list">{{ range $items }}{{ partial "material/item.html" . }}{{ end }}</div>
-            {{- else -}}
-              <p class="misc-empty">{{ i18n "no_materials" }}</p>
-            {{- end -}}
+            <div class="material-list">{{ range . }}{{ partial "material/item.html" . }}{{ end }}</div>
           </section>
 
+          {{- if or $categories $tags }}
           <aside class="materials-taxonomy misc-document__section" aria-labelledby="materials-taxonomy-heading">
             <h2 id="materials-taxonomy-heading">{{ i18n "materials_categories_and_tags" }}</h2>
-            {{- if or $categories $tags -}}
               <div class="materials-taxonomy__groups">
                 {{- with $categories -}}<div><h3>{{ i18n "materials_categories" }}</h3><ul class="taxonomy-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{- end -}}
                 {{- with $tags -}}<div><h3>{{ i18n "materials_tags" }}</h3><ul class="taxonomy-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></div>{{- end -}}
               </div>
-            {{- else -}}
-              <p class="misc-empty">{{ i18n "no_material_taxonomy" }}</p>
-            {{- end -}}
           </aside>
+          {{- end }}
         </div>
       </section>
+      {{- end }}
     </article>
   {{- else -}}
     {{- $directory := site.GetPage "/materials" -}}

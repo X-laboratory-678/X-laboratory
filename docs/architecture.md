@@ -161,3 +161,17 @@ These decisions define the initial architecture. A future change that conflicts 
 **Reason:** Pages CMS provides a hosted form-based editor with email collaborators while keeping Markdown Page Bundles as the source of truth. The pilot verified editing existing records, preserving translated fields, and uploading an optional People portrait without relocating existing page-bundle images.
 
 **Consequences:** The CMS configuration is .pages.yml. Existing records are editable across ten collections, but create, rename, and delete operations are disabled to protect stable bundles and bilingual pairs. Stable IDs and translation keys are read-only. Only People portraits can be uploaded to static/uploads; other image fields remain read-only. English and Chinese records are separate entries and must be updated separately. A save to main commits before the workflow runs. A failed build or audit does not remove that commit, so a maintainer must fix or revert it; the live site remains at the last successful deployment. The former Sveltia config remains for reference and is not active.
+
+## ADR-020 — Share edits before publishing
+
+This updates the creation and publishing rules in ADR-019. An occasional contributor can use `/admin/` without a Pages CMS or GitHub account. The editor is a static HTML page with native JavaScript modules. It loads a generated catalog of published, paired entries. Hugo gets the editable fields from `data/editor.yaml`. The same definition supplies the Ruby workflow with the allowed sections, options, input lengths and required fields.
+
+Each existing entry has a version derived from the English file, a newline and the Chinese file with CRLF normalized to LF. The form shares only the changed fields, version and record identity. A link stores that JSON in its fragment, which anyone with the link can read. A file offers the same handoff for larger proposals. Local drafts are stored on the contributor’s device. A stale draft stays available for comparison. The public editor has no credentials and sends no writes.
+
+A Pages CMS sidebar action passes the reviewed proposal to the existing bilingual workflow. The workflow validates the repository and branch, derives both paths from an allowed section and slug, checks the version and rejects fields outside the schema. The build and audits run before the content commit. A normal push protects against a competing branch update. Only `main` deploys. The existing native member form, nine collection draft actions and direct Pages CMS edits remain available to trusted editors.
+
+## ADR-021 — Build visitor directories from published records
+
+The year and month feed combines News and published papers without inventing day precision. An explicit news relationship suppresses duplicate announcements. Reading Lists groups papers by their research IDs and bundles their existing citations. Talks includes event news. Research Support reads the localized partner and year range from each project. Admissions links to graduate school notices.
+
+Legacy bookmarks for deadlines, inactive resources, tools and empty event series use locale-preserving Hugo aliases. Before reactivating one of those source pages, remove the corresponding aliases in the same change, restore real copy and check both languages with the strict release build. The generated search index and editor catalog use the same published page set.

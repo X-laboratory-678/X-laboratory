@@ -2,55 +2,148 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>X-Laboratory 内容管理</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #182434; background: #f4f7fb; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; }
-    main { box-sizing: border-box; width: min(100%, 660px); padding: clamp(20px, 5vw, 38px); background: #fff; border: 1px solid #dce3ec; border-radius: 18px; box-shadow: 0 14px 50px #13284412; }
-    h1 { margin: 0 0 12px; font-size: clamp(1.3rem, 5vw, 1.8rem); }
-    h2 { margin: 24px 0 6px; font-size: 1.08rem; }
-    p, ol { margin: 6px 0; color: #46586f; line-height: 1.8; }
-    ol { padding-left: 1.5em; }
-    li::marker { color: #1769aa; font-weight: 650; }
-    a { color: #145e9b; font-weight: 650; text-underline-offset: .2em; }
-    nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
-    nav a { flex: auto; padding: 11px 15px; border: 1px solid #b4cde3; border-radius: 9px; text-align: center; text-decoration: none; }
-    nav a:first-child { color: #fff; background: #145e9b; border-color: #145e9b; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid #145e9b; outline-offset: 4px; }
-    .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; }
-    details { margin-top: 24px; padding-top: 16px; border-top: 1px solid #dce3ec; color: #46586f; font-size: .92rem; }
-    summary { cursor: pointer; }
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>内容编辑 · X-Laboratory</title>
+  <link rel="icon" href="../brand/x-laboratory-mark.svg">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.js"></script>
 </head>
 <body>
-  <main>
-    <h1>X-Laboratory 内容管理</h1>
-    <p>用受邀的 GitHub 账号或邮箱登录 Pages CMS，确认当前分支为 <strong>main</strong>。</p>
-    <nav aria-label="后台入口">
-      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/people">编辑人员</a>
-      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/people/new">新增人员</a>
-      <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main">打开全部栏目</a>
-    </nav>
-    <h2>修改已上线的资料</h2>
-    <p>【中文】和【英文】各自保存。只改英文时，中文页保持原样。保存后网站自动构建，发布成功后刷新对应语言的页面。</p>
-    <h2>新增一位成员</h2>
-    <ol>
-      <li>点“新增人员”，填写未使用的拼音 ID（如 <code>zhang-san</code>）和中文资料，保存。</li>
-      <li>等网站检查通过，刷新人员列表，打开该成员的【英文】草稿，补全英文姓名、职位和资料并保存。</li>
-      <li>确认两种语言的资料都已保存，点“发布中英文版本”。发布前，草稿不会出现在官网上。</li>
-    </ol>
-    <p class="links">
-      <a href="https://github.com/X-laboratory-678/X-laboratory/actions">查看发布进度</a>
-      <a href="../zh/docs/home/members/">中文成员页</a>
-      <a href="../docs/home/members/" lang="en">Members</a>
-    </p>
-    <details>
-      <summary>维护者备用入口</summary>
-      <p>检查失败时，官网会保留上次成功发布的版本。请先查看失败记录。仅在 Pages CMS 故障时使用<a href="https://x-lab-cms-editor.fangx6531.workers.dev/editor/">旧编辑器</a>，避免同时修改同一条记录。</p>
-    </details>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../zh/"><img src="../brand/x-laboratory-mark.svg" width="36" height="36" alt="">X-Laboratory</a>
+      <nav aria-label="站点入口"><a href="../zh/" target="_blank" rel="noopener">查看官网 ↗</a><a href="#help">编辑帮助</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar intro">
+      <div>
+        <h1>网站内容编辑</h1>
+        <p>免登录改稿，边写边看。完成后把改稿交给维护者，或用受邀账号发布。</p>
+      </div>
+      <button id="open-import" type="button" hidden>导入改稿</button>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <noscript>请启用 JavaScript 使用在线改稿，或直接打开下方的 Pages CMS。</noscript>
+    <p id="loading" role="status">正在读取官网内容…</p>
+    <section id="workspace" hidden aria-label="编辑工作区">
+      <nav id="modes" aria-label="选择操作">
+        <button type="button" data-mode="edit" aria-pressed="true">修改已有内容</button>
+        <button type="button" data-mode="people" aria-pressed="false">新增成员</button>
+        <button type="button" data-mode="news" aria-pressed="false">新增动态</button>
+        <button type="button" data-mode="publications" aria-pressed="false">新增论文</button>
+      </nav>
+      <div id="picker">
+        <label for="section">选择栏目<select id="section"></select></label>
+        <label id="finder" for="find">快速查找<input type="search" id="find" placeholder="输入姓名或关键词" autocomplete="off"></label>
+        <label id="record-label" for="record">选择内容<select id="record"></select></label>
+        <button type="button" id="invite" title="复制只包含当前条目地址的链接">复制填写链接</button>
+      </div>
+      <p id="empty" hidden>没有匹配的条目，请更换关键词。</p>
+      <details id="previous" hidden>
+        <summary>查看旧稿，对照官网最新内容</summary>
+        <p>这份本机草稿已过期。请把仍需保留的文字复制到下方表单，再次核对后交稿。</p>
+        <div id="old-text"></div>
+        <button type="button" id="clear-old">清除此份旧稿</button>
+      </details>
+      <div id="desk">
+        <div class="columns">
+          <section class="panel">
+            <div class="bar panel-title">
+              <h2 id="edit-title">编辑内容</h2>
+              <div id="languages" aria-label="切换填写语言" role="group">
+                <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-lang="en" aria-pressed="false">English</button>
+              </div>
+            </div>
+            <p class="hint" id="form-tip"></p>
+            <form id="fields" novalidate autocomplete="off"></form>
+          </section>
+          <aside class="panel preview-panel" aria-label="文字预览">
+            <div class="bar panel-title"><h2 id="preview-heading" tabindex="-1">实时预览</h2><a id="original" target="_blank" rel="noopener">查看原页 ↗</a></div>
+            <div id="preview"></div>
+            <p class="hint">点击预览中的文字可定位到对应输入框。图片和页面排版以官网为准。</p>
+          </aside>
+        </div>
+        <div class="actions bar">
+          <div role="status" id="save-state">还没有改动</div>
+          <div class="row">
+            <button type="button" id="jump-preview">预览</button>
+            <button type="button" id="reset">还原</button>
+            <button type="button" id="review" class="primary">核对并交稿</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="help" id="help">
+      <h2>编辑与发布</h2>
+      <details>
+        <summary>学生怎样修改自己的资料？</summary>
+        <p>在“成员资料”里找到自己，修改需要更新的内容。可切换中文和 English 分别填写，公开邮箱和主页等共用信息只填一次。点“核对并交稿”，把改稿链接或文件发给维护者。只需帮别人找到填写位置时，用“复制填写链接”。</p>
+        <p>浏览器会在本机暂存未交稿的内容。共用电脑上，交稿后请点“还原”清除本机草稿。只填写计划公开的信息。</p>
+      </details>
+      <details>
+        <summary>维护者怎样发布？</summary>
+        <ol>
+          <li>打开收到的改稿链接，或用“导入改稿”选择文件。核对每一处修改，必要时返回编辑。</li>
+          <li>点“复制发布内容”，打开 <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">Pages CMS</a>，使用受邀邮箱或管理账号登录。</li>
+          <li>在左栏选择“发布改稿”，粘贴并确认。两种语言一起检查，成功后自动更新官网。可在 <a href="https://github.com/X-laboratory-678/X-laboratory/actions" target="_blank" rel="noopener">发布记录</a> 查看结果。</li>
+        </ol>
+        <p>如果版本已更新，请刷新本页，对照最新内容再改稿。</p>
+      </details>
+      <details>
+        <summary>如何邀请固定编辑、换照片或管理更多栏目？</summary>
+        <p>网站管理者在 Pages CMS 的 Collaborators 里点 Invite collaborator，填写对方邮箱。受邀人用该邮箱登录，无需 GitHub 账号。普通协作者能改项目开放的内容并执行发布操作。只请人改个人资料时，分享填写链接即可。</p>
+        <p>换照片时在人员表单上传照片，两个语言版本选择同一张图，分别填好说明后保存。更多操作请查看<a href="https://github.com/X-laboratory-678/X-laboratory/blob/main/docs/editing.zh.md" target="_blank" rel="noopener">编辑指南</a>。</p>
+      </details>
+      <nav class="cms-links" aria-label="受邀编辑后台">
+        <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">Pages CMS ↗</a>
+        <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/people" target="_blank" rel="noopener">人员和照片</a>
+        <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/publications" target="_blank" rel="noopener">论文详情</a>
+        <a href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main/collection/projects" target="_blank" rel="noopener">项目管理</a>
+        <a href="https://github.com/X-laboratory-678/X-laboratory/actions" target="_blank" rel="noopener">发布记录</a>
+      </nav>
+    </section>
   </main>
+
+  <dialog id="review-dialog" aria-labelledby="review-heading">
+    <div class="bar">
+      <h2 id="review-heading">核对改稿</h2>
+      <button type="button" data-close>返回编辑</button>
+    </div>
+    <div id="diff"></div>
+    <h3>交给维护者</h3>
+    <p>把改稿链接或文件发给维护者。拿到链接的人可以阅读这份改稿。</p>
+    <div class="row">
+      <button id="copy-link" class="primary" type="button">复制改稿链接</button>
+      <button id="download" type="button">下载改稿文件</button>
+      <button id="share" type="button" hidden>分享改稿</button>
+    </div>
+    <textarea id="share-url" rows="2" readonly aria-label="改稿链接" hidden></textarea>
+    <h3>我有发布权限</h3>
+    <p>复制后在 Pages CMS 左栏选择“发布改稿”，粘贴并确认。</p>
+    <div class="row">
+      <button id="copy-packet" type="button">复制发布内容</button>
+      <a class="submit" href="https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main" target="_blank" rel="noopener">打开 Pages CMS ↗</a>
+    </div>
+    <textarea id="packet" rows="3" readonly aria-label="供发布时粘贴的改稿" hidden></textarea>
+    <p id="review-status" class="hint" role="status"></p>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <div class="bar"><h2 id="import-heading">导入改稿</h2><button type="button" data-close>取消</button></div>
+    <label for="file">选择改稿文件<input id="file" type="file" accept=".json,application/json"></label>
+    <label for="paste">或粘贴改稿链接、发布内容<textarea id="paste" rows="5"></textarea></label>
+    <button id="import" type="button" class="primary">读取并核对</button>
+    <p class="error" id="import-error" role="alert"></p>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-heading">
+    <h2 id="reset-heading">清除这份本机草稿？</h2>
+    <p>中英文修改将一起清除。官网和已发送的改稿保持原样。</p>
+    <div class="row"><button type="button" data-close>取消</button><button type="button" class="primary" id="discard">清除并还原</button></div>
+  </dialog>
 </body>
 </html>

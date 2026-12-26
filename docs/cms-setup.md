@@ -1,23 +1,33 @@
 # Pages CMS Access and Publishing
 
-Pages CMS is the active content editor for the X-Laboratory website.
+[中文操作指南](editing.zh.md) · [Open the no-login editing form](https://x-laboratory-678.github.io/X-laboratory/admin/)
 
 ## Open the editor
 
-- Admin landing page: https://x-laboratory-678.github.io/X-laboratory/admin/
-- Pages CMS on the production branch: https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main
+- Contributors can prepare and share a revision without an account at [the editing form](https://x-laboratory-678.github.io/X-laboratory/admin/).
+- Maintainers publish through [Pages CMS on the production branch](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main).
 
 Sign in with GitHub, or use the email invitation sent by a repository maintainer. Confirm that the repository header says `X-laboratory-678/X-laboratory`. The official Pages CMS GitHub App is installed for this repository only.
+
+## Review and publish a proposal
+
+1. Send the contributor a link from **复制填写链接**. For an addition use **新增成员**, **新增动态** or **新增论文**. The sender can also select an entry directly.
+2. The contributor edits the text and chooses **核对并交稿**. **复制改稿链接** includes the edits in the URL fragment. A downloaded JSON file is preferable for long edits. Anyone with the file or link can read the proposal.
+3. Open the link or choose **导入改稿**. Check authorship, both languages, public contact information and the before/after view. Use **返回编辑** to amend the proposal.
+4. Choose **复制发布内容** and sign into Pages CMS. In the sidebar choose **发布改稿**, paste the copied content and confirm. An existing entry must match the current version of both source files. A new entry needs an unused ID. Publication DOIs are checked for duplicates.
+5. Check the [content action run](https://github.com/X-laboratory-678/X-laboratory/actions/workflows/pages-cms-content.yml). It applies the edit in the workflow checkout, validates both languages, builds and audits the site before committing the pair. On `main` it deploys that artifact. Verify the two public URLs.
+
+The form keeps a local draft per record in the current browser. An update to either source file makes the previous local draft read-only. Use **查看旧稿** to compare it with the latest text. A new submission link must be prepared against the latest version. No link grants repository access.
 
 ## Editor access
 
 A GitHub user with repository write access can edit the repository, including site code and workflows. Give that access only to trusted maintainers.
 
-For editors without GitHub accounts, a maintainer can invite them by email in Pages CMS. These collaborators can edit configured content and media and run the available actions. To manage Pages CMS settings and collaborators, accept the separate GitHub repository invitation and sign into Pages CMS with the GitHub account that has write access. Collection operation limits apply to managers too.
+Managers can [invite collaborators by email](https://pagescms.org/docs/guides/collaborators/). By default they can edit exposed content and media across branches and run available actions. Hosted Pages CMS offers [role restrictions on Pro](https://pagescms.org/docs/guides/roles/). Use a form link to collect suggestions from occasional contributors. Only a manager signed in through a GitHub account with write permission can administer collaborators.
 
 ## Collections and language labels
 
-Pages CMS has ten collections: People, Publications, Projects and Tools, Research, News, Grants, Opportunities, Events, Resources, and Materials. Each item appears with a `【英文】` or `【中文】` marker. The English and Chinese files remain separate entries in the same page bundle.
+Pages CMS exposes People, Publications, Projects and Tools, Research, News, Grants, Opportunities, Events, Resources and Materials. The list shows `【英文】` or `【中文】` next to each entry. English and Chinese are separate files in the same bundle.
 
 Research directions are maintained with their controlled vocabulary by a maintainer. Creating a Research entry is disabled.
 

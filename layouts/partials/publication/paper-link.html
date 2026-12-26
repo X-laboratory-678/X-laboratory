@@ -1,0 +1,8 @@
+{{- with .Params.paperUrl -}}
+  {{- $host := (urls.Parse .).Hostname -}}
+  {{- $label := i18n "paper" -}}
+  {{- if eq $host "arxiv.org" }}{{ $label = "arXiv" }}{{ end -}}
+  {{- if eq $host "ore.exeter.ac.uk" }}{{ $label = i18n "exeter_repository" }}{{ end -}}
+  {{- if eq $host "papers.ssrn.com" }}{{ $label = "SSRN" }}{{ end -}}
+  <a href="{{ . }}" rel="external">{{ $label }}</a>
+{{- end -}}

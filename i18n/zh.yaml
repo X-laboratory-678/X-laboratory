@@ -5,17 +5,17 @@
 - id: search_label
   translation: 搜索站点内容
 - id: search_placeholder
-  translation: 搜索
+  translation: "搜索"
 - id: home_notice_label
   translation: 科研咨询
 - id: home_update_label
-  translation: 网站更新
+  translation: "项目聚焦"
 - id: home_recent_news
   translation: 最新动态
 - id: home_recent_results
   translation: 最新成果
 - id: home_welcome
-  translation: 欢迎来到{{ .Lab }}实验室
+  translation: 欢迎来到 {{ .Lab }}
 - id: home_year
   translation: 年
 - id: home_news_months
@@ -27,11 +27,11 @@
 - id: home_news_archive_intro
   translation: 更早的动态请查看
 - id: home_news_archive
-  translation: 动态归档
+  translation: "全部动态"
 - id: home_results_archive_intro
   translation: 完整论文信息请查看
 - id: home_results_archive
-  translation: 论文列表
+  translation: "全部论文"
 - id: home_results_other
   translation: 其他成果
 - id: nav_misc
@@ -41,7 +41,7 @@
 - id: submenu_toggle
   translation: "展开或收起{{ .Name }}子菜单"
 - id: nav_home
-  translation: 首页
+  translation: "首页"
 - id: nav_people
   translation: 成员
 - id: nav_members
@@ -55,11 +55,11 @@
 - id: nav_research
   translation: 研究
 - id: nav_research-areas
-  translation: 研究方向
+  translation: "研究方向"
 - id: nav_landscape-analysis
   translation: 领域分析
 - id: nav_grants
-  translation: 科研项目资助
+  translation: "科研支持"
 - id: nav_research-resources
   translation: 软件与研究资源
 - id: nav_events
@@ -75,9 +75,9 @@
 - id: nav_event-archive
   translation: 活动归档
 - id: nav_resources
-  translation: 资源
+  translation: "资源"
 - id: nav_materials
-  translation: 学习资料
+  translation: "专题阅读"
 - id: nav_supplementary
   translation: 补充材料
 - id: nav_software
@@ -105,11 +105,11 @@
 - id: events_archive
   translation: 活动归档
 - id: no_upcoming_events
-  translation: 当前暂无已核实并公开发布的近期活动。
+  translation: "近期没有活动安排。"
 - id: no_scheduled_events
-  translation: 当前暂无已核实并公开发布的活动日程。
+  translation: "近期没有日程安排。"
 - id: no_archived_events
-  translation: 当前暂无已归档的活动记录。
+  translation: "没有往期活动。"
 - id: event_speaker
   translation: 报告人
 - id: event_affiliation
@@ -137,11 +137,11 @@
 - id: event_series_heading
   translation: 活动系列
 - id: events_list_heading
-  translation: 已核实的活动
+  translation: "学术交流"
 - id: back_to_events
   translation: 活动
 - id: no_events
-  translation: 当前暂无已核实并公开发布的活动。
+  translation: "近期没有活动安排。"
 - id: nav_deadlines
   translation: 截止日期
 - id: deadlines_upcoming
@@ -159,11 +159,11 @@
 - id: deadlines_hide_archive
   translation: 隐藏归档
 - id: no_upcoming_deadlines
-  translation: 当前暂无已核实并公开发布的近期会议截止日期。
+  translation: "近期没有截稿日期。"
 - id: no_matching_deadlines
-  translation: 没有符合当前筛选条件的已发布截止日期。
+  translation: "没有符合条件的日期。"
 - id: no_archived_deadlines
-  translation: 当前暂无已核实并公开发布的历史会议截止日期。
+  translation: "没有往期截稿日期。"
 - id: deadline_date
   translation: 截止日期
 - id: conference_date
@@ -175,11 +175,11 @@
 - id: deadline_categories_and_tags
   translation: 截止日期分类与标签
 - id: nav_news
-  translation: 动态
+  translation: "实验室动态"
 - id: nav_join
-  translation: 加入我们
+  translation: "加入我们"
 - id: nav_contact
-  translation: 联系方式
+  translation: "联系我们"
 - id: coming_soon
   translation: 即将提供
 - id: open_menu
@@ -255,7 +255,7 @@
 - id: no_publications_match
   translation: 没有符合当前筛选条件的论文。
 - id: no_publications
-  translation: 暂无论文。
+  translation: "浏览研究方向。"
 - id: publication_type_conference
   translation: 会议论文
 - id: publication_type_journal
@@ -293,19 +293,19 @@
 - id: people_group_research_staff
   translation: 科研人员
 - id: people_group_master_year1
-  translation: 硕士研究生（研一）
+  translation: "硕士研究生（研一）"
 - id: people_group_master_year2
-  translation: 硕士研究生（研二）
+  translation: "硕士研究生（研二）"
 - id: people_group_master_year3
-  translation: 硕士研究生（研三）
+  translation: "硕士研究生（研三）"
 - id: people_member_one
   translation: 名成员
 - id: people_member_many
   translation: 名成员
 - id: people_no_published_members
-  translation: 暂无已核实成员信息。
+  translation: "请查看成员名录。"
 - id: person_research_interests
-  translation: 研究方向
+  translation: "研究方向"
 - id: person_present
   translation: 至今
 - id: person_role
@@ -387,7 +387,7 @@
 - id: other_projects
   translation: 其他项目
 - id: no_projects
-  translation: 当前暂无已公开且经过核实的项目。
+  translation: "请查看研究方向。"
 - id: project_status_planned
   translation: 计划中
 - id: project_status_active
@@ -425,7 +425,7 @@
 - id: latest_news
   translation: 最新动态
 - id: no_news
-  translation: 暂无动态。
+  translation: "查看近期论文。"
 - id: back_to_news
   translation: 动态列表
 - id: news_related_publication
@@ -433,7 +433,7 @@
 - id: news_related_project
   translation: 关联项目
 - id: join_research_fit
-  translation: 研究方向匹配
+  translation: 研究方向
 - id: join_research_fit_intro
   translation: 在进行科研咨询前，可以先了解实验室当前研究方向。
 - id: join_explore_work
@@ -445,7 +445,7 @@
 - id: join_contact
   translation: 联系方式
 - id: join_contact_intro
-  translation: 如需进行科研相关咨询，请联系实验室负责人。正式申请请遵循学校招生流程。
+  translation: "研究方向咨询和合作意向可直接发给许江蛟老师。"
 - id: join_pi_contact
   translation: 实验室负责人联系方式
 - id: join_contact_pi
@@ -457,7 +457,7 @@
 - id: join_admissions
   translation: 官方招生信息
 - id: join_admissions_notice
-  translation: 招生计划、名额、申请时间及资格要求以上海电力大学发布的正式政策和通知为准。
+  translation: "在上海电力大学招生网站查询招生专业、报考条件和重要日期。"
 - id: join_admissions_link
   translation: 查看官方招生信息
 - id: contact_intro_label
@@ -467,9 +467,9 @@
 - id: contact_details
   translation: 联系信息
 - id: contact_public_email
-  translation: 联系邮箱
+  translation: 实验室邮箱
 - id: contact_institutional_email
-  translation: 机构邮箱
+  translation: 学校邮箱
 - id: contact_phone
   translation: 电话
 - id: contact_copy_email
@@ -519,7 +519,7 @@
 - id: completed_grants
   translation: 已完成资助
 - id: no_active_grants
-  translation: 当前暂无已公开且经过核实的在研资助记录。
+  translation: "请查看下方项目支持单位。"
 - id: grant_funder
   translation: 资助机构
 - id: grant_program
@@ -555,9 +555,9 @@
 - id: archived_opportunities
   translation: 历史机会
 - id: no_current_opportunities
-  translation: 目前没有已确认的实验室专项招募机会。
+  translation: "研究生报考信息请查阅学校招生网站。"
 - id: funding_and_applications
-  translation: 资助与申请
+  translation: "报考与咨询"
 - id: opportunity_status
   translation: 状态
 - id: opportunity_status_upcoming
@@ -609,9 +609,9 @@
 - id: materials_list
   translation: 资料列表
 - id: no_material_taxonomy
-  translation: 当前暂无已核实并公开发布的资料分类或标签。
+  translation: "全部主题"
 - id: no_materials
-  translation: 当前暂无已核实并公开发布的资料。
+  translation: "可按下方研究方向查找论文。"
 - id: material_link
   translation: 打开资料
 - id: material_takeaway
@@ -641,6 +641,48 @@
 - id: back_to_resources
   translation: 研究资源
 - id: no_resources
-  translation: 当前暂无已核实并公开发布的研究资源。
+  translation: "请浏览论文与科研项目。"
 - id: no_tools
-  translation: 当前暂无已核实并公开发布的工具。
+  translation: "请查看科研项目。"
+- id: home_archive
+  translation: "过往记录"
+- id: home_all_months
+  translation: "全年"
+- id: home_focus_link
+  translation: "了解项目"
+- id: home_contact_link
+  translation: "联系方式与路线"
+- id: home_published_in
+  translation: "发表于"
+- id: home_year_news
+  translation: "近期动态（{{ .Year }} 年）"
+- id: nav_admissions
+  translation: "研究生招生"
+- id: nav_activity
+  translation: "学术交流"
+- id: nav_talks
+  translation: "学术活动"
+- id: project_partners
+  translation: "项目支持与委托单位"
+- id: project_partner
+  translation: "支持或委托单位"
+- id: reading_intro
+  translation: "选择感兴趣的方向，阅读论文介绍或下载 BibTeX 引文。"
+- id: reading_download
+  translation: "下载 BibTeX"
+- id: reading_collection
+  translation: 下载引文合集
+- id: publication_filter
+  translation: "筛选论文"
+- id: publication_filter_legend
+  translation: "带下划线的作者姓名可打开成员主页。点击论文题目查看论文详情和引用信息。"
+- id: publication_group_preprint
+  translation: "预印本"
+- id: publication_group_accepted
+  translation: "已接收"
+- id: search_none
+  translation: "没有匹配结果，请试试姓名、题目或 DOI。"
+- id: search_error
+  translation: 搜索加载失败，请重试。
+- id: exeter_repository
+  translation: 埃克塞特大学存档

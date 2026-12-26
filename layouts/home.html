@@ -1,3 +1,4 @@
 {{ define "main" }}
+  {{- if eq .Lang "en" }}{{ partial "content/editor-catalog.html" . }}{{ end -}}
   {{ partial "home/cola-home.html" . }}
 {{ end }}

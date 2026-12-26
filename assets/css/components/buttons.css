@@ -44,6 +44,7 @@
 }
 
 .button--secondary:focus-visible {
+  background: var(--color-accent-strong);
   color: var(--color-on-accent);
 }
 

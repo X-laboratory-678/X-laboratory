@@ -8,6 +8,21 @@ media:
   rename: safe
   extensions: [jpg, jpeg, png, webp]
 
+actions:
+  - name: publish-edit
+    label: 发布改稿
+    workflow: pages-cms-content.yml
+    scope: sidebar
+    confirm:
+      title: 发布已核对的改稿
+      message: 请确认已核对原文与改动。通过版本检查和整站检查后，主分支上的改稿将自动上线。
+      button: 检查并发布
+    fields:
+      - name: submission
+        label: 粘贴从网站编辑页复制的发布内容
+        type: textarea
+        required: true
+
 content:
   - name: people
     label: 人员
@@ -606,6 +621,10 @@ content:
         label: 摘要
         required: true
         type: text
+      - name: partner
+        label: 支持或委托单位
+        type: string
+        required: false
       - name: hero
         label: 主图
         required: false

@@ -6,4 +6,4 @@ aliases:
   - /contact/
 ---
 
-For research inquiries, contact the principal investigator using the public contact details below. Prospective students should also review the guidance on the Join Us page and the university's official admissions information.
+For research collaborations, visits and student inquiries, email the lab or contact Jiangjiao Xu directly.

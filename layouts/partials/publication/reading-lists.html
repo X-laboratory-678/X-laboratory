@@ -1,0 +1,40 @@
+{{- $papers := where (where site.RegularPages "Section" "publications") "Draft" false -}}
+{{- $papers = sort $papers "Params.year" "desc" -}}
+{{- $citations := slice -}}
+{{- range $papers -}}
+  {{- if .Params.bibtex -}}
+    {{- with .Resources.GetMatch .Params.bibtex -}}
+      {{- $citations = $citations | append (strings.TrimSpace .Content) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="reading-lists">
+  <p>{{ i18n "reading_intro" }}</p>
+  {{- if $citations }}
+    {{- $file := resources.FromString (printf "citations/%s/x-laboratory.bib" site.Language.Lang) (printf "%s\n" (delimit $citations "\n\n")) -}}
+    <p><a href="{{ $file.RelPermalink }}" download>{{ i18n "reading_collection" }} (.bib · {{ len $citations }})</a></p>
+  {{- end }}
+  {{- $areas := (site.GetPage "/research").Pages.ByWeight -}}
+  <nav class="section-index" aria-label="{{ i18n "research_areas" }}">
+    {{- range $areas }}{{ if where $papers "Params.researchAreas" "intersect" (slice .Params.id) }}<a href="#area-{{ .Params.id }}">{{ .Title }}</a>{{ end }}{{ end -}}
+  </nav>
+  {{- range $area := $areas -}}
+    {{- with where $papers "Params.researchAreas" "intersect" (slice $area.Params.id) }}
+      <section aria-labelledby="area-{{ $area.Params.id }}">
+        <h2 id="area-{{ $area.Params.id }}"><a href="{{ $area.RelPermalink }}">{{ $area.Title }}</a></h2>
+        <ol class="reading-list">
+        {{- range . }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ partial "publication/display-title.html" . }}</a>
+            <div>{{ .Params.venue }} · {{ .Params.year }}
+              {{- if .Params.bibtex -}}
+                {{- with .Resources.GetMatch .Params.bibtex }} · <a href="{{ .RelPermalink }}" download>{{ i18n "reading_download" }}</a>{{ end -}}
+              {{- end -}}
+            </div>
+          </li>
+        {{- end }}
+        </ol>
+      </section>
+    {{- end -}}
+  {{- end -}}
+</div>

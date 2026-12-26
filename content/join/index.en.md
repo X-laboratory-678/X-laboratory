@@ -6,10 +6,10 @@ aliases:
   - /join/
 ---
 
-## For Prospective Students
+## For prospective students
 
-If your interests align with the laboratory's work, begin by reviewing our research areas, recent publications, and current projects. A research-related inquiry may include a brief introduction, academic background, research interests, relevant experience, and a CV where appropriate. These suggestions are not formal admission requirements.
+Choose a paper or project that interests you. In your email, introduce yourself, describe the question you would like to investigate and tell us about any relevant coursework or projects. You can also attach a CV.
 
-## Research Collaboration
+## Research collaborations
 
-We welcome academic discussions and research collaboration related to our research areas. Please contact the principal investigator with a concise description of the topic you would like to discuss.
+Tell us about the problem you are working on, the data or methods you use and where you see an opportunity to work together.

@@ -5,9 +5,7 @@
   <article class="contact-page">
     <header class="contact-page__header section">
       <div class="container stack">
-        <p class="eyebrow">{{ i18n "contact_intro_label" }}</p>
         <h1>{{ .Title }}</h1>
-        <p>{{ .Description }}</p>
         <div class="prose">{{ .Content }}</div>
       </div>
     </header>
@@ -39,17 +37,12 @@
                 <dt>{{ i18n "contact_phone" }}</dt>
                 <dd>{{ partial "contact/action.html" (dict "kind" "phone" "value" $config.publicPhone.tel "display" $config.publicPhone.display) }}</dd>
               </div>
-              <div>
-                <dt>{{ i18n "contact_address" }}</dt>
-                <dd>{{ $contact.address }}</dd>
-              </div>
             </dl>
           </address>
         </div>
 
         <div class="contact-location stack">
           <h2 id="contact-location-heading">{{ i18n "contact_location" }}</h2>
-          <p>{{ i18n "contact_location_intro" }}</p>
           <iframe class="contact-map" src="{{ $contact.mapEmbedURL }}" title="{{ i18n "contact_map_title" }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           <div class="contact-location__details stack">
             <p><strong>{{ $contact.campusName }}</strong><br>{{ $contact.address }}</p>

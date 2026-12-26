@@ -1,168 +1,26 @@
 {{- $hero := .Params.hero -}}
 {{- $contact := partial "contact/context.html" . -}}
 {{- $config := $contact.config -}}
-{{- $news := where site.RegularPages "Section" "news" -}}
-{{- $news = where $news "Draft" false -}}
-{{- $news = sort $news "Date" "desc" -}}
-{{- $currentYear := now.Year -}}
-{{- $newsYear := $currentYear -}}
-{{- with first 1 $news -}}
-  {{- with index . 0 -}}{{- $newsYear = .Date.Year -}}{{- end -}}
-{{- end -}}
-{{- $publicationHighlights := where site.RegularPages "Section" "publications" -}}
-{{- $publicationHighlights = where $publicationHighlights "Draft" false -}}
-{{- $publicationHighlights = where $publicationHighlights "Params.year" $currentYear -}}
-{{- $publicationHighlights = where $publicationHighlights "Params.publicationStatus" "published" -}}
-{{- $unassignedHighlights := slice -}}
-{{- range $publicationHighlights -}}
-  {{- if not .Params.publicationMonth -}}
-    {{- $unassignedHighlights = $unassignedHighlights | append . -}}
-  {{- end -}}
-{{- end -}}
-{{- $hasCurrentYearNews := false -}}
-{{- range $news -}}
-  {{- if eq .Date.Year $currentYear -}}{{- $hasCurrentYearNews = true -}}{{- end -}}
-{{- end -}}
-{{- $usePublicationHighlights := and $publicationHighlights (not $hasCurrentYearNews) -}}
-{{- $feedYear := $newsYear -}}
-{{- if $usePublicationHighlights -}}{{- $feedYear = $currentYear -}}{{- end -}}
-{{- $dateFormat := "Jan 2, 2006" -}}
-{{- if eq site.Language.Lang "zh" -}}{{- $dateFormat = "2006-01-02" -}}{{- end -}}
-{{- $yearLabel := printf "%s %d" (i18n "home_year") $feedYear -}}
-{{- if eq site.Language.Lang "zh" -}}{{- $yearLabel = printf "%d%s" $feedYear (i18n "home_year") -}}{{- end -}}
-
+{{- $focus := partial "content/resolve-by-id.html" (dict "site" site "section" "projects" "id" .Params.notices.project) -}}
 <div class="cola-home">
   <header class="cola-home__intro">
     <h1 id="home-title">{{ i18n "home_welcome" (dict "Lab" site.Params.labName) }}</h1>
     <p>{{ $hero.description }}</p>
   </header>
 
-  <aside class="cola-notice cola-notice--info book-hint info" aria-label="{{ i18n "home_notice_label" }}">
-    <p>{{ .Params.notices.recruitment }}</p>
+  <aside class="cola-notice cola-notice--info" aria-label="{{ i18n "home_notice_label" }}">
+    <p>{{ .Params.notices.recruitment }}
+      {{ with site.GetPage "/join" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_join" }}</a>{{ end }}
+      · <a href="mailto:{{ $config.publicEmail }}">{{ $config.publicEmail }}</a></p>
   </aside>
+  {{- if and $focus .Params.notices.focus }}
+    <aside class="cola-notice cola-notice--warning" aria-label="{{ i18n "home_update_label" }}">
+      <p><strong>{{ i18n "home_update_label" }}</strong> · {{ .Params.notices.focus }}
+        <a href="{{ $focus.RelPermalink }}">{{ i18n "home_focus_link" }}</a></p>
+    </aside>
+  {{- end }}
 
-  <aside class="cola-notice cola-notice--warning book-hint danger" aria-label="{{ i18n "home_update_label" }}">
-    <p>{{ .Params.notices.update }}</p>
-  </aside>
-
-  <section class="cola-news" aria-labelledby="home-news-heading">
-    <h2 id="home-news-heading">
-      <svg class="cola-section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M5 5.5h14v10H9l-4 3v-13Z" />
-        <path d="M8 9h8M8 12h5" />
-      </svg>
-      <span>{{ if $usePublicationHighlights }}{{ i18n "home_recent_results" }}{{ else }}{{ i18n "home_recent_news" }}{{ end }} <span class="cola-news__year">({{ $yearLabel }})</span></span>
-    </h2>
-    {{- if $usePublicationHighlights -}}
-      {{- $publicationMonths := slice -}}
-      {{- range $publicationHighlights -}}
-        {{- with .Params.publicationMonth -}}
-          {{- if not (in $publicationMonths .) -}}{{- $publicationMonths = $publicationMonths | append . -}}{{- end -}}
-        {{- end -}}
-      {{- end -}}
-      {{- $publicationMonths = sort $publicationMonths "value" "desc" -}}
-      {{- $monthNames := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
-      {{- $isFirstPublicationTab := true -}}
-      <div class="cola-news__tabs book-tabs" role="tablist" aria-label="{{ i18n "home_results_months" }}">
-        {{- range $month := $publicationMonths -}}
-          {{- $monthKey := printf "%d-%02d" $currentYear $month -}}
-          {{- $monthLabel := index $monthNames (sub $month 1) -}}
-          {{- if eq site.Language.Lang "zh" -}}{{- $monthLabel = printf "%d月" $month -}}{{- end -}}
-          <button type="button" class="cola-news__tab{{ if $isFirstPublicationTab }} is-selected{{ end }}" id="news-tab-{{ $monthKey }}" role="tab" aria-selected="{{ if $isFirstPublicationTab }}true{{ else }}false{{ end }}" aria-controls="home-news-list" data-news-tab="{{ $monthKey }}">{{ $monthLabel }}</button>
-          {{- if $isFirstPublicationTab -}}{{- $isFirstPublicationTab = false -}}{{- end -}}
-        {{- end -}}
-      </div>
-      <div class="cola-news__panel" id="home-news-list">
-        {{- range $index, $item := $publicationHighlights -}}
-          {{- with $item.Params.publicationMonth -}}
-            {{- $itemMonth := . -}}
-            {{- $itemKey := printf "%d-%02d" $currentYear $itemMonth -}}
-            {{- $itemLabel := index $monthNames (sub $itemMonth 1) -}}
-            {{- if eq site.Language.Lang "zh" -}}{{- $itemLabel = printf "%d月" $itemMonth -}}{{- end -}}
-            <article class="cola-news__item" id="news-panel-{{ $itemKey }}-{{ $index }}" data-news-item="{{ $itemKey }}" role="tabpanel" aria-labelledby="news-tab-{{ $itemKey }}">
-              <span class="cola-news__bullet" aria-hidden="true"></span>
-              <div>
-                <h3><a href="{{ $item.RelPermalink }}">{{ partial "publication/display-title.html" $item }}</a></h3>
-                <p>{{ $item.Params.venue }} · {{ partial "publication/type-label.html" $item.Params.publicationType }}</p>
-                <time datetime="{{ $itemKey }}">
-                  <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="4" y="5" width="16" height="15" rx="1" />
-                    <path d="M8 3v4M16 3v4M4 10h16" />
-                  </svg>
-                  {{ $itemLabel }} {{ $item.Params.year }}
-                </time>
-              </div>
-            </article>
-          {{- end -}}
-        {{- end -}}
-      </div>
-      {{- with site.GetPage "/publications" -}}
-        <p class="cola-news__archive">
-          <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 8h16v12H4zM3 5h18v3H3zM9 12h6" />
-          </svg>
-          <span>{{ i18n "home_results_archive_intro" }} <a href="{{ .RelPermalink }}">{{ i18n "home_results_archive" }}</a>.</span>
-        </p>
-      {{- end -}}
-      {{- with $unassignedHighlights -}}
-        <section class="cola-news__unassigned" aria-labelledby="home-unassigned-heading">
-          <h3 id="home-unassigned-heading">{{ i18n "home_results_other" }} <span class="cola-news__year">({{ $yearLabel }})</span></h3>
-          {{- range . -}}
-            <article class="cola-news__item cola-news__item--unassigned">
-              <span class="cola-news__bullet" aria-hidden="true"></span>
-              <div>
-                <h4><a href="{{ .RelPermalink }}">{{ partial "publication/display-title.html" . }}</a></h4>
-                <p>{{ .Params.venue }} · {{ partial "publication/type-label.html" .Params.publicationType }}</p>
-                <span class="cola-news__year-label">{{ .Params.year }}</span>
-              </div>
-            </article>
-          {{- end -}}
-        </section>
-      {{- end -}}
-    {{- else if $news -}}
-      {{- $seenMonths := slice -}}
-      <div class="cola-news__tabs book-tabs" role="tablist" aria-label="{{ i18n "home_news_months" }}">
-        {{- range $index, $item := $news -}}
-          {{- $monthKey := $item.Date.Format "2006-01" -}}
-          {{- if not (in $seenMonths $monthKey) -}}
-            {{- $seenMonths = $seenMonths | append $monthKey -}}
-            {{- $monthLabel := $item.Date.Format "Jan" -}}
-            {{- if eq site.Language.Lang "zh" -}}{{- $monthLabel = printf "%s月" ($item.Date.Format "1") -}}{{- end -}}
-            <button type="button" class="cola-news__tab{{ if eq $index 0 }} is-selected{{ end }}" id="news-tab-{{ $monthKey }}" role="tab" aria-selected="{{ if eq $index 0 }}true{{ else }}false{{ end }}" aria-controls="home-news-list" data-news-tab="{{ $monthKey }}">{{ $monthLabel }}</button>
-          {{- end -}}
-        {{- end -}}
-      </div>
-      <div class="cola-news__panel" id="home-news-list">
-        {{- range $index, $item := $news -}}
-          {{- $monthKey := $item.Date.Format "2006-01" -}}
-          <article class="cola-news__item" id="news-panel-{{ $monthKey }}-{{ $index }}" data-news-item="{{ $monthKey }}" role="tabpanel" aria-labelledby="news-tab-{{ $monthKey }}">
-            <span class="cola-news__bullet" aria-hidden="true"></span>
-            <div>
-              <h3><a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a></h3>
-              <p>{{ $item.Params.summary }}</p>
-              <time datetime="{{ $item.Date.Format "2006-01-02" }}">
-                <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="4" y="5" width="16" height="15" rx="1" />
-                  <path d="M8 3v4M16 3v4M4 10h16" />
-                </svg>
-                {{ $item.Date.Format $dateFormat }}
-              </time>
-            </div>
-          </article>
-        {{- end -}}
-      </div>
-      {{- with site.GetPage "/news" -}}
-        <p class="cola-news__archive">
-          <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 8h16v12H4zM3 5h18v3H3zM9 12h6" />
-          </svg>
-          <span>{{ i18n "home_news_archive_intro" }} <a href="{{ .RelPermalink }}">{{ i18n "home_news_archive" }}</a>.</span>
-        </p>
-      {{- end -}}
-    {{- else -}}
-      <p class="cola-empty">{{ i18n "no_news" }}</p>
-    {{- end -}}
-  </section>
+  {{ partial "home/updates.html" . }}
 
   <section class="cola-contact" aria-labelledby="home-contact-heading">
     <h2 id="home-contact-heading">
@@ -184,6 +42,7 @@
           <li><svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m4 7 8 6 8-6" /></svg> <a href="mailto:{{ $config.publicEmail }}">{{ $config.publicEmail }}</a></li>
           {{- with $config.publicPhone.display -}}<li><svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h3l1.5 4-2 1.5c1 2.2 2.8 4 5 5l1.5-2 4 1.5v3c0 1-0.8 2-1.8 2C11.8 19.5 4.5 12.2 4.5 5.8 4.5 4.8 5.3 4 7 4Z" /></svg> <a href="tel:{{ $config.publicPhone.tel }}">{{ . }}</a></li>{{- end -}}
         </ul>
+        {{ with $contact.page }}<p><a href="{{ .RelPermalink }}">{{ i18n "home_contact_link" }}</a></p>{{ end }}
       </div>
       <div class="cola-contact__map">
         <iframe class="contact-map" src="{{ $contact.mapEmbedURL }}" title="{{ i18n "home_contact_map_title" }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>

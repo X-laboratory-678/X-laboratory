@@ -6,7 +6,7 @@ description: >-
   optimization at X-Laboratory.
 id: yan-guangyi
 translationKey: people-yan-guangyi
-role: Master Student (Year 2)
+role: Master’s Student (Year 2)
 category: master
 cohort: year2
 status: current

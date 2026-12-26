@@ -6,19 +6,31 @@
   <header class="research-directory-header section">
     <div class="container stack">
       <h1>{{ .Title }}</h1>
-      <div class="prose">{{ .Content }}</div>
+      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     </div>
   </header>
   <div class="research-record-directory grants-board section">
     <div class="container stack">
+      {{- $partners := where (where site.RegularPages "Section" "projects") "Params.partner" "ne" nil -}}
+      {{- with $partners }}
+        <section aria-labelledby="project-partners">
+          <h2 id="project-partners">{{ i18n "project_partners" }}</h2>
+          <ul class="partner-list">
+            {{- range sort . "Params.startYear" "desc" }}
+              <li>
+                <h3>{{ .Params.partner }}</h3>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ partial "project/period.html" . }}
+              </li>
+            {{- end }}
+          </ul>
+        </section>
+      {{- end }}
+      {{- if $active }}
       <section aria-labelledby="active-grants-heading">
         <div class="research-record-section__heading"><h2 id="active-grants-heading">{{ i18n "active_grants" }}</h2><span>{{ len $active }}</span></div>
-        {{- if $active }}
           <ol class="research-record-list grant-list">{{ range sort $active "Params.startYear" "desc" }}<li>{{ partial "grant/directory-item.html" . }}</li>{{ end }}</ol>
-        {{- else }}
-          <p class="research-empty">{{ i18n "no_active_grants" }}</p>
-        {{- end }}
       </section>
+      {{- end }}
       {{- if $completed }}
         <section class="research-record-section" aria-labelledby="completed-grants-heading">
           <div class="research-record-section__heading"><h2 id="completed-grants-heading">{{ i18n "completed_grants" }}</h2><span>{{ len $completed }}</span></div>

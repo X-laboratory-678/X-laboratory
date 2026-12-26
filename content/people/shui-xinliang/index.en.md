@@ -5,7 +5,7 @@ id: shui-xinliang
 translationKey: people-shui-xinliang
 aliases:
   - /people/shui-xinliang/
-role: Master Student (Year 3)
+role: Master’s Student (Year 3)
 category: master
 cohort: year3
 status: current

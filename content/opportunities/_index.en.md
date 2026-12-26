@@ -1,9 +1,10 @@
 ---
-title: Vacancies
-description: Confirmed X-Laboratory vacancies and official application guidance.
+title: Graduate Admissions
+description: Graduate admissions and research inquiries at Shanghai University of Electric Power.
 translationKey: opportunities
 aliases:
   - /opportunities/
+  - /deadlines/
 ---
 
-General degree applications follow the official admissions policies and schedules of Shanghai University of Electric Power. Any laboratory-specific vacancy will be published here only after it has been confirmed.
+The university publishes graduate programmes, eligibility criteria and application dates on its admissions site. To discuss a research idea with our group, introduce yourself and tell us which paper or project caught your attention.

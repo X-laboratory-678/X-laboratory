@@ -5,9 +5,9 @@ Official website source for **X-Laboratory** at Shanghai University of Electric 
 - Live site: <https://x-laboratory-678.github.io/X-laboratory/>
 - Repository: <https://github.com/X-laboratory-678/X-laboratory>
 - Production branch: `main`
-- Status: Pages CMS is live on main; /admin/ links to it, with the legacy Worker editor retained for rollback.
+- [在线改稿](https://x-laboratory-678.github.io/X-laboratory/admin/) · [中文操作指南](docs/editing.zh.md) · [Pages CMS](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main)
 
-The public site is a bilingual, content-driven Hugo website deployed automatically to GitHub Project Pages. Pages CMS edits existing Markdown bundles through the repository-scoped GitHub App; content remains in Git, with no content database, site application server, or Node frontend build pipeline.
+Hugo builds the English and Simplified Chinese sites from Git. Anyone can prepare changes in a browser. An authorized maintainer reviews the changes and publishes through Pages CMS. GitHub Actions validates the result before deployment to GitHub Pages.
 
 ## Technology
 
@@ -31,6 +31,11 @@ Public content uses documentation-style route groups:
 /docs/research/              Research
 /docs/research/publications/ Publications
 /docs/research/projects/     Projects
+/docs/research/grants/       Research Support
+/docs/home/opportunities/    Graduate Admissions
+/docs/events/                Talks & Events
+/materials/                  Reading Lists
+/admin/                      Chinese editor and handoff
 ```
 
 Chinese routes use the same stable ASCII paths below `/zh/`. Legacy top-level routes remain redirect aliases.
@@ -51,13 +56,13 @@ data/                  Controlled IDs, labels, categories, and ordering
 i18n/                  Shared interface translations
 ```
 
-The content repository includes schemas for Grants, Opportunities, Events, Resources, and Materials. Pages CMS manages existing records in ten collections, including bilingual Research pages (editing only), while controlled vocabularies and site settings remain outside the editor. Creating, renaming, and deleting records are disabled. Existing Page Bundle images remain read-only except for the optional People portrait upload to `static/uploads/`. Projects with `projectType: tool` also populate the Tools directory. See `docs/missing-information.md` for facts still needed from the laboratory.
+The public form supports nine sections plus creation of people, news and publications. The hosted Pages CMS editor manages ten collections with nine draft actions and a native member form. Rename and delete remain disabled. Only People portraits accept uploads in `static/uploads/`.
 
-The CMS landing page is served at `/admin/` and links to Pages CMS on `main`. Authorized GitHub users can sign in; maintainers can invite email collaborators through Pages CMS. Saving to `main` creates a commit directly and triggers the bilingual audit, Hugo build, site audit, and GitHub Pages deployment. A failed build leaves the commit on `main` while production remains on its last successful deployment. See [the CMS setup guide](docs/cms-setup.md).
+At [the editing desk](https://x-laboratory-678.github.io/X-laboratory/admin/) a contributor can prepare a proposal, preview the text and share a link or JSON file. Maintainers use **发布改稿** in Pages CMS to validate the revision, apply the changes to the English and Chinese pair and deploy. Ordinary Pages CMS saves to `main` commit directly before the deployment checks run. See [editing and publishing](docs/cms-setup.md).
 
-Grants and Opportunities now have bilingual public directories with honest empty states. Draft example bundles exercise their layouts locally but are excluded from production; they are not evidence of funding or recruitment.
+Research Support lists project partners, Admissions links to the university and Talks includes events from News. Reading Lists groups publications by research area. Old links to inactive sections resolve to relevant published pages in the same language.
 
-People, Publications, Projects, Research, and News are authoritative in their Page Bundles. Stable IDs—not display names—connect related content. Homepage and related-content summaries are generated from these sources. Public email, phone, and laboratory address have one source of truth under `params.contact` in `config/_default/params.yaml`; the PI's People email remains the institutional address.
+Permanent IDs connect page bundles. The site builds recent news, related work, search results and the public editing catalog from these sources. The public email, phone and address are configured in `config/_default/params.yaml`. The PI profile contains the institutional email.
 
 Draft Example bundles remain development fixtures for validation and are excluded from production. Factual provenance is recorded in `docs/content-sources.md`.
 
@@ -91,11 +96,15 @@ hugo server -D
 
 ## Strict Build and Audit
 
-Run both quality gates after content, template, CSS, JavaScript, configuration, or deployment changes:
+The production checks use the pinned Hugo Extended, Ruby and Python 3. The optional browser module tests run on Node 22 or newer.
 
 ```bash
+ruby scripts/pages-cms-content.rb audit-config
+ruby scripts/test-pages-cms-content.rb
+python3 scripts/audit-content-pairs.py
 hugo --gc --minify --cleanDestinationDir --environment production --panicOnWarning --printPathWarnings
-python scripts/audit-site.py public
+python3 scripts/audit-site.py public
+node --test scripts/test-editor.mjs
 ```
 
 The strict build must have zero warnings, and the audit must report zero critical errors. Generated `public/` and `resources/_gen/` output must not be committed.
@@ -104,10 +113,10 @@ The local production configuration intentionally uses a reserved `example.invali
 
 ## Deployment
 
-The supported deployment flow is:
+GitHub Actions deploys the audited build from the production branch.
 
 ```text
-Pages CMS save to main
+Push or Pages CMS save to main
 → GitHub Actions bilingual bundle audit
 → pinned Hugo strict build and generated-site audit
 → Pages artifact upload
@@ -117,6 +126,8 @@ Pages CMS save to main
 Do not create a `gh-pages` branch or manually upload `public/`. The current site has no custom domain or `CNAME`.
 
 ## Documentation
+
+- [网站改稿与发布指南](docs/editing.zh.md)
 
 - [Routine maintenance](docs/maintenance.md)
 - [CMS setup and repository publishing](docs/cms-setup.md)

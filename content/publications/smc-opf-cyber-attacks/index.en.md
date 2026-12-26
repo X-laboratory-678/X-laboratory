@@ -16,7 +16,8 @@ venue: "IEEE SMC 2021"
 year: 2021
 publicationType: conference
 publicationStatus: published
-paperUrl: https://dblp.org/rec/conf/smc/XuLA021
+doi: 10.1109/smc52423.2021.9658699
+paperUrl: https://ieeexplore.ieee.org/document/9658699/
 bibtex: citation.bib
 selected: false
 researchAreas:

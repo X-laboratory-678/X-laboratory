@@ -1,0 +1,32 @@
+{{- $feed := partialCached "news/feed.html" . site.Language.Lang -}}
+{{- with $feed -}}
+  {{- $year := (index . 0).year -}}
+  {{- $items := where . "year" $year -}}
+  {{- $months := slice -}}
+  {{- range $items -}}
+    {{- if and .month (not (in $months .month)) }}{{ $months = $months | append .month }}{{ end -}}
+  {{- end -}}
+  {{- $months = $months | append 0 -}}
+  <section class="cola-news" aria-labelledby="home-news-heading">
+    <h2 id="home-news-heading">
+      <svg class="cola-section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v13l-4 4h-5l-4 3v-3H3zM9 8v6m6-6v6"/></svg>
+      <span>{{ i18n "home_year_news" (dict "Year" $year) }}</span>
+    </h2>
+    <div class="cola-news__tabs" role="tablist" aria-label="{{ i18n "home_news_months" }}" hidden>
+      {{- range $months -}}
+        <button type="button" class="cola-news__tab" id="news-tab-{{ . }}" role="tab" aria-selected="false" aria-controls="news-panel" data-news-tab="{{ . }}">
+          {{- if not . }}{{ i18n "home_all_months" }}{{ else if eq site.Language.Lang "zh" }}{{ . }}月{{ else }}{{ index (slice "" "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec") . }}{{ end -}}
+        </button>
+      {{- end -}}
+    </div>
+    <div class="cola-news__panel" id="news-panel">
+      <ul class="feed-list">{{ range $items }}{{ partial "news/feed-item.html" . }}{{ end }}</ul>
+    </div>
+    <p class="cola-news__archive">
+      <svg class="cola-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM9 12h6"/></svg>
+      {{ with site.GetPage "/news" }}<a href="{{ .RelPermalink }}">{{ i18n "home_news_archive" }}</a>{{ end }}
+      <span aria-hidden="true">·</span>
+      {{ with site.GetPage "/publications" }}<a href="{{ .RelPermalink }}">{{ i18n "home_results_archive" }}</a>{{ end }}
+    </p>
+  </section>
+{{- end -}}

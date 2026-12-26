@@ -1,10 +1,10 @@
 ---
-title: Events
-description: Seminars, reading groups, workshops, and other laboratory activities.
+title: Talks & Events
+description: Presentations, seminars and academic exchanges involving X-Laboratory.
 translationKey: events
 aliases:
+  - /docs/events/reading-group/
+  - /docs/events/study-group/
+  - /docs/events/x-laboratory-seminar-series/
   - /events/
-draft: false
 ---
-
-This directory collects verified X-Laboratory seminars, reading groups, workshops, and other public activities. Event details are published after their dates, format, participants, and public sources are confirmed.

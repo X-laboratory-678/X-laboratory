@@ -1,16 +1,15 @@
-{{- $page := . -}}
-<article class="research-record project-card">
-  <div class="project-card__mark" aria-hidden="true">{{ substr $page.Title 0 1 }}</div>
-  <p class="research-record__meta">
-    {{- i18n (printf "project_status_%s" $page.Params.status) -}}
-    {{- with partial "project/period.html" $page }}<span aria-hidden="true"> · </span>{{ . }}{{ end -}}
-  </p>
-  <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
-  {{- with $page.Params.summary }}<p class="research-record__summary">{{ . }}</p>{{ end -}}
-  {{- with $page.Params.researchAreas }}
-    <ul class="research-record__links" aria-label="{{ i18n "research_areas" }}">
-      {{- range . }}<li>{{ partial "research/area-link.html" (dict "site" site "id" .) }}</li>{{ end -}}
-    </ul>
-  {{- end -}}
-  <a class="text-link" href="{{ $page.RelPermalink }}">{{ i18n "view_project" }}</a>
+<article class="project-row">
+  <div class="project-row__source">
+    {{- with partial "project/period.html" . }}<p>{{ . }}</p>{{ end }}
+    {{- with .Params.partner }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <div class="project-row__text">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- with .Params.summary }}<p>{{ . }}</p>{{ end }}
+    {{- with .Params.researchAreas }}
+      <ul class="project-row__areas" aria-label="{{ i18n "research_areas" }}">
+        {{- range . }}<li>{{ partial "research/area-link.html" (dict "site" site "id" .) }}</li>{{ end -}}
+      </ul>
+    {{- end }}
+  </div>
 </article>

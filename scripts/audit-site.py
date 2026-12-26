@@ -41,7 +41,42 @@ PLACEHOLDER_PATTERNS = (
     re.compile(r"\bLorem ipsum\b", re.IGNORECASE),
 )
 
+# Apply these to visitor copy and metadata, never to private editorial guidance.
 EDITORIAL_LEAKAGE_PHRASES = (
+    "under construction",
+    "coming soon",
+    "待补充",
+    "稍后上线",
+    "add the abstract or publication notes here",
+    "add the complete news item here",
+    "add the detailed project description here",
+    "add the material article here",
+    "add the verified event description here",
+    "add the verified grant description here",
+    "add the verified opportunity details here",
+    "add the verified resource description here",
+    "under development",
+    "marked as placeholders",
+    "is being assembled from",
+    "verified laboratory records",
+    "no verified ",
+    "will be listed here",
+    "only after it has been confirmed",
+    "the public source does not",
+    "the public university profile",
+    "no public grant number",
+    "independently audited metrics",
+    "正在建设",
+    "建设中",
+    "占位内容",
+    "经过核实",
+    "已核实",
+    "未经公开核实",
+    "待填写",
+    "信息确认后",
+    "第三方审计",
+    "本网站不将",
+    "本页面不",
     "缺少直接证据时",
     "本页面不为项目归属",
     "未导入",
@@ -530,7 +565,13 @@ class Audit:
         for document in self.documents.values():
             if document.is_alias:
                 continue
-            visible = " ".join(document.visible_text).casefold()
+            if not document.indexable:
+                continue
+            visible = " ".join(document.titles + document.descriptions + document.visible_text).casefold()
+            if document.relative.endswith("docs/home/members/index.html") and re.search(
+                r"(?<!\d)0\s*(members\b|名成员)", visible
+            ):
+                self.error(f"{document.relative}: empty member group")
             for phrase in EDITORIAL_LEAKAGE_PHRASES:
                 if phrase.casefold() in visible:
                     self.error(f"{document.relative}: public editorial leakage: {phrase}")
@@ -584,6 +625,93 @@ class Audit:
             if expected_sitemap not in content:
                 self.error("robots.txt does not point to the configured sitemap")
 
+    def audit_directories(self) -> None:
+        # Check the visitor journey, including old bookmarks and empty directories.
+        for document in self.documents.values():
+            if not document.is_alias:
+                continue
+            target, _ = self.local_path(document.canonical(), document)
+            destination = self.documents.get(target.relative_to(self.root).as_posix()) if target and target.is_relative_to(self.root) else None
+            if not destination or not destination.indexable:
+                self.error(f"{document.relative}: redirect does not reach a published page")
+            elif document.relative.startswith("zh/") != destination.relative.startswith("zh/"):
+                self.error(f"{document.relative}: redirect changes language")
+
+        destinations = {
+            "docs/events/": ("docs/home/news/", "docs/events/"),
+            "docs/research/grants/": ("docs/research/projects/", "docs/research/grants/"),
+            "materials/": ("docs/research/publications/", "materials/"),
+        }
+        for language in ("", "zh/"):
+            for route, choices in destinations.items():
+                page = self.documents.get(f"{language}{route}index.html")
+                # A child link is evidence of a real entry, not just a menu label.
+                prefixes = tuple(f"{self.base_path}{language}{path}" for path in choices)
+                if not page or not page.indexable or not any(
+                    tag == "a" and href.startswith(prefixes) and href not in prefixes
+                    and urlparse(href).path.rstrip("/") + "/" not in prefixes
+                    for tag, _, href in page.references
+                ):
+                    self.error(f"{language}{route}: no links to published entries")
+
+    def audit_search(self) -> None:
+        for locale in ("en", "zh-CN"):
+            pages = [d for d in self.documents.values() if d.indexable and d.lang == locale]
+            indexes = set()
+            for page in pages:
+                inputs = [attrs.get("data-index") for _, attrs in page.controls if "data-search-input" in attrs]
+                if len(inputs) != 1 or not inputs[0]:
+                    self.error(f"{page.relative}: expected a search index")
+                    continue
+                indexes.add(inputs[0])
+            if len(indexes) != 1:
+                self.error(f"search: expected one shared index for {locale}")
+                continue
+            target, _ = self.local_path(indexes.pop())
+            if not target or not target.is_relative_to(self.root):
+                self.error(f"search: invalid local index for {locale}")
+                continue
+            try:
+                rows = json.loads(target.read_text(encoding="utf-8"))
+                actual = Counter(urljoin(self.site_origin, row["href"]) for row in rows)
+                if actual != Counter(page.canonical() for page in pages):
+                    self.error(f"search: missing, duplicate or unpublished {locale} results")
+                for row in rows:
+                    if not row["title"].strip() or not row["content"].strip():
+                        self.error(f"search: missing title or text for {row['href']}")
+            except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
+                self.error(f"search: unreadable {locale} index: {exc}")
+
+    def audit_editor_catalog(self) -> None:
+        # The anonymous editor must only expose explicitly editable public fields.
+        try:
+            catalog = json.loads((self.root / "admin/content.json").read_text(encoding="utf-8"))
+            sections = catalog["config"]["sections"]
+            seen = set()
+            for row in catalog["records"]:
+                section, slug = row["section"], row["slug"]
+                if (section, slug) in seen or not re.fullmatch("[0-9a-f]{64}", row["base"]):
+                    self.error(f"editor: duplicate or unversioned record {section}/{slug}")
+                seen.add((section, slug))
+                for group in ("en", "zh", "common"):
+                    fields = sections[section].get("common" if group == "common" else "fields", [])
+                    if set(row["values"][group]) - set(fields):
+                        self.error(f"editor: unexpected {group} fields in {section}/{slug}")
+                for language in ("en", "zh"):
+                    target, _ = self.local_path(row["links"][language])
+                    if not target or not target.is_relative_to(self.root):
+                        self.error(f"editor: invalid source link for {section}/{slug}")
+                        continue
+                    document = self.documents.get(target.relative_to(self.root).as_posix())
+                    locale = "zh-CN" if language == "zh" else "en"
+                    if not document or not document.indexable or document.lang != locale:
+                        self.error(f"editor: unpublished or mismatched language for {section}/{slug}")
+            for section in sections:
+                if not any(key[0] == section for key in seen):
+                    self.error(f"editor: missing {section} records")
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            self.error(f"editor: unreadable catalog: {exc}")
+
     def audit_required_routes(self) -> None:
         for relative in REQUIRED_HTML:
             path = self.root / relative
@@ -605,6 +733,9 @@ class Audit:
             self.audit_placeholders()
             self.audit_editorial_leakage()
             self.audit_xml_and_robots()
+            self.audit_directories()
+            self.audit_search()
+            self.audit_editor_catalog()
             self.audit_required_routes()
 
         js_bytes = sum((self.root / path).stat().st_size for path in self.runtime_js if (self.root / path).is_file())

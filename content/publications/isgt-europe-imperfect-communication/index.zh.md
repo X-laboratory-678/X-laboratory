@@ -15,7 +15,8 @@ venue: "2016 IEEE PES Innovative Smart Grid Technologies Conference Europe (ISGT
 year: 2016
 publicationType: conference
 publicationStatus: published
-paperUrl: https://dblp.org/rec/conf/isgteurope/XuSD16
+doi: 10.1109/isgteurope.2016.7856209
+paperUrl: https://ieeexplore.ieee.org/document/7856209/
 bibtex: citation.bib
 selected: false
 researchAreas:

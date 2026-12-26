@@ -5,7 +5,7 @@ id: li-chao
 translationKey: people-li-chao
 aliases:
   - /people/li-chao/
-role: Master Student (Year 1)
+role: Master’s Student (Year 1)
 category: master
 cohort: year1
 status: current

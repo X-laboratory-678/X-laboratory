@@ -15,7 +15,7 @@ year: 2017
 publicationType: conference
 publicationStatus: published
 doi: 10.1109/ICCW.2017.7962774
-paperUrl: https://dblp.org/rec/conf/icc/XuS17
+paperUrl: https://ieeexplore.ieee.org/document/7962774/
 bibtex: citation.bib
 selected: false
 researchAreas:

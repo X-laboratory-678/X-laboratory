@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" fill="none">
+  <defs>
+    <g id="tower" stroke="#172431" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="4.2" d="M-39 174-14 98-10 25-23 4M39 174 14 98 10 25 23 4M-14 98H14M-29 145H29"/>
+      <path stroke-width="2.4" d="m-23 4 8 22h30l8-22M-11 28l22 27h-22l23 25h-24l26 18-35 23 50 24-67 28m50-145-22 27 23 25-26 18 35 23-50 24 67 28"/>
+      <path fill="#172431" d="M-13 39-49 53h98L13 39l1 4 19 7h-66l19-7zm0 32-44 15H57L13 71l1 4 25 8h-78l25-8zM-45 172h13v4h-13zm77 0h13v4H32z"/>
+      <path stroke-width="3" d="M-43 54v9m86-9v9m-93 24v10m100-10v10"/>
+    </g>
+    <g id="turbine" fill="#354d60">
+      <path d="M-2 79 0 3l1 1 2 75zM0-3l-3-17 5-27 1 25-2 19zM-3 1l-12 11-28 9 24-13 14-9zm6 1 16 5 21 19-23-13-15-9z"/>
+      <circle r="3.6"/>
+    </g>
+  </defs>
+  <circle cx="337" cy="89" r="43" fill="#e1f2ff"/>
+  <path fill="#d7e5ee" d="m2 174 41-24 30 5 34-21 19 4 41-24 41 21 47-12 50 19 25-6 31 14 43-19 69 38-220 15z"/>
+  <path fill="#93aabc" d="m12 174 55-9 36-15 47 8 50-18 33 15 42-9 35 12 45-13 33 13 60-2 29 19-222 12z"/>
+  <use href="#turbine" transform="translate(134 74) scale(1.07)"/>
+  <use href="#turbine" transform="translate(68 114) scale(.64)"/>
+  <use href="#turbine" transform="translate(176 116) scale(.48)"/>
+  <path fill="#57748a" d="M296 168v-28h12v-24h14v24h9V96h5v-9h2v9h8v37h9v-13h13v48zm102 0v-21h10v-26h10V99h12v33h8v10h13v26z"/>
+  <g stroke="#fff" stroke-width="2" stroke-dasharray="3 4">
+    <path d="M315 121v31m22-49v47m5-47v47m81-45v41m4-41v41"/>
+  </g>
+  <g stroke="#293e50" stroke-width="1.65">
+    <path d="M3 82Q108 129 224 17m46 0q52 84 115 62 49 25 91 6M4 128Q113 150 204 76m86 0q45 58 87 26 60 38 101 17M5 139q111 31 192-29m100 0q41 45 77 8 48 37 103 12"/>
+  </g>
+  <use href="#tower" transform="translate(396 77) scale(.52)"/>
+  <use href="#tower" transform="translate(247 13)"/>
+  <path fill="#172431" d="M1 179q54 1 86-12l19 1 32-11 37 17 25-3 30 10 62-3 22-11 30 3 36-16 39 4 40 13 18 8-68-6-15 5-31-2-41 10-37 7-91-1-28-10-35-7-54 7z"/>
+  <g fill="#0873bb" stroke="white" stroke-width="1.2">
+    <circle cx="204" cy="76" r="3.6"/><circle cx="290" cy="76" r="3.6"/>
+    <circle cx="197" cy="110" r="3.6"/><circle cx="297" cy="110" r="3.6"/>
+  </g>
+</svg>

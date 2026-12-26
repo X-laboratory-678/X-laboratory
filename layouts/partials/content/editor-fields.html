@@ -1,0 +1,23 @@
+{{- $page := .page -}}
+{{- $fields := dict -}}
+{{- range .keys -}}
+  {{- $key := . -}}
+  {{- $value := "" -}}
+  {{- if eq $key "body" -}}
+    {{- $value = strings.TrimSpace $page.RawContent -}}
+  {{- else if eq $key "description" -}}
+    {{- $value = $page.Description -}}
+  {{- else if eq $key "title" -}}
+    {{- $value = $page.Title -}}
+  {{- else if eq $key "researchInterests" -}}
+    {{- with $page.Params.researchInterests }}{{ $value = delimit . "\n" }}{{ end -}}
+  {{- else if and (eq $key "alumniNext") (ne $page.Params.category "alumni") -}}
+    {{- continue -}}
+  {{- else -}}
+    {{- $path := split (lower $key) "." -}}
+    {{- $value = index $page.Params (index $path 0) | default "" -}}
+    {{- if eq (len $path) 2 }}{{ $value = index $value (index $path 1) | default "" }}{{ end -}}
+  {{- end -}}
+  {{- $fields = merge $fields (dict $key (printf "%v" $value)) -}}
+{{- end -}}
+{{- return $fields -}}

@@ -1,0 +1,19 @@
+{{- $entries := slice -}}
+{{- range site.Pages -}}
+  {{- if or .Draft (not (in (slice "page" "section" "home") .Kind)) }}{{ continue }}{{ end -}}
+  {{- $terms := slice (.Plain | plainify | truncate 360) .Description (.Params.summary | default "") -}}
+  {{- range .AllTranslations -}}
+    {{- $terms = $terms | append .Title -}}
+    {{- with .Params.displayTitle }}{{ $terms = $terms | append . }}{{ end -}}
+    {{- with .Params.researchInterests }}{{ $terms = $terms | append . }}{{ end -}}
+  {{- end -}}
+  {{- with .Params.doi }}{{ $terms = $terms | append . }}{{ end -}}
+  {{- with .Params.venue }}{{ $terms = $terms | append . }}{{ end -}}
+  {{- with .Params.year }}{{ $terms = $terms | append (printf "%v" .) }}{{ end -}}
+  {{- range .Params.authors -}}
+    {{- if reflect.IsMap . }}{{ $terms = $terms | append .name }}{{ end -}}
+  {{- end -}}
+  {{- $entries = $entries | append (dict "title" (.Params.displayTitle | default .Title) "href" .RelPermalink "content" (delimit (uniq $terms) " ")) -}}
+{{- end -}}
+{{- $index := resources.FromString (printf "search/%s.json" site.Language.Lang) (jsonify $entries) | resources.Fingerprint -}}
+{{- return $index.RelPermalink -}}

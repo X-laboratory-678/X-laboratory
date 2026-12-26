@@ -18,15 +18,18 @@
     {{- $pageTitle = printf "%s | %s" $displayTitle site.Title -}}
   {{- end -}}
   {{- $description := .Description | default .Params.summary | default site.Params.description -}}
-  {{- if and (eq .Section "people") (not .Description) .Params.role -}}
-    {{- $description = printf "%s — %s, %s" .Params.role site.Params.labName site.Params.universityName -}}
+  {{- if and (eq .Section "people") .Params.role -}}
+    {{- $description = printf "%s · %s · %s" .Title .Params.role site.Params.labName -}}
     {{- if eq .Params.category "alumni" -}}
-      {{- $description = printf "%s · %s · %s" .Title .Params.role site.Params.labName -}}
       {{- with .Params.alumniNext -}}{{- $description = printf "%s — %s" $description . -}}{{- end -}}
+    {{- else -}}
+      {{- with .Params.researchInterests -}}{{- $description = printf "%s — %s" $description (delimit (first 3 .) " · ") -}}{{- end -}}
     {{- end -}}
+  {{- else if and (eq .Section "publications") (not .Description) .Params.year -}}
+    {{- $description = printf "%s · %v — %s" (.Params.venue | default (i18n "publication")) .Params.year $displayTitle -}}
   {{- end -}}
-  {{- if and (eq .Section "publications") (not .Description) .Params.year -}}
-    {{- $description = printf "%s · %v — %s" (.Params.venue | default (i18n "publication")) .Params.year site.Params.labName -}}
+  {{- if lt (strings.RuneCount (plainify $description)) 10 -}}
+    {{- $description = printf "%s — %s" $pageTitle $description -}}
   {{- end -}}
   <title>{{ $pageTitle }}</title>
   <meta name="description" content="{{ $description | plainify }}">

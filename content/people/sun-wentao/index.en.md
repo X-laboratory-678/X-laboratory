@@ -4,7 +4,7 @@ description: Wentao Sun is a Year 2 master's student researching computing–pow
   coordination at X-Laboratory.
 id: sun-wentao
 translationKey: people-sun-wentao
-role: Master Student (Year 2)
+role: Master’s Student (Year 2)
 category: master
 cohort: year2
 status: current

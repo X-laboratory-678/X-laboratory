@@ -6,18 +6,20 @@ if (tabList) {
   const newsSection = tabList.closest('.cola-news');
   const items = [...(newsSection?.querySelectorAll('[data-news-item]') ?? [])];
 
-  if (!tabs.length) {
-    // The page remains fully readable when there are no month tabs.
-  } else {
+  const panel = newsSection.querySelector("#news-panel");
+  if (panel && tabs.length > 1) {
+    panel.setAttribute("role", "tabpanel");
+    panel.tabIndex = 0;
+    tabList.hidden = false;
     const selectMonth = (month) => {
       tabs.forEach((tab) => {
         const selected = tab.dataset.newsTab === month;
-        tab.classList.toggle('is-selected', selected);
+        if (selected) panel.setAttribute("aria-labelledby", tab.id);
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
       });
       items.forEach((item) => {
-        item.hidden = item.dataset.newsItem !== month;
+        item.hidden = month !== "0" && item.dataset.newsItem !== month;
       });
     };
 

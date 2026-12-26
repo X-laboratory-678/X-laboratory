@@ -1,25 +1,15 @@
 {{ define "main" }}
-  {{- $pages := where .Pages "Draft" false -}}
-  {{- if not hugo.IsProduction }}{{- $pages = .Pages -}}{{- end -}}
-  {{- $pages = sort $pages "Title" "asc" -}}
-  {{- $pages = sort $pages "Date" "desc" -}}
-  <header class="directory-header section">
-    <div class="container stack">
-      <p class="eyebrow">{{ i18n "nav_news" }}</p>
-      <h1>{{ .Title }}</h1>
-      <div class="prose">{{ .Content }}</div>
-    </div>
-  </header>
-  <section class="news-directory section" aria-labelledby="latest-news-heading">
-    <div class="container">
-      <h2 id="latest-news-heading">{{ i18n "latest_news" }}</h2>
-      {{- with $pages -}}
-        <ol class="news-timeline">
-          {{- range . }}<li>{{ partial "news/item.html" (dict "page" . "headingLevel" 3) }}</li>{{ end -}}
-        </ol>
-      {{- else -}}
-        <p>{{ i18n "no_news" }}</p>
-      {{- end -}}
-    </div>
-  </section>
+  {{- $items := partialCached "news/feed.html" . site.Language.Lang -}}
+  {{- $years := slice -}}
+  {{- range $items }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end -}}
+  <header class="directory-header"><h1>{{ i18n "nav_news" }}</h1></header>
+  <div class="news-directory">
+    <nav class="section-index" aria-label="{{ i18n "filter_year" }}">{{ range $years }}<a href="#year-{{ . }}">{{ . }}</a>{{ end }}</nav>
+    {{- range $year := $years -}}
+      <section aria-labelledby="year-{{ $year }}">
+        <h2 id="year-{{ $year }}">{{ $year }}</h2>
+        <ul class="feed-list">{{ range where $items "year" $year }}{{ partial "news/feed-item.html" . }}{{ end }}</ul>
+      </section>
+    {{- end -}}
+  </div>
 {{ end }}

@@ -17,8 +17,8 @@
     {{- end }}
     {{- with $page.Params.researchInterests }}
       <p class="member-card__interests">
-        <span class="member-card__label">{{ i18n "person_research_interests" }}:</span>
-        <span>{{ delimit (first 3 .) ", " }}</span>
+        <span class="member-card__label">{{ i18n "person_research_interests" }}{{ cond (eq site.Language.Lang "zh") "：" ":" }}</span>
+        <span>{{ delimit (first 3 .) (cond (eq site.Language.Lang "zh") "、" ", ") }}</span>
       </p>
     {{- end }}
   </div>

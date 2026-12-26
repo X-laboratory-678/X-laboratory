@@ -1,24 +1,21 @@
-.news-directory {
-  padding-top: var(--space-12);
-}
-
-.news-directory > .container {
-  max-width: 58rem;
+.news-directory section {
+  margin-block: 2rem;
 }
 
 .news-directory h2 {
-  margin: 0 0 var(--space-8);
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .news-timeline {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--color-border);
   list-style: none;
 }
 
-.news-timeline > li {
-  border-bottom: 1px solid var(--color-border);
+.news-timeline h2 {
+  margin: 0;
 }
 
 .news-item {

@@ -1,0 +1,36 @@
+{{- $records := slice -}}
+{{- $config := hugo.Data.editor -}}
+{{- $single := dict "home" "/" "join" "/join" "admissions" "/opportunities" "contact" "/contact" -}}
+{{- range $section, $schema := $config.sections -}}
+  {{- $pages := where site.RegularPages "Section" $section -}}
+  {{- with index $single $section }}{{ $pages = slice (site.GetPage .) }}{{ end -}}
+  {{- range $en := $pages -}}
+    {{- if or (not $en) $en.Draft }}{{ continue }}{{ end -}}
+    {{- $slug := $section -}}
+    {{- if not (index $single $section) }}{{ $slug = path.Base $en.File.Dir }}{{ end -}}
+    {{- range $zh := $en.Translations -}}
+      {{- if or $zh.Draft (ne $zh.Lang "zh") }}{{ continue }}{{ end -}}
+      {{- $enSource := replace (readFile (path.Join "content" $en.File.Path)) "\r\n" "\n" -}}
+      {{- $zhSource := replace (readFile (path.Join "content" $zh.File.Path)) "\r\n" "\n" -}}
+      {{- $revision := crypto.SHA256 (printf "%s\n%s" $enSource $zhSource) -}}
+      {{- $values := dict
+        "en" (partial "content/editor-fields.html" (dict "page" $en "keys" $schema.fields))
+        "zh" (partial "content/editor-fields.html" (dict "page" $zh "keys" $schema.fields))
+        "common" (partial "content/editor-fields.html" (dict "page" $en "keys" $schema.common))
+      -}}
+      {{- $record := dict
+        "section" $section "slug" $slug "base" $revision
+        "title" (dict "en" $en.Title "zh" $zh.Title)
+        "links" (dict "en" $en.RelPermalink "zh" $zh.RelPermalink)
+        "values" $values
+      -}}
+      {{- if and (eq $section "publications") $en.Params.doi -}}
+        {{- $record = merge $record (dict "doi" $en.Params.doi) -}}
+      {{- end -}}
+      {{- $records = $records | append $record -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $data := dict "config" $config "records" $records "version" 1 -}}
+{{- $catalog := resources.FromString "admin/content.json" (jsonify $data) -}}
+{{- $path := $catalog.RelPermalink -}}

@@ -5,7 +5,7 @@ id: duan-xiayi
 translationKey: people-duan-xiayi
 aliases:
   - /people/duan-xiayi/
-role: Master Student (Year 3)
+role: Master’s Student (Year 3)
 category: master
 cohort: year3
 status: current

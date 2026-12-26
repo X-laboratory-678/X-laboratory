@@ -5,9 +5,8 @@
   <body dir="{{ site.Language.Direction | default "ltr" }}">
     <a class="skip-link" href="#main-content">{{ i18n "skip_to_content" }}</a>
     <input type="checkbox" class="hidden toggle" id="menu-control" aria-label="{{ i18n "open_menu" }}">
-    <input type="checkbox" class="hidden toggle" id="toc-control" aria-hidden="true">
 
-    <main class="container flex">
+    <div class="container flex">
       <aside id="primary-navigation" class="book-menu" aria-label="{{ i18n "primary_navigation" }}">
         {{ partial "header.html" . }}
       </aside>
@@ -18,18 +17,18 @@
             <label for="menu-control" class="book-menu-toggle" role="button" tabindex="0" aria-controls="primary-navigation" aria-expanded="false">
               <img src="{{ "icons/menu.svg" | relURL }}" class="book-icon" width="24" height="24" alt="{{ i18n "open_menu" }}">
             </label>
-            <h3>{{ if .IsHome }}{{ i18n "nav_home" }}{{ else }}{{ .Title }}{{ end }}</h3>
-            <label for="toc-control" class="book-toc-toggle"></label>
+            <span class="book-header__title">{{ if .IsHome }}{{ i18n "nav_home" }}{{ else }}{{ .Title }}{{ end }}</span>
+            <span class="book-header__lang">{{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" aria-label="{{ .Language.Label }}">{{ if eq .Lang "en" }}EN{{ else }}中文{{ end }}</a>{{ end }}</span>
           </div>
         </header>
 
-        <article id="main-content" class="markdown" tabindex="-1">
+        <main id="main-content" class="markdown" tabindex="-1">
           {{ block "main" . }}{{ end }}
-        </article>
+        </main>
 
         {{ partial "footer.html" . }}
-        <label for="menu-control" class="hidden book-menu-overlay" aria-label="{{ i18n "close_menu" }}"></label>
+        <label for="menu-control" class="book-menu-overlay" aria-label="{{ i18n "close_menu" }}"></label>
       </div>
-    </main>
+    </div>
   </body>
 </html>

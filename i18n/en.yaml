@@ -5,11 +5,11 @@
 - id: search_label
   translation: Search this site
 - id: search_placeholder
-  translation: Search
+  translation: "Search"
 - id: home_notice_label
   translation: Research inquiries
 - id: home_update_label
-  translation: Site update
+  translation: "Project spotlight"
 - id: home_recent_news
   translation: Recent News
 - id: home_recent_results
@@ -27,11 +27,11 @@
 - id: home_news_archive_intro
   translation: Previous news can be found in the
 - id: home_news_archive
-  translation: news archive
+  translation: "News archive"
 - id: home_results_archive_intro
   translation: Full publication details can be found in the
 - id: home_results_archive
-  translation: publications archive
+  translation: "All publications"
 - id: home_results_other
   translation: Other results
 - id: nav_misc
@@ -41,7 +41,7 @@
 - id: submenu_toggle
   translation: "Toggle {{ .Name }} submenu"
 - id: nav_home
-  translation: Home
+  translation: "Home"
 - id: nav_people
   translation: People
 - id: nav_members
@@ -55,11 +55,11 @@
 - id: nav_research
   translation: Research
 - id: nav_research-areas
-  translation: Research Areas
+  translation: "Research Areas"
 - id: nav_landscape-analysis
   translation: Landscape Analysis
 - id: nav_grants
-  translation: Grants
+  translation: "Research Support"
 - id: nav_research-resources
   translation: Software & Resources
 - id: nav_events
@@ -75,9 +75,9 @@
 - id: nav_event-archive
   translation: Event Archive
 - id: nav_resources
-  translation: Resources
+  translation: "Resources"
 - id: nav_materials
-  translation: Materials
+  translation: "Reading Lists"
 - id: nav_supplementary
   translation: Supplementary
 - id: nav_software
@@ -105,11 +105,11 @@
 - id: events_archive
   translation: Archive
 - id: no_upcoming_events
-  translation: No verified upcoming events are currently published.
+  translation: "No upcoming events."
 - id: no_scheduled_events
-  translation: No verified schedule is currently published.
+  translation: "No scheduled sessions."
 - id: no_archived_events
-  translation: No archived event records are currently published.
+  translation: "No past events."
 - id: event_speaker
   translation: Speaker
 - id: event_affiliation
@@ -137,11 +137,11 @@
 - id: event_series_heading
   translation: Event series
 - id: events_list_heading
-  translation: Verified activities
+  translation: "Academic exchanges"
 - id: back_to_events
   translation: Events
 - id: no_events
-  translation: No verified activities are currently published.
+  translation: "No upcoming events."
 - id: nav_deadlines
   translation: Deadlines
 - id: deadlines_upcoming
@@ -159,11 +159,11 @@
 - id: deadlines_hide_archive
   translation: Hide archive
 - id: no_upcoming_deadlines
-  translation: No verified upcoming conference deadlines are currently published.
+  translation: "No upcoming deadlines."
 - id: no_matching_deadlines
-  translation: No published deadlines match this filter.
+  translation: "No dates match this filter."
 - id: no_archived_deadlines
-  translation: No verified archived conference deadlines are currently published.
+  translation: "No past deadlines."
 - id: deadline_date
   translation: Deadline
 - id: conference_date
@@ -175,11 +175,11 @@
 - id: deadline_categories_and_tags
   translation: Deadline categories and tags
 - id: nav_news
-  translation: News
+  translation: "News Archive"
 - id: nav_join
-  translation: Join Us
+  translation: "Join Us"
 - id: nav_contact
-  translation: Contact
+  translation: "Contact"
 - id: coming_soon
   translation: Coming soon
 - id: open_menu
@@ -255,7 +255,7 @@
 - id: no_publications_match
   translation: No publications match these filters.
 - id: no_publications
-  translation: No publications are available yet.
+  translation: "Browse research areas."
 - id: publication_type_conference
   translation: Conference paper
 - id: publication_type_journal
@@ -293,19 +293,19 @@
 - id: people_group_research_staff
   translation: Research Staff
 - id: people_group_master_year1
-  translation: Master Students (Year 1)
+  translation: "Master’s Students (Year 1)"
 - id: people_group_master_year2
-  translation: Master Students (Year 2)
+  translation: "Master’s Students (Year 2)"
 - id: people_group_master_year3
-  translation: Master Students (Year 3)
+  translation: "Master’s Students (Year 3)"
 - id: people_member_one
   translation: member
 - id: people_member_many
   translation: members
 - id: people_no_published_members
-  translation: No verified members are currently published.
+  translation: "See the member directory."
 - id: person_research_interests
-  translation: Research Interests
+  translation: "Research interests"
 - id: person_present
   translation: present
 - id: person_role
@@ -337,7 +337,7 @@
 - id: people_category_phd
   translation: PhD Students
 - id: people_category_master
-  translation: Master Students
+  translation: Master’s Students
 - id: people_category_ra
   translation: Research Assistants
 - id: people_category_undergraduate
@@ -387,7 +387,7 @@
 - id: other_projects
   translation: Other Projects
 - id: no_projects
-  translation: No verified projects are currently published.
+  translation: "Explore our research areas."
 - id: project_status_planned
   translation: Planned
 - id: project_status_active
@@ -425,7 +425,7 @@
 - id: latest_news
   translation: Latest News
 - id: no_news
-  translation: No news is available yet.
+  translation: "See recent publications."
 - id: back_to_news
   translation: News
 - id: news_related_publication
@@ -433,7 +433,7 @@
 - id: news_related_project
   translation: Related Project
 - id: join_research_fit
-  translation: Research Fit
+  translation: Research Areas
 - id: join_research_fit_intro
   translation: Explore the laboratory's current areas before making a research inquiry.
 - id: join_explore_work
@@ -445,7 +445,7 @@
 - id: join_contact
   translation: How to Get in Touch
 - id: join_contact_intro
-  translation: Please contact the principal investigator for research-related inquiries. Formal applications follow the university's admissions procedures.
+  translation: "Send your research questions or a short description of a proposed collaboration to Jiangjiao Xu."
 - id: join_pi_contact
   translation: Principal investigator contact
 - id: join_contact_pi
@@ -457,7 +457,7 @@
 - id: join_admissions
   translation: Official Admissions Information
 - id: join_admissions_notice
-  translation: Admissions plans, available places, application timelines, and eligibility requirements are governed by the official policies and announcements of Shanghai University of Electric Power.
+  translation: "Find degree programmes, entry requirements and key dates on the university admissions site."
 - id: join_admissions_link
   translation: View official admissions information
 - id: contact_intro_label
@@ -467,9 +467,9 @@
 - id: contact_details
   translation: Contact Details
 - id: contact_public_email
-  translation: Public Email
+  translation: Lab Email
 - id: contact_institutional_email
-  translation: Institutional Email
+  translation: University Email
 - id: contact_phone
   translation: Phone
 - id: contact_copy_email
@@ -519,7 +519,7 @@
 - id: completed_grants
   translation: Completed Grants
 - id: no_active_grants
-  translation: No verified active grant records are currently published.
+  translation: "See project partners below."
 - id: grant_funder
   translation: Funder
 - id: grant_program
@@ -555,9 +555,9 @@
 - id: archived_opportunities
   translation: Archived Opportunities
 - id: no_current_opportunities
-  translation: No currently confirmed laboratory-specific openings.
+  translation: "For graduate study, see the university admissions site."
 - id: funding_and_applications
-  translation: Funding and Applications
+  translation: "Application information"
 - id: opportunity_status
   translation: Status
 - id: opportunity_status_upcoming
@@ -609,9 +609,9 @@
 - id: materials_list
   translation: Materials
 - id: no_material_taxonomy
-  translation: No verified material categories or tags are currently published.
+  translation: "All topics"
 - id: no_materials
-  translation: No verified materials are currently published.
+  translation: "See the reading lists below."
 - id: material_link
   translation: Open material
 - id: material_takeaway
@@ -641,6 +641,48 @@
 - id: back_to_resources
   translation: Resources
 - id: no_resources
-  translation: No verified research resources are currently published.
+  translation: "Explore our publications and projects."
 - id: no_tools
-  translation: No verified tools are currently published.
+  translation: "Explore our research projects."
+- id: home_archive
+  translation: "Archives"
+- id: home_all_months
+  translation: "All"
+- id: home_focus_link
+  translation: "Explore the project"
+- id: home_contact_link
+  translation: "Contact & directions"
+- id: home_published_in
+  translation: "Published in"
+- id: home_year_news
+  translation: "Recent News (Year {{ .Year }})"
+- id: nav_admissions
+  translation: "Graduate Admissions"
+- id: nav_activity
+  translation: "Events"
+- id: nav_talks
+  translation: "Talks & Events"
+- id: project_partners
+  translation: "Project partners and sponsors"
+- id: project_partner
+  translation: "Partner or sponsor"
+- id: reading_intro
+  translation: "Choose a topic to browse papers and download citations for your reading list."
+- id: reading_download
+  translation: "Download BibTeX"
+- id: reading_collection
+  translation: Download citation collection
+- id: publication_filter
+  translation: "Filter publications"
+- id: publication_filter_legend
+  translation: "Underlined authors link to lab profiles. Select a title for the paper and citation details."
+- id: publication_group_preprint
+  translation: "Preprints"
+- id: publication_group_accepted
+  translation: "Accepted"
+- id: search_none
+  translation: "No matches. Try a name, title or DOI."
+- id: search_error
+  translation: Search could not load. Please try again.
+- id: exeter_repository
+  translation: Exeter repository

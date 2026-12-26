@@ -7,13 +7,13 @@
   --color-muted: #4b4b4b;
   --color-border: #e5e7eb;
   --color-border-strong: #adb5bd;
-  --color-accent: #0055bb;
+  --color-accent: #0054c6;
   --color-accent-strong: #00458f;
   --color-accent-soft: #f8f9fa;
-  --color-visited: #8440f1;
-  --color-notice-info: #edf7ff;
+  --color-visited: #633cb6;
+  --color-notice-info: #eef8ff;
   --color-notice-info-border: #4da3ff;
-  --color-notice-warning: #fff0f0;
+  --color-notice-warning: #ffefef;
   --color-notice-warning-border: #ff5b61;
   --color-on-accent: #ffffff;
   --color-focus: #9a4f00;
@@ -22,7 +22,7 @@
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
-  --font-size-xl: clamp(1.5rem, 3vw, 2rem);
+  --font-size-xl: clamp(1.72rem, 5vw, 2rem);
   --leading-body: 1.6;
   --leading-tight: 1.1;
   --content-narrow: 45rem;

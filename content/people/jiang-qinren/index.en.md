@@ -5,7 +5,7 @@ id: jiang-qinren
 translationKey: people-jiang-qinren
 aliases:
   - /people/jiang-qinren/
-role: Master Student (Year 1)
+role: Master’s Student (Year 1)
 category: master
 cohort: year1
 status: current

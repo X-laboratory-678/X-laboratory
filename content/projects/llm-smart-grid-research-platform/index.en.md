@@ -1,10 +1,11 @@
 ---
-title: "Research on a Large-Language-Model-Empowered Research and Innovation Platform for Smart Grids"
+title: "Large Language Models for Smart Grid Research"
 id: llm-smart-grid-research-platform
 translationKey: project-llm-smart-grid-research-platform
 aliases:
   - /projects/llm-smart-grid-research-platform/
-summary: A Shanghai Municipal Education Commission project on a large-language-model-empowered research and innovation platform for smart grids.
+summary: "The project explored how a research platform could use language models to help researchers analyze power system data."
+partner: Shanghai Municipal Education Commission
 hero: ""
 heroAlt: ""
 status: completed
@@ -22,13 +23,7 @@ links: []
 featured: true
 weight: 20
 draft: false
-cmsTitle: "【英文】Research on a Large-Language-Model-Empowered Research and Innovation Platform for Smart Grids"
+cmsTitle: "【英文】Large Language Models for Smart Grid Research"
 ---
 
-This Shanghai Municipal Education Commission artificial-intelligence paradigm-reform project investigates a large-language-model-empowered research and innovation platform for smart grids.
-
-Jiangjiao Xu leads the project. The project period is 2024–2025.
-
-The public university profile identifies this as a Shanghai Municipal Education Commission artificial-intelligence paradigm-reform project. No public grant number, budget, team list, or deployment result is added here.
-
-Source: [Shanghai University of Electric Power faculty profile](https://dqxb.shiep.edu.cn/31/5c/c6639a274780/page.htm).
+As part of the Shanghai Municipal Education Commission’s initiative on artificial intelligence in research, Jiangjiao Xu led a project on the design of a smart grid research platform. The project explored how large language models could support researchers working with power system data.

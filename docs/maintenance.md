@@ -2,7 +2,11 @@
 
 This guide covers routine content maintenance for X-Laboratory. Read `CONTRIBUTING.md` and keep stable IDs, bundle paths, and translation keys unchanged after publication.
 
-## Routine Workflow
+## Routine edits
+
+Send contributors the [Chinese editing guide](editing.zh.md). They can prepare text and share revisions at [the editing form](https://x-laboratory-678.github.io/X-laboratory/admin/). A maintainer reviews the proposal and runs **发布改稿**. See [the workflow guide](cms-setup.md) for the checks, upload scope and access model.
+
+## Maintaining the source
 
 1. Create a focused branch.
 2. Edit the authoritative Markdown Page Bundles or controlled YAML vocabulary.
@@ -15,14 +19,14 @@ Do not edit Hugo-generated `public/` files or upload them manually.
 
 ## Add or Update Content with Pages CMS
 
-Open `/admin/` or the [Pages CMS production editor](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main). Sign in with an authorized GitHub account or use an email invitation from a repository maintainer.
+Open [Pages CMS](https://app.pagescms.org/github/X-laboratory-678/X-laboratory/main). Sign in with an authorized GitHub account or use an email invitation from a repository maintainer.
 
 The production editor opens `main`; saving writes a commit directly to that branch. GitHub Actions then runs the bilingual audit, strict Hugo build, generated-site audit, and Pages deployment. If any check fails, the content commit remains on `main`, but the public site stays on its last successful deployment. A maintainer must correct or revert the commit and verify the next deployment.
 
 In People, create a new Chinese draft with a unique member ID. Once the workflow prepares the bilingual pair, refresh the collection, complete the English draft and choose “发布中英文版本”. Edit existing English and Chinese records separately and keep shared fields aligned. Preserve stable IDs, translation keys, filenames and relationships. Only People portraits support new uploads. See `pages-cms-media-pilot.md` for details.
 
 - Use only the configured category, status, type, and research-area options. Adding or changing a vocabulary requires a reviewed code change.
-- Projects with `projectType: tool` also appear in Tools; do not create a duplicate Tool record.
+- Keep software projects in Projects. The old Tools route currently redirects there. Restore the directory and retire the redirect together if a dedicated software catalog becomes useful.
 - Record authoritative sources and review dates in `docs/content-sources.md`. The CMS does not replace factual review, privacy consent, or image-rights checks.
 
 Repository write access also permits changes outside the content editor. Invite only trusted maintainers to GitHub. Pages CMS email collaborators can edit content and media in their invited repository but cannot manage its configuration or invite other collaborators.
@@ -155,6 +159,8 @@ hugo server -D
 ```
 
 ## Strict Build and Site Audit
+
+Use the full [release checks](../README.md#strict-build-and-audit) for changes to the form, workflow or content model.
 
 Use the exact Hugo Extended version in `.hugo-version`:
 
