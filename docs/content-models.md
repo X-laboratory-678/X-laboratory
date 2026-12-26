@@ -189,9 +189,8 @@ Public laboratory contact data has one authoritative configuration under `params
 | `address.addressCountry` | Yes | Confirmed country code for structured data. |
 | `location.campusName.en` / `.zh` | Yes | Confirmed localized campus name. |
 | `location.latitude` / `.longitude` | Yes | Verified map-marker coordinates stored as decimal strings. |
-| `location.embedBoundingBox` | Yes | Verified OpenStreetMap viewport in west,south,east,north order. |
 
-The PI's `People.email` remains the institutional address. `contact.publicEmail` is the general public contact address and does not overwrite Person metadata. The English and Chinese Contact pages live in `content/contact/` and use a focused layout. `contact.location` stores the verified bilingual campus name, marker coordinates, and embed bounding box. Templates generate a lazy-loaded OpenStreetMap iframe plus address-based Amap and Google Maps links; no API key, map SDK, or JavaScript dependency is used.
+The PI's `People.email` remains the institutional address. `contact.publicEmail` is the general public contact address and does not overwrite Person metadata. The English and Chinese Contact pages live in `content/contact/` and use a focused layout. `contact.location` stores the bilingual campus name and marker coordinates. The shared map partial renders a localized SVG from `assets/maps/yangpu.svg`. The marker follows the configured location, and the navigation links use the Chinese campus name and street address.
 
 Organization JSON-LD may use the public email, telephone, `ContactPoint`, and `PostalAddress`. Person JSON-LD continues to use the institutional People email.
 

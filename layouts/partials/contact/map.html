@@ -1,0 +1,21 @@
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $config := .config.location -}}
+{{/* The SVG uses a local projection of the Yangpu neighbourhood. */}}
+{{- $x := math.Round (add 480 (mul 78920 (sub (float $config.longitude) 121.5430525))) -}}
+{{- $y := math.Round (add 300 (mul 92300 (sub 31.2744 (float $config.latitude)))) -}}
+{{- if or (lt $x 155) (gt $x 805) (lt $y 115) (gt $y 525) -}}
+  {{- errorf "Review the Yangpu map before moving the marker outside its visible area" -}}
+{{- end -}}
+{{- $title := i18n "contact_map_title" -}}
+{{- $options := dict "zh" $zh "x" $x "y" $y "title" $title -}}
+{{- $map := resources.Get "maps/yangpu.svg" | resources.ExecuteAsTemplate (printf "maps/yangpu-%s.svg" site.Language.Lang) $options | resources.Fingerprint -}}
+<figure class="campus-map">
+  <a href="{{ cond $zh .amapURL .googleMapsURL }}" rel="external" aria-label="{{ if $zh }}{{ i18n "contact_open_amap" }}{{ else }}{{ i18n "contact_open_google_maps" }}{{ end }}">
+    <img class="contact-map" src="{{ $map.RelPermalink }}" width="960" height="600" loading="lazy" alt="{{ $title }}">
+  </a>
+  <figcaption>
+    <span><a href="{{ .amapURL }}" rel="external">{{ i18n "map_amap" }} ↗</a>
+      {{ if not $zh }} · <a href="{{ .googleMapsURL }}" rel="external">Google Maps ↗</a>{{ end }}</span>
+    <a href="https://www.openstreetmap.org/copyright" rel="external">© OpenStreetMap contributors</a>
+  </figcaption>
+</figure>

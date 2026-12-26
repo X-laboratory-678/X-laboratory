@@ -686,3 +686,5 @@
   translation: 搜索加载失败，请重试。
 - id: exeter_repository
   translation: 埃克塞特大学存档
+- id: map_amap
+  translation: 高德地图

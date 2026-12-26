@@ -13,6 +13,7 @@
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-xl);
   line-height: 1;
+  text-wrap: balance;
 }
 
 .cola-home__intro p {
@@ -32,6 +33,14 @@
 
 .cola-notice p {
   margin: 0;
+}
+
+.cola-notice__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0 var(--space-4);
+  vertical-align: top;
 }
 
 .cola-notice--info {
@@ -139,9 +148,7 @@
 }
 
 @media (min-width: 56rem) {
-  .cola-home__intro p,
-  .cola-notice p,
-  .feed-list li {
+  .cola-home__intro p {
     text-align: justify;
   }
 }
@@ -204,11 +211,6 @@
 
 .cola-contact__map {
   min-width: 0;
-}
-
-.cola-contact .contact-map {
-  width: 100%;
-  height: 15.5rem;
 }
 
 @media (min-width: 56rem) {

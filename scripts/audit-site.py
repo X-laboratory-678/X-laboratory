@@ -107,10 +107,6 @@ BLOCKED_ROUTE_PARTS = (
 
 URL_KEYS = {"url", "@id", "sameAs", "contentUrl", "mainEntityOfPage"}
 
-APPROVED_EXTERNAL_IFRAMES = {
-    ("https", "www.openstreetmap.org", "/export/embed.html"),
-}
-
 APPROVED_EXTERNAL_RUNTIME_ASSETS = {
     (
         "admin/index.html",
@@ -504,14 +500,13 @@ class Audit:
                 parsed_direct = urlparse(value)
                 if parsed_direct.scheme in {"http", "https"} and f"{parsed_direct.scheme}://{parsed_direct.netloc}" != self.site_origin:
                     if tag in {"script", "img", "source", "iframe"} or (tag == "link" and "stylesheet" in next((link.get("rel", "") for link in document.links if link.get("href") == value), "")):
-                        approved_iframe = tag == "iframe" and (parsed_direct.scheme, parsed_direct.netloc, parsed_direct.path) in APPROVED_EXTERNAL_IFRAMES
                         approved_runtime = (
                             document.relative,
                             parsed_direct.scheme,
                             parsed_direct.netloc,
                             parsed_direct.path,
                         ) in APPROVED_EXTERNAL_RUNTIME_ASSETS
-                        if not approved_iframe and not approved_runtime:
+                        if not approved_runtime:
                             self.error(f"{document.relative}: third-party runtime asset: {value}")
                     continue
                 if value.startswith("/") and self.base_path != "/" and not value.startswith(self.base_path):
@@ -654,6 +649,37 @@ class Audit:
                 ):
                     self.error(f"{language}{route}: no links to published entries")
 
+    def audit_maps(self) -> None:
+        for prefix, lang in (("", "en"), ("zh/", "zh")):
+            for section in ("", "docs/home/contact/"):
+                name = f"{prefix}{section}index.html"
+                page = self.documents.get(name)
+                if not page:
+                    self.error(f"{name}: missing map page")
+                    continue
+                maps = [image for image in page.images if "contact-map" in image.get("class", "").split()]
+                src = maps[0].get("src", "") if len(maps) == 1 else ""
+                if not re.fullmatch(rf"{re.escape(self.base_path)}maps/yangpu-{lang}\.[a-f0-9]+\.svg", src):
+                    self.error(f"{name}: missing local campus map for {lang}")
+                    continue
+                target, _ = self.local_path(src, page)
+                if target and target.is_file():
+                    try:
+                        svg = ET.parse(target).getroot()
+                        title = svg.findtext("{http://www.w3.org/2000/svg}title")
+                        if not title or title != maps[0].get("alt"):
+                            self.error(f"{name}: campus map label does not match its alternative text")
+                    except (ET.ParseError, OSError) as error:
+                        self.error(f"{name}: invalid campus map ({error})")
+                links = {href for tag, _, href in page.references if tag == "a"}
+                if ("https://www.openstreetmap.org/copyright" not in links
+                        or "© OpenStreetMap contributors" not in page.visible_text):
+                    self.error(f"{name}: campus map needs visible OpenStreetMap attribution")
+                if not any(href.startswith("https://uri.amap.com/search?") for href in links):
+                    self.error(f"{name}: missing Amap navigation link")
+                if lang == "en" and not any(href.startswith("https://www.google.com/maps/search/?") for href in links):
+                    self.error(f"{name}: missing Google Maps navigation link")
+
     def audit_search(self) -> None:
         for locale in ("en", "zh-CN"):
             pages = [d for d in self.documents.values() if d.indexable and d.lang == locale]
@@ -734,6 +760,7 @@ class Audit:
             self.audit_editorial_leakage()
             self.audit_xml_and_robots()
             self.audit_directories()
+            self.audit_maps()
             self.audit_search()
             self.audit_editor_catalog()
             self.audit_required_routes()

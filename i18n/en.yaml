@@ -686,3 +686,5 @@
   translation: Search could not load. Please try again.
 - id: exeter_repository
   translation: Exeter repository
+- id: map_amap
+  translation: Amap

@@ -6,7 +6,7 @@ X-Laboratory baseline: local `main` at `c39c4fc`, including the preserved uncomm
 
 ## Release review on 2026-12-26
 
-The original inventory below records the September baseline. The December release uses the left navigation, compact typography, bilingual search, homepage notices, monthly updates, grouped member directory and publication disclosures observed on [the reference site](https://colalab.ai/). The X-Laboratory brand and the power-system illustration are original. Site navigation leads to real lab records, including the project timeline and research reading lists. See [the current architecture](architecture.md) for active routes and the editing model.
+The original inventory below records the September baseline. The December release uses the left navigation, compact typography, bilingual search, homepage notices, monthly updates, grouped member directory and publication disclosures observed on [the reference site](https://colalab.ai/). The X-Laboratory brand and the power-system illustration are original. Home and Contact use local bilingual [campus maps](content-sources.md) with links for directions. Site navigation leads to real lab records, including the project timeline and research reading lists. See [the current architecture](architecture.md) for active routes and the editing model.
 
 ## Scope and Method
 

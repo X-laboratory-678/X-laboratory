@@ -10,8 +10,10 @@
 
   <aside class="cola-notice cola-notice--info" aria-label="{{ i18n "home_notice_label" }}">
     <p>{{ .Params.notices.recruitment }}
-      {{ with site.GetPage "/join" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_join" }}</a>{{ end }}
-      · <a href="mailto:{{ $config.publicEmail }}">{{ $config.publicEmail }}</a></p>
+      <span class="cola-notice__links">
+        {{ with site.GetPage "/join" }}<a href="{{ .RelPermalink }}">{{ i18n "nav_join" }}</a>{{ end }}
+        <a href="mailto:{{ $config.publicEmail }}">{{ $config.publicEmail }}</a>
+      </span></p>
   </aside>
   {{- if and $focus .Params.notices.focus }}
     <aside class="cola-notice cola-notice--warning" aria-label="{{ i18n "home_update_label" }}">
@@ -45,7 +47,7 @@
         {{ with $contact.page }}<p><a href="{{ .RelPermalink }}">{{ i18n "home_contact_link" }}</a></p>{{ end }}
       </div>
       <div class="cola-contact__map">
-        <iframe class="contact-map" src="{{ $contact.mapEmbedURL }}" title="{{ i18n "home_contact_map_title" }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        {{ partial "contact/map.html" $contact }}
       </div>
     </div>
   </section>

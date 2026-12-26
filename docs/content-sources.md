@@ -65,7 +65,7 @@ The public Outlook address and phone are maintained under `params.contact` for r
 
 The visible map marker uses `31.2744, 121.5430525`, converted from the Shanghai Yangpu District government report coordinates `N31°16′27.840″ E121°32′34.989″`: <https://www.shyp.gov.cn/shypq/yqyw-wb-hbjzl-wryhjjgxx-spjdgg/20250328/477132/677da4db8d3241a7b3e567a05c210e9a.pdf>. The result aligns with the OpenStreetMap Yangpu Campus feature, way `1068915935`: <https://www.openstreetmap.org/way/1068915935>. The school confirms the campus/address relationship at <https://www.shiep.edu.cn/campus/>.
 
-Contact and Home use a lazy-loaded OpenStreetMap iframe centered on that marker. The address and Amap navigation link remain visible if third-party content is blocked. No map API key, SDK, external JavaScript library, or unverified building/room detail is used.
+The home and contact pages display a map drawn from [OpenStreetMap data](https://api.openstreetmap.org/api/0.6/map.json?bbox=121.53585,31.2701,121.55025,31.2788) retrieved on 2026-12-26. The drawing includes Yangpu campus ways `1068915934` and `1068915935`, nearby streets, Metro Line 12 and Longchang Road station (node `5306464718`). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Both localized maps are served by this site. Opening directions takes the visitor to Amap or Google Maps.
 
 ## Representative Publications
 

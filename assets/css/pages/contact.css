@@ -124,20 +124,35 @@
   background: var(--color-background);
 }
 
-.contact-map-links a {
-  max-width: 100%;
+.campus-map {
+  margin: 0;
+  min-width: 0;
 }
 
+.campus-map > a,
 .contact-map {
   display: block;
   width: 100%;
-  height: clamp(17.5rem, 52vw, 23rem);
+}
+
+.contact-map {
+  height: auto;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
 }
 
-.contact-map--preview {
-  height: clamp(16rem, 45vw, 19rem);
+.campus-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.8rem;
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.campus-map figcaption > a {
+  color: var(--color-muted);
+  text-decoration: underline;
 }
 
 .home-contact {

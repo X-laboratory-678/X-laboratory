@@ -8,7 +8,6 @@
 {{- $cityQuery := urlquery "上海" -}}
 {{- $amapURL := printf "https://uri.amap.com/search?keyword=%s&city=%s&view=map&callnative=0" $mapQuery $cityQuery -}}
 {{- $googleMapsURL := printf "https://www.google.com/maps/search/?api=1&query=%s" $mapQuery -}}
-{{- $mapEmbedURL := printf "https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%s%%2C%s" ($config.location.embedBoundingBox | urlquery) $config.location.latitude $config.location.longitude -}}
 {{- return (dict
   "config" $config
   "pi" $pi
@@ -16,6 +15,5 @@
   "campusName" $campusName
   "amapURL" $amapURL
   "googleMapsURL" $googleMapsURL
-  "mapEmbedURL" $mapEmbedURL
   "page" (site.GetPage "/contact")
 ) -}}

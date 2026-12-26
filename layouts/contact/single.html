@@ -43,15 +43,9 @@
 
         <div class="contact-location stack">
           <h2 id="contact-location-heading">{{ i18n "contact_location" }}</h2>
-          <iframe class="contact-map" src="{{ $contact.mapEmbedURL }}" title="{{ i18n "contact_map_title" }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          {{ partial "contact/map.html" $contact }}
           <div class="contact-location__details stack">
             <p><strong>{{ $contact.campusName }}</strong><br>{{ $contact.address }}</p>
-            <div class="cluster contact-map-links">
-              <a class="button" href="{{ $contact.amapURL }}" rel="external">{{ i18n "contact_open_amap" }}</a>
-              {{- if eq site.Language.Lang "en" }}
-                <a class="button button--secondary" href="{{ $contact.googleMapsURL }}" rel="external">{{ i18n "contact_open_google_maps" }}</a>
-              {{- end }}
-            </div>
           </div>
         </div>
       </div>

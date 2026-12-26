@@ -131,8 +131,8 @@ The single source of truth is `params.contact` in `config/_default/params.yaml`.
 - The PI bundle's `email` remains the institutional address and continues to appear on the PI profile and as a secondary Contact/Join link.
 - Keep the phone display value in readable international form and the `tel` value compact with a leading `+`.
 - Update localized and structured-address fields together after confirmation.
-- The visible map uses a lazy-loaded OpenStreetMap embed centered on the verified Yangpu Campus coordinates, with the address and Amap link as the failure fallback. Do not change the coordinates or bounding box without reviewing an authoritative location source.
-- The audit permits only the exact OpenStreetMap embed endpoint. Do not broaden its third-party runtime allowlist.
+- Home and Contact share `layouts/partials/contact/map.html` and the localized drawing in `assets/maps/yangpu.svg`. Verify any change to the marker against [the campus sources](content-sources.md). Review the street and campus geometry and the projection in the partial when changing the map extent.
+- Preserve the visible OpenStreetMap attribution. Check both languages on a phone and a desktop. The image must render without WebGL or third-party scripts. The Chinese image opens Amap and the English image opens Google Maps. Amap is also linked below both images.
 - A future interactive Amap upgrade may be considered after the laboratory obtains an Amap Web JS API key. Do not commit keys or placeholder secrets; document the key-management and privacy design before adding the SDK, marker controls, or route planning.
 - Update `docs/content-sources.md` with the authorization/source and review date after a factual change.
 
