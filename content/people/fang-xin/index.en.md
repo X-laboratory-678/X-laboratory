@@ -13,12 +13,11 @@ email: ''
 homepage: ''
 github: ''
 aliases:
-  - /people/fang-xin/
+- "/people/fang-xin/"
 googleScholar: ''
 orcid: ''
 researchInterests:
-  - Large language models
-  - Web Development
+- Large language models
 joined: ''
 left: ''
 alumniNext: ''
